@@ -1,0 +1,1436 @@
+import type { Locale, StorefrontCode } from "@/config/affiliates";
+
+export type BudgetTier = 15 | 25 | 50 | 100 | 150;
+
+export type CategoryId = "tech" | "kitchen" | "kids" | "home" | "pets";
+
+export type RecipientId = "her" | "him" | "kids" | "coworker" | "petlover";
+
+export interface BudgetMeta {
+  tier: BudgetTier;
+  bgClass: string;
+  borderClass: string;
+  badgeClass: string;
+  textClass: string;
+  subtitle: Record<Locale, string>;
+}
+
+export const BUDGET_TIERS: BudgetMeta[] = [
+  {
+    tier: 15,
+    bgClass: "bg-rose-500",
+    borderClass: "border-rose-600",
+    badgeClass: "bg-rose-100 text-rose-700",
+    textClass: "text-rose-600",
+    subtitle: {
+      fr: "Petites attentions & Secret Santa",
+      en: "Stocking stuffers & Secret Santa",
+    },
+  },
+  {
+    tier: 25,
+    bgClass: "bg-blue-600",
+    borderClass: "border-blue-700",
+    badgeClass: "bg-blue-100 text-blue-700",
+    textClass: "text-blue-600",
+    subtitle: {
+      fr: "Le budget idéal pour un anniversaire",
+      en: "The sweet spot for birthdays",
+    },
+  },
+  {
+    tier: 50,
+    bgClass: "bg-violet-600",
+    borderClass: "border-violet-700",
+    badgeClass: "bg-violet-100 text-violet-700",
+    textClass: "text-violet-600",
+    subtitle: {
+      fr: "Des cadeaux qui font vraiment effet",
+      en: "Impressive everyday upgrades",
+    },
+  },
+  {
+    tier: 100,
+    bgClass: "bg-amber-500",
+    borderClass: "border-amber-600",
+    badgeClass: "bg-amber-100 text-amber-800",
+    textClass: "text-amber-600",
+    subtitle: {
+      fr: "Belles pièces & équipements durables",
+      en: "Standout gear & memorable treats",
+    },
+  },
+  {
+    tier: 150,
+    bgClass: "bg-emerald-600",
+    borderClass: "border-emerald-700",
+    badgeClass: "bg-emerald-100 text-emerald-700",
+    textClass: "text-emerald-600",
+    subtitle: {
+      fr: "Grands cadeaux pour grandes occasions",
+      en: "Flagship picks for big milestones",
+    },
+  },
+];
+
+export interface CategoryMeta {
+  id: CategoryId;
+  emoji: string;
+  label: Record<Locale, string>;
+  accentBg: string;
+  accentText: string;
+}
+
+export const CATEGORIES: CategoryMeta[] = [
+  {
+    id: "tech",
+    emoji: "💻",
+    label: { fr: "Tech & Bureau", en: "Tech & Desk" },
+    accentBg: "bg-sky-50",
+    accentText: "text-sky-700",
+  },
+  {
+    id: "kitchen",
+    emoji: "☕",
+    label: { fr: "Cuisine & Café", en: "Kitchen & Coffee" },
+    accentBg: "bg-orange-50",
+    accentText: "text-orange-700",
+  },
+  {
+    id: "kids",
+    emoji: "🧸",
+    label: { fr: "Enfants & Jeux", en: "Kids & Games" },
+    accentBg: "bg-rose-50",
+    accentText: "text-rose-700",
+  },
+  {
+    id: "home",
+    emoji: "🕯️",
+    label: { fr: "Maison Cosy", en: "Cozy Home" },
+    accentBg: "bg-violet-50",
+    accentText: "text-violet-700",
+  },
+  {
+    id: "pets",
+    emoji: "🐾",
+    label: { fr: "Animaux", en: "Pets" },
+    accentBg: "bg-emerald-50",
+    accentText: "text-emerald-700",
+  },
+];
+
+export interface RecipientMeta {
+  id: RecipientId;
+  emoji: string;
+  label: Record<Locale, string>;
+}
+
+export const RECIPIENTS: RecipientMeta[] = [
+  { id: "her", emoji: "👩", label: { fr: "Pour Elle", en: "For Her" } },
+  { id: "him", emoji: "👨", label: { fr: "Pour Lui", en: "For Him" } },
+  { id: "kids", emoji: "🧒", label: { fr: "Enfants & Ados", en: "Kids & Teens" } },
+  { id: "coworker", emoji: "🤝", label: { fr: "Collègue & Hôte", en: "Coworker & Host" } },
+  { id: "petlover", emoji: "🐶", label: { fr: "Amis des animaux", en: "Pet Lovers" } },
+];
+
+export interface Product {
+  slug: string;
+  title: Record<Locale, string>;
+  tagline: Record<Locale, string>;
+  pitch: Record<Locale, string>;
+  whyWePicked: Record<Locale, string[]>;
+  category: CategoryId;
+  recipients: RecipientId[];
+  budgetTier: BudgetTier;
+  /** Indicative price in EUR / USD / GBP / CAD (display matches active storefront) */
+  prices: {
+    EUR: number;
+    USD: number;
+    GBP: number;
+    CAD: number;
+  };
+  listPrices?: {
+    EUR: number;
+    USD: number;
+    GBP: number;
+    CAD: number;
+  };
+  dealPercent?: number;
+  isDailyPick?: boolean;
+  isFavorite?: boolean;
+  isNew?: boolean;
+  isDeal?: boolean;
+  rating: number;
+  reviewsLabel: string;
+  badgeEmoji: string;
+  /** Optional real image URL (Amazon PA-API / custom asset). Falls back to crisp built-in studio artwork. */
+  imageUrl?: string;
+  /** Optional per-country ASINs; falls back to tagged Amazon search when omitted. */
+  asins?: Partial<Record<StorefrontCode, string>>;
+  searchQuery: Record<Locale, string>;
+  bundleSlugs?: string[];
+}
+
+export const PRODUCTS: Product[] = [
+  // ================= UNDER 15 =================
+  {
+    slug: "magnetic-cable-organizer-clips",
+    title: {
+      fr: "Clips Magnétiques Range-Câbles Bureau",
+      en: "Magnetic Desk Cable Organizer Set",
+    },
+    tagline: {
+      fr: "Fini les câbles qui tombent derrière le bureau",
+      en: "Stop charging cords from slipping behind your desk",
+    },
+    pitch: {
+      fr: "Un pack de 6 attaches aimantées discrètes qui tiennent USB-C, Lightning et câbles de souris exactement à portée de main.",
+      en: "A sleek 6-pack of magnetic desk anchors that snap USB-C, Lightning, and mouse cables neatly in place.",
+    },
+    whyWePicked: {
+      fr: [
+        "Cadeau Secret Santa utile que tout le monde garde vraiment",
+        "Adhésif acrylique sans trace sur bois, verre ou métal",
+        "Note moyenne supérieure à 4,6/5 sur Amazon",
+      ],
+      en: [
+        "Practical Secret Santa gift people actually use daily",
+        "Residue-free adhesive works on wood, glass, or metal",
+        "Consistently top-rated desk upgrade under $15",
+      ],
+    },
+    category: "tech",
+    recipients: ["him", "her", "coworker"],
+    budgetTier: 15,
+    prices: { EUR: 9.99, USD: 9.99, GBP: 8.99, CAD: 13.99 },
+    listPrices: { EUR: 14.99, USD: 14.99, GBP: 12.99, CAD: 19.99 },
+    dealPercent: 33,
+    isDeal: true,
+    isFavorite: true,
+    rating: 4.7,
+    reviewsLabel: "4.7 ★ (8,400+)",
+    badgeEmoji: "🧲",
+    searchQuery: {
+      fr: "clips magnetiques range cables bureau",
+      en: "magnetic cable organizer clips desk",
+    },
+    bundleSlugs: ["screen-cleaning-mist-brush", "led-monitor-light-bar"],
+  },
+  {
+    slug: "milk-frother-handheld-usb",
+    title: {
+      fr: "Mousseur à Lait Électrique USB-C",
+      en: "USB-C Rechargeable Milk Frother",
+    },
+    tagline: {
+      fr: "Mousse de barista pour cappuccino et matcha en 15 secondes",
+      en: "Barista-grade cappuccino & matcha foam in 15 seconds",
+    },
+    pitch: {
+      fr: "Compact, puissant et rechargeable en USB-C (plus besoin de piles), idéal pour latte, chocolat chaud et matcha.",
+      en: "Compact, quiet, and USB-C rechargeable with stainless whisk—turns morning coffee or matcha into a café treat.",
+    },
+    whyWePicked: {
+      fr: [
+        "Recharge USB-C beaucoup plus pratique que les modèles à piles",
+        "Livré avec un support fin pour le plan de travail",
+        "Coup de cœur cuisine à moins de 15 €",
+      ],
+      en: [
+        "USB-C charging beats disposable-battery frothers",
+        "Includes slim countertop stand for easy storage",
+        "Viral kitchen favorite with huge repeat gifting appeal",
+      ],
+    },
+    category: "kitchen",
+    recipients: ["her", "coworker", "him"],
+    budgetTier: 15,
+    prices: { EUR: 12.9, USD: 13.99, GBP: 11.99, CAD: 17.99 },
+    listPrices: { EUR: 19.99, USD: 19.99, GBP: 16.99, CAD: 24.99 },
+    dealPercent: 35,
+    isDeal: true,
+    isNew: true,
+    rating: 4.7,
+    reviewsLabel: "4.7 ★ (5,100+)",
+    badgeEmoji: "🥛",
+    searchQuery: {
+      fr: "mousseur a lait electrique usb c",
+      en: "usb c rechargeable milk frother",
+    },
+    bundleSlugs: ["double-wall-espresso-glasses", "digital-coffee-scale-timer"],
+  },
+  {
+    slug: "dobble-classic-card-game",
+    title: {
+      fr: "Jeu d'Ambiance Rapide Format Boîte Métal",
+      en: "Fast-Paced Spot-It Family Card Game",
+    },
+    tagline: {
+      fr: "5 minutes pour comprendre, 15 minutes de fous rires",
+      en: "Learn in 60 seconds, laugh for 20 minutes",
+    },
+    pitch: {
+      fr: "Le classique d'observation et de rapidité dans sa boîte métallique increvable, parfait pour enfants dès 6 ans et soirées entre amis.",
+      en: "Pocket-sized observation card game in a travel tin—loved by 6-year-olds, teens, and adults alike.",
+    },
+    whyWePicked: {
+      fr: [
+        "Zéro écran, zéro mise en place compliquée",
+        "Format voyage solide qui tient dans une poche",
+        "Fonctionne aussi bien en famille qu'à l'apéro",
+      ],
+      en: [
+        "Screen-free fun with zero setup time",
+        "Sturdy travel tin survives backpacks and vacations",
+        "Plays great with kids or adult party groups",
+      ],
+    },
+    category: "kids",
+    recipients: ["kids", "coworker"],
+    budgetTier: 15,
+    prices: { EUR: 13.5, USD: 12.99, GBP: 11.49, CAD: 16.99 },
+    isFavorite: true,
+    rating: 4.8,
+    reviewsLabel: "4.8 ★ (21,000+)",
+    badgeEmoji: "🃏",
+    searchQuery: {
+      fr: "dobble jeu de societe boite metal",
+      en: "spot it classic card game tin",
+    },
+    bundleSlugs: ["lcd-drawing-tablet-kids"],
+  },
+  {
+    slug: "silicone-lick-mat-dog-slow-feeder",
+    title: {
+      fr: "Tapis de Léchage Anti-Stress Chien & Chat",
+      en: "Silicone Slow-Feeder Lick Mat with Suction",
+    },
+    tagline: {
+      fr: "Occupe et apaise pendant le bain ou les visites",
+      en: "Calms pets during baths, grooming, or rainy days",
+    },
+    pitch: {
+      fr: "En silicone alimentaire sans BPA avec ventouses puissantes et spatule incluse—parfait avec du yaourt nature ou de la pâtée.",
+      en: "BPA-free textured silicone mat with strong suction cups—keeps dogs or cats happily busy with peanut butter or yogurt.",
+    },
+    whyWePicked: {
+      fr: [
+        "Passe au lave-vaisselle et au congélateur",
+        "Réduit le stress et ralentit les repas trop rapides",
+        "Petit prix imbattable pour gâter un propriétaire de chien",
+      ],
+      en: [
+        "Dishwasher and freezer safe for longer enrichment",
+        "Reduces anxiety during nail trims and baths",
+        "Easy under-$15 gift for any dog or cat parent",
+      ],
+    },
+    category: "pets",
+    recipients: ["petlover"],
+    budgetTier: 15,
+    prices: { EUR: 10.99, USD: 11.99, GBP: 9.99, CAD: 14.99 },
+    isNew: true,
+    rating: 4.6,
+    reviewsLabel: "4.6 ★ (4,300+)",
+    badgeEmoji: "🐕",
+    searchQuery: {
+      fr: "tapis de lechage chien ventouse silicone",
+      en: "dog lick mat suction cup silicone",
+    },
+    bundleSlugs: ["interactive-treat-puzzle-dog"],
+  },
+  {
+    slug: "screen-cleaning-mist-brush",
+    title: {
+      fr: "Kit Nettoyant Écran 2-en-1 + Microfibre",
+      en: "All-in-One Screen Mist & Microfiber Cube",
+    },
+    tagline: {
+      fr: "Des écrans impeccables sur smartphone, tablette et laptop",
+      en: "Pocket spray + wrap-around microfiber for spotless screens",
+    },
+    pitch: {
+      fr: "Un cube compact avec spray sans alcool intégré et enveloppe microfibre lavable pour effacer les traces de doigts en un geste.",
+      en: "Refillable mist bottle wrapped in washable microfiber—wipes smudges off phones, laptops, and car displays in seconds.",
+    },
+    whyWePicked: {
+      fr: [
+        "Format poche malin pour sac d'ordinateur",
+        "Sans alcool ni trace sur les écrans traités",
+        "Excellent petit cadeau de bureau à moins de 12 €",
+      ],
+      en: [
+        "Compact travel block fits any tech pouch",
+        "Streak-free formula safe for MacBooks & car screens",
+        "Universally appreciated desk stocking stuffer",
+      ],
+    },
+    category: "tech",
+    recipients: ["coworker", "him", "her"],
+    budgetTier: 15,
+    prices: { EUR: 11.9, USD: 11.95, GBP: 9.95, CAD: 15.95 },
+    rating: 4.6,
+    reviewsLabel: "4.6 ★ (6,200+)",
+    badgeEmoji: "✨",
+    searchQuery: {
+      fr: "kit nettoyant ecran spray microfibre 2 en 1",
+      en: "all in one screen cleaner spray microfiber cube",
+    },
+  },
+  {
+    slug: "wax-sealed-soy-candle-amber-jar",
+    title: {
+      fr: "Bougie Cire de Soja Naturelle Pot Ambré",
+      en: "Amber Jar Natural Soy Aromatherapy Candle",
+    },
+    tagline: {
+      fr: "45 heures de combustion douce aux huiles essentielles",
+      en: "45-hour clean burn with cedar & vanilla notes",
+    },
+    pitch: {
+      fr: "Coulée en cire de soja sans paraffine dans un élégant bocal ambré réutilisable, livrée dans sa boîte cadeau minimaliste.",
+      en: "Clean-burning soy wax in an apothecary amber jar with gift-ready minimalist packaging.",
+    },
+    whyWePicked: {
+      fr: [
+        "Packaging soigné prêt à offrir sans papier cadeau",
+        "Parfum subtil non entêtant",
+        "Valeur sûre pour remercier un hôte ou une collègue",
+      ],
+      en: [
+        "Arrives gift-boxed for effortless gifting",
+        "Balanced scent throw without synthetic headache",
+        "Classic host or coworker thank-you under $15",
+      ],
+    },
+    category: "home",
+    recipients: ["her", "coworker"],
+    budgetTier: 15,
+    prices: { EUR: 13.9, USD: 13.99, GBP: 12.5, CAD: 18.99 },
+    rating: 4.7,
+    reviewsLabel: "4.7 ★ (3,800+)",
+    badgeEmoji: "🕯️",
+    searchQuery: {
+      fr: "bougie cire de soja pot ambre cadeau",
+      en: "amber jar soy candle gift box",
+    },
+  },
+
+  // ================= UNDER 25 =================
+  {
+    slug: "double-wall-espresso-glasses",
+    title: {
+      fr: "Lot de 4 Verres Espresso Double Paroi",
+      en: "Set of 4 Double-Wall Insulated Espresso Glasses",
+    },
+    tagline: {
+      fr: "Effet café en suspension + garde la boisson chaude",
+      en: "Floating coffee look that keeps drinks hot longer",
+    },
+    pitch: {
+      fr: "En verre borosilicate soufflé à la main : l'extérieur reste tempéré en main tandis que le café reste chaud plus longtemps.",
+      en: "Hand-blown borosilicate glass keeps fingers cool while keeping espresso or cortados piping hot.",
+    },
+    whyWePicked: {
+      fr: [
+        "Rendu visuel digne d'un coffee shop",
+        "Compatibles lave-vaisselle et légers",
+        "Cadeau idéal pour tout amateur de café",
+      ],
+      en: [
+        "Instant café aesthetic on any morning counter",
+        "Dishwasher safe and surprisingly lightweight",
+        "Pairs seamlessly with any coffee maker or frother",
+      ],
+    },
+    category: "kitchen",
+    recipients: ["her", "him", "coworker"],
+    budgetTier: 25,
+    prices: { EUR: 19.99, USD: 21.99, GBP: 18.99, CAD: 27.99 },
+    listPrices: { EUR: 27.99, USD: 29.99, GBP: 24.99, CAD: 34.99 },
+    dealPercent: 29,
+    isDeal: true,
+    isFavorite: true,
+    rating: 4.8,
+    reviewsLabel: "4.8 ★ (9,700+)",
+    badgeEmoji: "☕",
+    searchQuery: {
+      fr: "verres espresso double paroi borosilicate lot de 4",
+      en: "double wall insulated espresso glasses set of 4",
+    },
+    bundleSlugs: ["milk-frother-handheld-usb", "digital-coffee-scale-timer"],
+  },
+  {
+    slug: "led-sunset-ambient-lamp",
+    title: {
+      fr: "Lampe Projecteur Couchant / Ambiance USB",
+      en: "Rotatable Sunset & Warm Ambient LED Lamp",
+    },
+    tagline: {
+      fr: "Transforme un coin lecture ou un bureau en studio chaleureux",
+      en: "Turns any bedroom or desk corner into warm golden hour",
+    },
+    pitch: {
+      fr: "Tête pivotante à 180°, variateur d'intensité et modes de couleurs chaudes pour adoucir l'ambiance du soir sans lumière agressive.",
+      en: "180-degree rotating optical lens with dimmable warm glow—instant cozy atmosphere for bedrooms, video calls, and reading nooks.",
+    },
+    whyWePicked: {
+      fr: [
+        "Très populaire chez les ados, créateurs et amateurs de déco",
+        "Alimentation USB simple avec télécommande incluse",
+        "Excellent rapport effet waouh / prix sous 25 €",
+      ],
+      en: [
+        "Massive visual impact for teens, creators, and cozy setups",
+        "USB powered with stepless dimmer & remote",
+        "High perceived value under $25",
+      ],
+    },
+    category: "home",
+    recipients: ["her", "kids", "him"],
+    budgetTier: 25,
+    prices: { EUR: 18.99, USD: 19.99, GBP: 16.99, CAD: 25.99 },
+    listPrices: { EUR: 26.99, USD: 28.99, GBP: 23.99, CAD: 35.99 },
+    dealPercent: 30,
+    isDeal: true,
+    isNew: true,
+    rating: 4.6,
+    reviewsLabel: "4.6 ★ (5,400+)",
+    badgeEmoji: "🌅",
+    searchQuery: {
+      fr: "lampe projecteur coucher de soleil ambiance led",
+      en: "sunset projection lamp led dimmable",
+    },
+  },
+  {
+    slug: "lcd-drawing-tablet-kids",
+    title: {
+      fr: "Tablette Ardoise Magique LCD Couleur 12\"",
+      en: "12-Inch Color LCD Doodle Drawing Tablet",
+    },
+    tagline: {
+      fr: "Zéro papier gaspillé, zéro lumière bleue, parfaite en voyage",
+      en: "Zero paper mess, eye-safe screen for road trips & flights",
+    },
+    pitch: {
+      fr: "Ultra fine et légère avec bouton d'effacement instantané et verrouillage anti-effacement pour garder les chefs-d'œuvre intacts.",
+      en: "Featherweight screen with pressure-sensitive rainbow lines, one-click erase, and lock switch for car rides and restaurants.",
+    },
+    whyWePicked: {
+      fr: [
+        "Sauve les trajets en train, voiture et restaurant",
+        "Sans batterie à recharger tous les jours (pile bouton longue durée)",
+        "Cadeau d'anniversaire n°1 entre 3 et 9 ans",
+      ],
+      en: [
+        "Lifesaver for restaurants, flights, and long car rides",
+        "No Wi-Fi or harsh backlight—true screen-free creative play",
+        "Reliable crowd-pleaser for ages 3–9",
+      ],
+    },
+    category: "kids",
+    recipients: ["kids"],
+    budgetTier: 25,
+    prices: { EUR: 16.99, USD: 17.99, GBP: 15.99, CAD: 22.99 },
+    isFavorite: true,
+    rating: 4.7,
+    reviewsLabel: "4.7 ★ (14,200+)",
+    badgeEmoji: "🎨",
+    searchQuery: {
+      fr: "tablette ecriture lcd couleur enfant 12 pouces",
+      en: "12 inch lcd writing drawing tablet kids",
+    },
+    bundleSlugs: ["dobble-classic-card-game"],
+  },
+  {
+    slug: "foldable-aluminum-laptop-stand",
+    title: {
+      fr: "Support PC Portable Aluminium Pliable",
+      en: "Foldable Aluminum Ergonomic Laptop Stand",
+    },
+    tagline: {
+      fr: "Soulage la nuque au bureau comme en télétravail",
+      en: "Raises your screen to eye level anywhere you work",
+    },
+    pitch: {
+      fr: "Aluminium anodisé solide, 6 hauteurs réglables, patins silicone antidérapants et pochette de transport incluse.",
+      en: "Solid CNC aluminum with 6 height angles, silicone grip pads, and a slim travel sleeve—supports MacBooks & 16-inch laptops.",
+    },
+    whyWePicked: {
+      fr: [
+        "Améliore immédiatement la posture devant l'écran",
+        "Se glisse à plat dans n'importe quel sac à dos",
+        "Meilleure vente télétravail à moins de 25 €",
+      ],
+      en: [
+        "Immediate neck & posture relief for remote workers",
+        "Folds flat into the included felt pouch",
+        "Bestselling WFH upgrade under $25",
+      ],
+    },
+    category: "tech",
+    recipients: ["him", "her", "coworker"],
+    budgetTier: 25,
+    prices: { EUR: 21.99, USD: 22.99, GBP: 19.99, CAD: 29.99 },
+    listPrices: { EUR: 29.99, USD: 32.99, GBP: 26.99, CAD: 39.99 },
+    dealPercent: 27,
+    isDeal: true,
+    isFavorite: true,
+    rating: 4.8,
+    reviewsLabel: "4.8 ★ (18,900+)",
+    badgeEmoji: "💻",
+    searchQuery: {
+      fr: "support pc portable aluminium pliable ergonomique",
+      en: "foldable aluminum laptop stand portable",
+    },
+    bundleSlugs: ["magnetic-cable-organizer-clips", "wool-felt-desk-mat"],
+  },
+  {
+    slug: "interactive-treat-puzzle-dog",
+    title: {
+      fr: "Jeu d'Intelligence & Distributeur Friandises Chien",
+      en: "Interactive Treat Puzzle Toy for Dogs",
+    },
+    tagline: {
+      fr: "15 minutes de jeu mental équivalent à une balade",
+      en: "Mental stimulation that beats boredom in 15 minutes",
+    },
+    pitch: {
+      fr: "Plateaux coulissants et cachettes à soulever pour stimuler l'odorat et ralentir les chiens gloutons.",
+      en: "Multi-stage sliding compartments that challenge your dog's nose and keep high-energy pups happily occupied.",
+    },
+    whyWePicked: {
+      fr: [
+        "Solide et sans petites pièces détachables",
+        "Recommandé par les éducateurs canins contre l'ennui",
+        "Succès garanti auprès des jeunes chiens",
+      ],
+      en: [
+        "Durable food-safe plastic with no loose choking parts",
+        "Great indoor enrichment when weather keeps you inside",
+        "Huge hit for puppies and smart breeds",
+      ],
+    },
+    category: "pets",
+    recipients: ["petlover"],
+    budgetTier: 25,
+    prices: { EUR: 19.49, USD: 19.99, GBP: 17.99, CAD: 26.99 },
+    isFavorite: true,
+    rating: 4.6,
+    reviewsLabel: "4.6 ★ (31,000+)",
+    badgeEmoji: "🧩",
+    searchQuery: {
+      fr: "jeu intelligence chien distributeur friandises",
+      en: "nina ottosson interactive dog treat puzzle",
+    },
+    bundleSlugs: ["silicone-lick-mat-dog-slow-feeder"],
+  },
+  {
+    slug: "wool-felt-desk-mat",
+    title: {
+      fr: "Tapis de Bureau Feutrine Laine XXL",
+      en: "Large Wool Felt Desk Pad Mat (90 × 40 cm)",
+    },
+    tagline: {
+      fr: "Donne instantanément un look studio épuré à votre bureau",
+      en: "Warm minimalist anchor for your keyboard, mouse & notebook",
+    },
+    pitch: {
+      fr: "Surface douce antidérapante qui protège le bois du bureau, amortit le bruit du clavier et réchauffe les poignets.",
+      en: "Soft textured felt protects wood tabletops, dampens keyboard acoustics, and keeps wrists cozy during winter workdays.",
+    },
+    whyWePicked: {
+      fr: [
+        "Change l'esthétique d'un setup en 10 secondes",
+        "Ne gondole pas grâce aux bords cousus/denses",
+        "Parfait avec un clavier mécanique ou un laptop",
+      ],
+      en: [
+        "Instantly elevates a cluttered desk into a clean setup",
+        "Lays flat and softens mechanical keyboard sound",
+        "Pairs cleanly with laptop stands and monitor bars",
+      ],
+    },
+    category: "tech",
+    recipients: ["him", "her", "coworker"],
+    budgetTier: 25,
+    prices: { EUR: 22.9, USD: 23.99, GBP: 19.99, CAD: 31.99 },
+    isNew: true,
+    rating: 4.7,
+    reviewsLabel: "4.7 ★ (4,900+)",
+    badgeEmoji: "🖥️",
+    searchQuery: {
+      fr: "tapis de bureau feutrine laine xxl",
+      en: "large wool felt desk pad mat",
+    },
+    bundleSlugs: ["foldable-aluminum-laptop-stand", "magnetic-cable-organizer-clips"],
+  },
+
+  // ================= UNDER 50 =================
+  {
+    slug: "led-monitor-light-bar",
+    title: {
+      fr: "Barre Lumineuse Écran LED Sans Reflet",
+      en: "Asymmetric LED Monitor Light Bar with Wireless Dial",
+    },
+    tagline: {
+      fr: "Éclaire le bureau sans jamais éblouir l'écran",
+      en: "Illuminates your workspace with zero screen glare",
+    },
+    pitch: {
+      fr: "Se clipse sur le haut de l'écran, libère la place d'une lampe classique et permet de régler chaleur et intensité facilement.",
+      en: "Clamps effortlessly onto any monitor, frees up desk space, and offers stepless color temperature from crisp focus to warm evening light.",
+    },
+    whyWePicked: {
+      fr: [
+        "La mise à niveau télétravail préférée des développeurs et designers",
+        "Optique asymétrique : zéro reflet sur dalle brillante ou mate",
+        "Alimentation directe sur port USB de l'écran ou du PC",
+      ],
+      en: [
+        "Top WFH productivity upgrade for engineers and creators",
+        "Asymmetric optics eliminate monitor reflection",
+        "USB-powered with zero desk footprint",
+      ],
+    },
+    category: "tech",
+    recipients: ["him", "her", "coworker"],
+    budgetTier: 50,
+    prices: { EUR: 39.99, USD: 42.99, GBP: 36.99, CAD: 54.99 },
+    listPrices: { EUR: 54.99, USD: 59.99, GBP: 49.99, CAD: 69.99 },
+    dealPercent: 27,
+    isDailyPick: true,
+    isDeal: true,
+    isFavorite: true,
+    rating: 4.8,
+    reviewsLabel: "4.8 ★ (7,600+)",
+    badgeEmoji: "💡",
+    searchQuery: {
+      fr: "barre lumineuse ecran led sans reflet",
+      en: "led monitor light bar asymmetric glare free",
+    },
+    bundleSlugs: ["wool-felt-desk-mat", "magnetic-cable-organizer-clips"],
+  },
+  {
+    slug: "digital-coffee-scale-timer",
+    title: {
+      fr: "Balance Café Précision 0,1g avec Minuteur",
+      en: "0.1g Precision Digital Coffee Scale with Timer",
+    },
+    tagline: {
+      fr: "Réussissez vos extractions espresso et V60 à chaque tasse",
+      en: "Dial in consistent espresso shots and pour-overs every morning",
+    },
+    pitch: {
+      fr: "Affichage LED invisible au repos, tapis silicone étanche, charge USB-C et chronomètre intégré au dixième de gramme.",
+      en: "Sleek matte-black hidden LED display, waterproof silicone pad, USB-C rechargeable battery, and built-in brew timer.",
+    },
+    whyWePicked: {
+      fr: [
+        "Précision 0,1 g indispensable pour le café de spécialité",
+        "Look minimaliste qui s'intègre devant n'importe quelle machine",
+        "Cadeau bluffant sous 50 € pour un passionné de café",
+      ],
+      en: [
+        "0.1g accuracy elevates any espresso or pour-over setup",
+        "Minimalist hidden LED looks twice its price",
+        "One of the highest-rated gifts for coffee lovers under $50",
+      ],
+    },
+    category: "kitchen",
+    recipients: ["him", "her"],
+    budgetTier: 50,
+    prices: { EUR: 32.99, USD: 34.99, GBP: 29.99, CAD: 44.99 },
+    listPrices: { EUR: 44.99, USD: 46.99, GBP: 39.99, CAD: 59.99 },
+    dealPercent: 27,
+    isDeal: true,
+    isFavorite: true,
+    rating: 4.8,
+    reviewsLabel: "4.8 ★ (6,100+)",
+    badgeEmoji: "⚖️",
+    searchQuery: {
+      fr: "balance cafe precision 0.1g minuteur usb c",
+      en: "digital coffee scale 0.1g timer usb c",
+    },
+    bundleSlugs: ["double-wall-espresso-glasses", "milk-frother-handheld-usb"],
+  },
+  {
+    slug: "lego-creator-3in1-space-astronaut",
+    title: {
+      fr: "Coffret Construction Espace 3-en-1 (647 pièces)",
+      en: "3-in-1 Space Astronaut Building Set (647 Pieces)",
+    },
+    tagline: {
+      fr: "3 modèles à construire : astronaute, chien spatial ou jet",
+      en: "Rebuilds into an astronaut, space dog, or sleek viper jet",
+    },
+    pitch: {
+      fr: "Un set articulé avec visière dorée et réacteur dorsal qui se reconstruit de trois façons différentes pour tripler la durée de jeu.",
+      en: "Poseable astronaut with golden visor and jetpack that rebuilds into two extra models—hours of screen-free creativity for ages 9+.",
+    },
+    whyWePicked: {
+      fr: [
+        "3 constructions distinctes dans une seule boîte",
+        "Superbe objet déco sur une étagère une fois monté",
+        "Très forte note parents & collectionneurs",
+      ],
+      en: [
+        "Triple replay value with 3 official builds in one box",
+        "Display-worthy shelf piece when finished",
+        "Loved by both kids 9+ and adult builders",
+      ],
+    },
+    category: "kids",
+    recipients: ["kids", "him"],
+    budgetTier: 50,
+    prices: { EUR: 44.99, USD: 47.99, GBP: 39.99, CAD: 59.99 },
+    listPrices: { EUR: 49.99, USD: 54.99, GBP: 44.99, CAD: 69.99 },
+    dealPercent: 13,
+    isFavorite: true,
+    rating: 4.9,
+    reviewsLabel: "4.9 ★ (5,800+)",
+    badgeEmoji: "🚀",
+    searchQuery: {
+      fr: "lego creator 3 en 1 astronaute espace 31152",
+      en: "lego creator 3 in 1 space astronaut 31152",
+    },
+  },
+  {
+    slug: "sherpa-weighted-throw-blanket",
+    title: {
+      fr: "Plaid Sherpa Réversible Ultra Doux 150×200 cm",
+      en: "Ultra-Plush Reversible Sherpa Fleece Throw Blanket",
+    },
+    tagline: {
+      fr: "Le confort absolu pour les soirées film d'hiver",
+      en: "Instant couch comfort for movie nights & cold mornings",
+    },
+    pitch: {
+      fr: "Flanelle velours d'un côté, laine sherpa moelleuse de l'autre—lavable en machine sans boulocher.",
+      en: "Velvety micro-fleece on one side, cloud-soft sherpa on the other—machine washable and anti-pilling.",
+    },
+    whyWePicked: {
+      fr: [
+        "Cadeau cocooning sans prise de risque sur la taille",
+        "Reste doux même après de nombreux lavages",
+        "Très populaire pour Noël et les crémaillères",
+      ],
+      en: [
+        "Zero sizing guesswork—every household loves an extra throw",
+        "Stays fluffy without shedding after washing",
+        "Holiday & housewarming bestseller under $50",
+      ],
+    },
+    category: "home",
+    recipients: ["her", "him", "coworker"],
+    budgetTier: 50,
+    prices: { EUR: 34.9, USD: 36.99, GBP: 29.99, CAD: 46.99 },
+    isNew: true,
+    rating: 4.8,
+    reviewsLabel: "4.8 ★ (12,400+)",
+    badgeEmoji: "🛋️",
+    searchQuery: {
+      fr: "plaid sherpa reversible grand format canape",
+      en: "reversible sherpa fleece throw blanket large",
+    },
+    bundleSlugs: ["wax-sealed-soy-candle-amber-jar"],
+  },
+  {
+    slug: "automatic-cat-laser-motion-toy",
+    title: {
+      fr: "Jouet Chat Interactif Détecteur de Mouvement",
+      en: "Rechargeable Motion-Activated Cat Laser & Feather Toy",
+    },
+    tagline: {
+      fr: "Se déclenche tout seul quand votre chat passe devant",
+      en: "Auto-activates when your cat walks by while you work",
+    },
+    pitch: {
+      fr: "Trajectoires aléatoires silencieuses, arrêt automatique après 15 minutes pour préserver l'intérêt et batterie USB rechargeable.",
+      en: "Whisper-quiet randomized motion patterns with smart auto-shutoff and USB-C charging so indoor cats stay active.",
+    },
+    whyWePicked: {
+      fr: [
+        "Sauve vos visioconférences quand votre chat réclame à jouer",
+        "S'éteint seul pour ne pas épuiser l'animal",
+        "Batterie rechargeable : zéro pile à racheter",
+      ],
+      en: [
+        "Keeps indoor cats entertained during Zoom calls",
+        "Smart 15-minute cycle prevents overstimulation",
+        "USB rechargeable convenience",
+      ],
+    },
+    category: "pets",
+    recipients: ["petlover"],
+    budgetTier: 50,
+    prices: { EUR: 29.99, USD: 31.99, GBP: 26.99, CAD: 39.99 },
+    listPrices: { EUR: 39.99, USD: 42.99, GBP: 34.99, CAD: 49.99 },
+    dealPercent: 25,
+    isDeal: true,
+    rating: 4.5,
+    reviewsLabel: "4.5 ★ (3,900+)",
+    badgeEmoji: "🐈",
+    searchQuery: {
+      fr: "jouet interactif chat rechargeable automatique",
+      en: "rechargeable motion activated cat toy interactive",
+    },
+  },
+  {
+    slug: "magnetic-tiles-60-piece-starter",
+    title: {
+      fr: "Tuiles Magnétiques de Construction (60 pièces)",
+      en: "Translucent Magnetic Building Tiles (60-Piece Set)",
+    },
+    tagline: {
+      fr: "Le jouet STEM que les enfants utilisent de 3 à 9 ans",
+      en: "The open-ended STEM toy kids keep playing with for years",
+    },
+    pitch: {
+      fr: "Pièces translucides colorées aux aimants rivetés sécurisés pour bâtir châteaux, fusées et pistes à billes devant la fenêtre.",
+      en: "Rivet-secured translucent magnetic tiles that catch sunlight—builds castles, garages, and geometric towers for years.",
+    },
+    whyWePicked: {
+      fr: [
+        "Plastique ABS renforcé et aimants scellés par ultrasons",
+        "Encourage la géométrie et l'imagination sans écran",
+        "Compatible avec les grandes marques de tuiles magnétiques",
+      ],
+      en: [
+        "Ultrasonically sealed ABS tiles for safety",
+        "Sparks spatial thinking and creative play",
+        "Expands easily with other standard tile sets",
+      ],
+    },
+    category: "kids",
+    recipients: ["kids"],
+    budgetTier: 50,
+    prices: { EUR: 36.99, USD: 39.99, GBP: 33.99, CAD: 49.99 },
+    isFavorite: true,
+    rating: 4.8,
+    reviewsLabel: "4.8 ★ (16,500+)",
+    badgeEmoji: "🔷",
+    searchQuery: {
+      fr: "tuiles magnetiques construction enfant 60 pieces",
+      en: "magnetic building tiles 60 pieces kids stem",
+    },
+  },
+
+  // ================= UNDER 100 =================
+  {
+    slug: "gan-65w-3port-fast-charger-kit",
+    title: {
+      fr: "Chargeur GaN 65W 3 Ports + Câble Tressé 100W",
+      en: "65W GaN 3-Port Compact Charger + 100W Cable",
+    },
+    tagline: {
+      fr: "Un seul mini bloc pour charger MacBook, iPhone et écouteurs",
+      en: "One pocket charger powers your laptop, phone & earbuds",
+    },
+    pitch: {
+      fr: "Technologie GaN haute efficacité qui chauffe peu et remplace trois chargeurs encombrants dans votre sac de voyage.",
+      en: "Cool-running GaN tech replaces three bulky bricks with one pocket-sized 3-port powerhouse.",
+    },
+    whyWePicked: {
+      fr: [
+        "Indispensable pour voyageurs et télétravailleurs",
+        "Délivre 65W réels en USB-C Power Delivery",
+        "Cadeau tech ultra pratique que personne n'oublie dans un tiroir",
+      ],
+      en: [
+        "Travel essential for laptops, tablets, and phones",
+        "True 65W USB-C Power Delivery output",
+        "Practical tech gift that gets daily use",
+      ],
+    },
+    category: "tech",
+    recipients: ["him", "her", "coworker"],
+    budgetTier: 50,
+    prices: { EUR: 35.99, USD: 37.99, GBP: 32.99, CAD: 49.99 },
+    listPrices: { EUR: 49.99, USD: 54.99, GBP: 44.99, CAD: 64.99 },
+    dealPercent: 28,
+    isDeal: true,
+    rating: 4.8,
+    reviewsLabel: "4.8 ★ (11,300+)",
+    badgeEmoji: "⚡",
+    searchQuery: {
+      fr: "chargeur gan 65w 3 ports usb c",
+      en: "65w gan 3 port usb c charger",
+    },
+  },
+  {
+    slug: "smart-temperature-control-mug",
+    title: {
+      fr: "Mug Chauffant Intelligent avec Base Sans Fil",
+      en: "Smart Temperature-Controlled Mug with Coaster",
+    },
+    tagline: {
+      fr: "Votre café reste à la température idéale jusqu'à la dernière gorgée",
+      en: "Keeps coffee at your exact preferred temperature for hours",
+    },
+    pitch: {
+      fr: "En acier inoxydable mat avec base chauffante discrète qui maintient votre thé ou café à 55°C–65°C pendant toute la matinée.",
+      en: "Matte ceramic-coated stainless mug + wireless coaster keeps coffee or tea at your ideal drinking temperature all morning.",
+    },
+    whyWePicked: {
+      fr: [
+        "Met fin au café froid oublié entre deux réunions",
+        "Design premium sur un bureau",
+        "Cadeau haut de gamme très apprécié sous 100 €",
+      ],
+      en: [
+        "Solves the cold-coffee-during-meetings problem forever",
+        "Looks sleek on any modern desk",
+        "Memorable luxury-feel gift under $100",
+      ],
+    },
+    category: "kitchen",
+    recipients: ["her", "him", "coworker"],
+    budgetTier: 100,
+    prices: { EUR: 79.99, USD: 84.99, GBP: 74.99, CAD: 109.99 },
+    listPrices: { EUR: 99.99, USD: 109.99, GBP: 89.99, CAD: 129.99 },
+    dealPercent: 20,
+    isDeal: true,
+    isFavorite: true,
+    rating: 4.6,
+    reviewsLabel: "4.6 ★ (4,200+)",
+    badgeEmoji: "♨️",
+    searchQuery: {
+      fr: "mug chauffant intelligent tasse cafe bureau",
+      en: "smart temperature control coffee mug warmer",
+    },
+  },
+  {
+    slug: "portable-photo-printer-pocket",
+    title: {
+      fr: "Mini Imprimante Photo Poche Bluetooth",
+      en: "Pocket Bluetooth Instant Photo Printer",
+    },
+    tagline: {
+      fr: "Imprimez vos souvenirs smartphone en autocollants sans encre",
+      en: "Print peel-and-stick smartphone memories anywhere, ink-free",
+    },
+    pitch: {
+      fr: "Utilise la technologie thermique ZINK sans cartouche d'encre pour imprimer des photos résistantes en 45 secondes depuis iOS ou Android.",
+      en: "Zero-ink ZINK thermal printing turns phone snapshots into smudge-proof 2×3\" sticker prints in seconds.",
+    },
+    whyWePicked: {
+      fr: [
+        "Carton plein auprès des ados, couples et voyageurs",
+        "Pas d'encre à gérer, papier autocollant simple",
+        "Très photogénique à offrir avec un paquet de papier photo",
+      ],
+      en: [
+        "Huge favorite for teens, couples, and scrapbookers",
+        "No messy ink cartridges required",
+        "Easy bundle opportunity with extra ZINK photo paper",
+      ],
+    },
+    category: "tech",
+    recipients: ["her", "kids"],
+    budgetTier: 100,
+    prices: { EUR: 89.99, USD: 89.99, GBP: 79.99, CAD: 119.99 },
+    isNew: true,
+    rating: 4.6,
+    reviewsLabel: "4.6 ★ (7,900+)",
+    badgeEmoji: "📸",
+    searchQuery: {
+      fr: "mini imprimante photo poche bluetooth zink",
+      en: "pocket bluetooth photo printer zink",
+    },
+  },
+  {
+    slug: "essential-oil-stone-diffuser",
+    title: {
+      fr: "Diffuseur Huiles Essentielles Céramique Mate",
+      en: "Handcrafted Matte Ceramic Ultrasonic Diffuser",
+    },
+    tagline: {
+      fr: "Objet déco apaisant avec brume ultra-fine et minuterie",
+      en: "Sculptural home accent with whisper-quiet mist & timer",
+    },
+    pitch: {
+      fr: "Coque en céramique artisanale, lumière d'ambiance optionnelle et arrêt automatique quand le réservoir est vide.",
+      en: "Matte stoneware cover with subtle warm glow, continuous or intermittent misting, and automatic shutoff.",
+    },
+    whyWePicked: {
+      fr: [
+        "Ressemble à une pièce de créateur, pas à un gadget en plastique",
+        "Silencieux pour chambre ou salon",
+        "Cadeau bien-être élégant sous 100 €",
+      ],
+      en: [
+        "Looks like artisanal ceramic decor rather than plastic tech",
+        "Whisper-quiet for bedrooms and yoga corners",
+        "Elevated wellness gift under $100",
+      ],
+    },
+    category: "home",
+    recipients: ["her", "coworker"],
+    budgetTier: 100,
+    prices: { EUR: 64.9, USD: 69.99, GBP: 59.99, CAD: 89.99 },
+    rating: 4.7,
+    reviewsLabel: "4.7 ★ (3,100+)",
+    badgeEmoji: "🌿",
+    searchQuery: {
+      fr: "diffuseur huiles essentielles ceramique mate",
+      en: "matte ceramic ultrasonic essential oil diffuser",
+    },
+  },
+  {
+    slug: "pet-camera-treat-tosser-wifi",
+    title: {
+      fr: "Caméra Wi-Fi Animaux Full HD Audio Bidirectionnel",
+      en: "Full HD Wi-Fi Pet Camera with Night Vision & Audio",
+    },
+    tagline: {
+      fr: "Vérifiez que votre compagnon va bien et parlez-lui à distance",
+      en: "Check in on your dog or cat and talk to them from anywhere",
+    },
+    pitch: {
+      fr: "Grand angle 360°, vision nocturne nette, détection d'aboiement et audio clair sur smartphone sans abonnement obligatoire.",
+      en: "360-degree pan-tilt view, crisp night vision, motion/bark alerts, and two-way audio with local microSD support.",
+    },
+    whyWePicked: {
+      fr: [
+        "Rassure immédiatement les propriétaires qui partent au bureau",
+        "Fonctionne avec carte microSD sans abonnement mensuel forcé",
+        "Cadeau mémorable pour amoureux des animaux",
+      ],
+      en: [
+        "Peace of mind for pet parents returning to the office",
+        "Works with microSD storage—no mandatory monthly fee",
+        "Standout practical gift under $100",
+      ],
+    },
+    category: "pets",
+    recipients: ["petlover", "her", "him"],
+    budgetTier: 100,
+    prices: { EUR: 59.99, USD: 64.99, GBP: 54.99, CAD: 79.99 },
+    listPrices: { EUR: 79.99, USD: 84.99, GBP: 69.99, CAD: 99.99 },
+    dealPercent: 25,
+    isDeal: true,
+    rating: 4.7,
+    reviewsLabel: "4.7 ★ (19,400+)",
+    badgeEmoji: "📷",
+    searchQuery: {
+      fr: "camera surveillance animaux wifi 360 interieur",
+      en: "360 wifi pet camera indoor two way audio",
+    },
+  },
+
+  // ================= UNDER 150 =================
+  {
+    slug: "mechanical-keyboard-wireless-75",
+    title: {
+      fr: "Clavier Mécanique Compact 75% Sans Fil Hot-Swap",
+      en: "75% Wireless Gasket-Mount Mechanical Keyboard",
+    },
+    tagline: {
+      fr: "Frappe feutrée de studio, Bluetooth + 2,4 GHz, Mac & Windows",
+      en: "Creamy acoustic typing with tri-mode wireless for Mac & PC",
+    },
+    pitch: {
+      fr: "Format compact 75% avec molette de volume métal, mousses acoustiques et switchs lubrifiés remplaçables à chaud.",
+      en: "Compact 75% layout with aluminum volume knob, layered sound-dampening foam, and hot-swappable pre-lubed switches.",
+    },
+    whyWePicked: {
+      fr: [
+        "Qualité de frappe digne des claviers custom à 250 €",
+        "Compatible nativement macOS et Windows",
+        "Le cadeau ultime pour développeur, rédacteur ou gamer",
+      ],
+      en: [
+        "Custom-keyboard acoustics at half the boutique price",
+        "Seamless Mac/Windows layout switch",
+        "Dream gift for developers, writers, and gamers",
+      ],
+    },
+    category: "tech",
+    recipients: ["him", "her"],
+    budgetTier: 150,
+    prices: { EUR: 109.99, USD: 114.99, GBP: 99.99, CAD: 149.99 },
+    listPrices: { EUR: 139.99, USD: 149.99, GBP: 124.99, CAD: 179.99 },
+    dealPercent: 21,
+    isDeal: true,
+    isFavorite: true,
+    rating: 4.8,
+    reviewsLabel: "4.8 ★ (3,400+)",
+    badgeEmoji: "⌨️",
+    searchQuery: {
+      fr: "clavier mecanique 75 sans fil gasket hot swap",
+      en: "75 percent wireless gasket mechanical keyboard",
+    },
+    bundleSlugs: ["wool-felt-desk-mat", "led-monitor-light-bar"],
+  },
+  {
+    slug: "compact-digital-air-fryer-5l",
+    title: {
+      fr: "Friteuse Sans Huile Compacte 5,5L avec Fenêtre",
+      en: "5.5L Compact Air Fryer with Viewing Window",
+    },
+    tagline: {
+      fr: "Croustillant express en 15 min avec fenêtre de contrôle",
+      en: "Crispy weeknight meals in half the time with clear window",
+    },
+    pitch: {
+      fr: "Panier antiadhésif sans PFOA compatible lave-vaisselle, 8 programmes prédéfinis et fenêtre éclairée pour surveiller la cuisson.",
+      en: "Dishwasher-safe PFOA-free basket, 8 one-touch presets, and an illuminated window so you never over-crisp dinner.",
+    },
+    whyWePicked: {
+      fr: [
+        "La fenêtre évite d'ouvrir le tiroir toutes les 3 minutes",
+        "Format familial parfait sans encombrer le plan de travail",
+        "Meilleur cadeau maison pratique pour couple ou étudiant",
+      ],
+      en: [
+        "Viewing window eliminates guesswork mid-cook",
+        "Generous 5.5L basket with compact countertop footprint",
+        "Most-gifted kitchen upgrade for couples and grads",
+      ],
+    },
+    category: "kitchen",
+    recipients: ["her", "him", "coworker"],
+    budgetTier: 150,
+    prices: { EUR: 119.99, USD: 119.99, GBP: 104.99, CAD: 149.99 },
+    listPrices: { EUR: 149.99, USD: 149.99, GBP: 129.99, CAD: 189.99 },
+    dealPercent: 20,
+    isDeal: true,
+    isFavorite: true,
+    rating: 4.8,
+    reviewsLabel: "4.8 ★ (22,100+)",
+    badgeEmoji: "🍟",
+    searchQuery: {
+      fr: "air fryer friteuse sans huile 5l fenetre",
+      en: "5.5 qt air fryer viewing window",
+    },
+  },
+  {
+    slug: "wooden-balance-board-kids-family",
+    title: {
+      fr: "Planche d'Équilibre Courbée Bois Hêtre + Feutrine",
+      en: "Curved Beechwood Balance Board with Felt Base",
+    },
+    tagline: {
+      fr: "Pont, toboggan, bascule ou planche de fitness jusqu'à 200 kg",
+      en: "Open-ended rocker, bridge & balance trainer up to 440 lbs",
+    },
+    pitch: {
+      fr: "Fabriquée en hêtre laminé avec feutrine antidérapante silencieuse dessous pour protéger le parquet et encourager le mouvement.",
+      en: "Curved natural beechwood with acoustic floor-protecting felt underside—used for creative play by kids and mobility by adults.",
+    },
+    whyWePicked: {
+      fr: [
+        "Inspirée Montessori : sert autant aux enfants qu'aux parents",
+        "Feutrine intégrée qui préserve le parquet et réduit le bruit",
+        "Objet intemporel qui ne prend pas la poussière",
+      ],
+      en: [
+        "Montessori classic loved by toddlers, tweens, and parents",
+        "Protective felt bottom saves hardwood floors",
+        "Heirloom-grade wood build for big birthdays",
+      ],
+    },
+    category: "kids",
+    recipients: ["kids"],
+    budgetTier: 150,
+    prices: { EUR: 104.9, USD: 109.99, GBP: 94.99, CAD: 139.99 },
+    rating: 4.9,
+    reviewsLabel: "4.9 ★ (2,700+)",
+    badgeEmoji: "🪵",
+    searchQuery: {
+      fr: "planche equilibre bois enfant feutrine montessori",
+      en: "wooden balance board felt bottom kids",
+    },
+  },
+  {
+    slug: "automatic-wifi-pet-feeder-4l",
+    title: {
+      fr: "Distributeur Croquettes Automatique Wi-Fi 4L Inox",
+      en: "4L Wi-Fi Smart Pet Feeder with Stainless Bowl",
+    },
+    tagline: {
+      fr: "Programmez des portions exactes depuis votre téléphone",
+      en: "Schedule exact meal portions from your phone anywhere",
+    },
+    pitch: {
+      fr: "Réservoir hermétique anti-humidité, double alimentation secteur + piles de secours et bol inox hygiénique.",
+      en: "Airtight desiccant hopper, backup battery power, app meal schedules, and hygienic stainless steel bowl.",
+    },
+    whyWePicked: {
+      fr: [
+        "Fini les réveils à 5h30 du matin pour les croquettes",
+        "Secours sur piles en cas de coupure de courant",
+        "Grand cadeau utile pour tout foyer avec chat ou petit chien",
+      ],
+      en: [
+        "Stops 5 AM wake-up meows for breakfast",
+        "Battery backup keeps meals running during outages",
+        "Life-changing gift for cat or small-dog owners",
+      ],
+    },
+    category: "pets",
+    recipients: ["petlover"],
+    budgetTier: 150,
+    prices: { EUR: 109.99, USD: 114.99, GBP: 99.99, CAD: 144.99 },
+    rating: 4.7,
+    reviewsLabel: "4.7 ★ (8,800+)",
+    badgeEmoji: "🥣",
+    searchQuery: {
+      fr: "distributeur croquettes automatique wifi chat inox",
+      en: "wifi automatic cat feeder stainless steel bowl",
+    },
+  },
+];
+
+export interface GiftGuide {
+  slug: string;
+  emoji: string;
+  title: Record<Locale, string>;
+  subtitle: Record<Locale, string>;
+  intro: Record<Locale, string>;
+  accentBg: string;
+  filter: {
+    maxBudget?: BudgetTier;
+    category?: CategoryId;
+    recipient?: RecipientId;
+    productSlugs?: string[];
+  };
+}
+
+export const GIFT_GUIDES: GiftGuide[] = [
+  {
+    slug: "secret-santa-under-15",
+    emoji: "🎅",
+    title: {
+      fr: "Idées Secret Santa à moins de 15 €",
+      en: "Secret Santa Gifts Under $15",
+    },
+    subtitle: {
+      fr: "Utiles, malins et jamais gênants pour collègues ou amis",
+      en: "Clever, crowd-pleasing picks coworkers & friends actually keep",
+    },
+    intro: {
+      fr: "Oubliez les mugs impersonnels qui finissent au fond du placard. Voici des petites attentions à moins de 15 € qui surprennent et servent tous les jours.",
+      en: "Skip forgettable novelty mugs. Every under-$15 pick below solves a small daily annoyance or brings instant joy.",
+    },
+    accentBg: "from-rose-50 to-amber-50",
+    filter: { maxBudget: 15 },
+  },
+  {
+    slug: "wfh-desk-setup-upgrades",
+    emoji: "💻",
+    title: {
+      fr: "Upgrades Bureau & Télétravail (25 € – 150 €)",
+      en: "WFH & Desk Setup Upgrades",
+    },
+    subtitle: {
+      fr: "Éclairage sans reflet, ergonomie et claviers qui donnent envie de bosser",
+      en: "Glare-free lighting, ergonomics, and tactile gear for cleaner workdays",
+    },
+    intro: {
+      fr: "Des accessoires qui transforment un simple coin de table en poste de travail confortable, lumineux et ultra propre.",
+      en: "High-ROI workspace upgrades—from a $10 magnetic cable clip to a 75% gasket mechanical keyboard.",
+    },
+    accentBg: "from-sky-50 to-indigo-50",
+    filter: { category: "tech" },
+  },
+  {
+    slug: "coffee-kitchen-lover-gifts",
+    emoji: "☕",
+    title: {
+      fr: "Cadeaux Café & Cuisine qui font sensation",
+      en: "Coffee & Kitchen Lover Favorites",
+    },
+    subtitle: {
+      fr: "Barista à la maison, tasses design et équipements malins",
+      en: "Home-barista essentials, insulated glassware & smart cooking gear",
+    },
+    intro: {
+      fr: "Que ce soit pour un fan d'espresso ou quelqu'un qui adore équiper sa cuisine, ces valeurs sûres déclenchent toujours un sourire.",
+      en: "From 0.1g precision brew scales to double-wall glasses, these kitchen gifts punch way above their price tag.",
+    },
+    accentBg: "from-amber-50 to-orange-50",
+    filter: { category: "kitchen" },
+  },
+  {
+    slug: "screen-free-kids-gifts",
+    emoji: "🧸",
+    title: {
+      fr: "Cadeaux Enfants Sans Écran (3 à 12 ans)",
+      en: "Screen-Free Kids Gifts (Ages 3–12)",
+    },
+    subtitle: {
+      fr: "Construction, logique, jeu actif et créativité durable",
+      en: "Magnetic tiles, quick card games & heirloom wooden movement",
+    },
+    intro: {
+      fr: "Des jeux validés par les parents qui tiennent plus de deux jours sans piles bruyantes ni écran.",
+      en: "Parent-vetted toys that spark creativity and survive real playrooms without noisy screens.",
+    },
+    accentBg: "from-pink-50 to-violet-50",
+    filter: { category: "kids" },
+  },
+  {
+    slug: "cozy-home-housewarming",
+    emoji: "🕯️",
+    title: {
+      fr: "Maison Cosy & Idées Crémaillère",
+      en: "Cozy Home & Housewarming Picks",
+    },
+    subtitle: {
+      fr: "Lumières douces, plaids moelleux et bougies prêtes à offrir",
+      en: "Warm lighting, plush throws, and artisanal scent diffusers",
+    },
+    intro: {
+      fr: "Pas besoin de connaître les dimensions du salon : ces valeurs sûres réchauffent n'importe quel intérieur.",
+      en: "Zero sizing guesswork—elevated comfort gifts that fit seamlessly into any living space.",
+    },
+    accentBg: "from-violet-50 to-fuchsia-50",
+    filter: { category: "home" },
+  },
+  {
+    slug: "pet-lovers-gift-guide",
+    emoji: "🐾",
+    title: {
+      fr: "Le Meilleur pour Chiens, Chats & Leurs Humains",
+      en: "Best Gifts for Dogs, Cats & Pet Parents",
+    },
+    subtitle: {
+      fr: "Jeux d'intelligence, distributeurs et caméras rassurantes",
+      en: "Enrichment puzzles, smart feeders & peace-of-mind cameras",
+    },
+    intro: {
+      fr: "Les propriétaires d'animaux adorent recevoir des cadeaux qui facilitent leur quotidien ou amusent leur compagnon.",
+      en: "Thoughtful, durable picks that fight pet boredom and simplify daily routines for owners.",
+    },
+    accentBg: "from-emerald-50 to-teal-50",
+    filter: { category: "pets" },
+  },
+];
+
+export function getGuideProducts(guide: GiftGuide): Product[] {
+  return PRODUCTS.filter((p) => {
+    if (guide.filter.productSlugs && !guide.filter.productSlugs.includes(p.slug)) {
+      return false;
+    }
+    if (guide.filter.maxBudget && p.budgetTier > guide.filter.maxBudget) {
+      return false;
+    }
+    if (guide.filter.category && p.category !== guide.filter.category) {
+      return false;
+    }
+    if (guide.filter.recipient && !p.recipients.includes(guide.filter.recipient)) {
+      return false;
+    }
+    return true;
+  });
+}
+
+export function getProductBySlug(slug: string): Product | undefined {
+  return PRODUCTS.find((p) => p.slug === slug);
+}
+
+export function getGuidesForProduct(product: Product): GiftGuide[] {
+  return GIFT_GUIDES.filter((g) => getGuideProducts(g).some((item) => item.slug === product.slug));
+}
