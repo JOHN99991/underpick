@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Check, CheckCircle2, Info, Plus, Share2 } from "lucide-react";
+import { ArrowUpRight, Check, Info, Plus, Share2 } from "lucide-react";
 import {
   buildAmazonAffiliateUrl,
   formatMoney,
@@ -63,22 +63,22 @@ export function ProductDetailClient({
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 space-y-14">
-      <nav className="text-xs font-mono text-zinc-500 flex items-center gap-2">
-        <Link href={`/${locale}`} className="hover:text-[#18181B]">
+    <div className="mx-auto max-w-[1440px] px-5 py-10 sm:px-[30px] space-y-16">
+      <nav className="text-[12px] uppercase text-[#6C6C6C] flex items-center gap-2">
+        <Link href={`/${locale}`} className="hover:text-[#000000]">
           {dict.productPage.backHome}
         </Link>
         <span>/</span>
-        <Link href={`/${locale}/under/${product.budgetTier}`} className="hover:text-[#18181B]">
+        <Link href={`/${locale}/under/${product.budgetTier}`} className="hover:text-[#000000]">
           ≤ {formatMoney(product.budgetTier, storefront)}
         </Link>
         <span>/</span>
-        <span className="text-[#18181B] truncate">{product.title[locale]}</span>
+        <span className="text-[#000000] truncate">{product.title[locale]}</span>
       </nav>
 
-      {/* Main 2-Column Editorial Product View */}
-      <div className="grid gap-10 lg:grid-cols-12 items-start">
-        <div className="lg:col-span-5 rounded-3xl border border-[#E5E0D8] bg-white overflow-hidden h-80 sm:h-[420px]">
+      {/* Main 50/50 Ruled Editorial Split */}
+      <div className="grid lg:grid-cols-12 border border-[#000000] bg-[#FFFFFF]">
+        <div className="lg:col-span-6 min-h-[360px] sm:min-h-[480px] border-b lg:border-b-0 lg:border-r border-[#000000]">
           <ProductArtwork
             category={product.category}
             emoji={product.badgeEmoji}
@@ -88,94 +88,98 @@ export function ProductDetailClient({
           />
         </div>
 
-        <div className="lg:col-span-7 space-y-5">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-500">
-            <span>{categoryMeta?.label[locale]}</span>
-            <span>•</span>
-            <span>≤ {formatMoney(product.budgetTier, storefront)}</span>
-            <span>•</span>
-            <span className="text-[#18181B] font-bold">{product.reviewsLabel}</span>
+        <div className="lg:col-span-6 p-[30px] sm:p-[48px] flex flex-col justify-between space-y-6">
+          <div className="space-y-5">
+            <div className="flex flex-wrap items-center gap-3 text-[12px] uppercase text-[#6C6C6C]">
+              <span>{categoryMeta?.label[locale]}</span>
+              <span>/</span>
+              <span>≤ {formatMoney(product.budgetTier, storefront)}</span>
+              <span>/</span>
+              <span className="text-[#000000]">{product.reviewsLabel}</span>
+            </div>
+
+            <h1 className="text-[30px] sm:text-[36px] leading-[1.15] font-normal text-[#000000]">
+              {product.title[locale]}
+            </h1>
+            <p className="text-[16px] text-[#000000]">{product.tagline[locale]}</p>
+            <p className="text-[15px] leading-[24px] text-[#6C6C6C]">{product.pitch[locale]}</p>
+
+            {/* Recipients */}
+            <div className="flex flex-wrap gap-2">
+              {product.recipients.map((recId) => {
+                const rec = RECIPIENTS.find((r) => r.id === recId);
+                if (!rec) return null;
+                return (
+                  <span
+                    key={recId}
+                    className="border border-[#000000] bg-[#F3F3F3] px-3 py-1 text-[11px] uppercase text-[#000000]"
+                  >
+                    {rec.label[locale]}
+                  </span>
+                );
+              })}
+            </div>
+
+            {/* Why we picked it */}
+            <div className="border-t border-[#000000] pt-5">
+              <h2 className="text-[12px] uppercase text-[#6C6C6C]">
+                {dict.productPage.whyPicked}
+              </h2>
+              <ul className="mt-3 space-y-2 text-[14px] text-[#000000]">
+                {product.whyWePicked[locale].map((reason) => (
+                  <li key={reason} className="flex items-start gap-2.5">
+                    <span>—</span>
+                    <span>{reason}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-          <h1 className="font-editorial text-3xl sm:text-5xl font-bold tracking-tight text-[#18181B] leading-tight">
-            {product.title[locale]}
-          </h1>
-          <p className="text-base font-semibold text-[#D94E28]">{product.tagline[locale]}</p>
-          <p className="text-base leading-relaxed text-zinc-600">{product.pitch[locale]}</p>
-
-          <div className="flex flex-wrap gap-2">
-            {product.recipients.map((recId) => {
-              const rec = RECIPIENTS.find((r) => r.id === recId);
-              if (!rec) return null;
-              return (
-                <span
-                  key={recId}
-                  className="rounded-full border border-[#DDD6C9] bg-white px-3 py-1 text-xs font-semibold text-zinc-700"
-                >
-                  {rec.emoji} {rec.label[locale]}
-                </span>
-              );
-            })}
-          </div>
-
-          {/* Editorial Notes */}
-          <div className="rounded-2xl border border-[#E5E0D8] bg-white p-5">
-            <h2 className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400">
-              {dict.productPage.whyPicked}
-            </h2>
-            <ul className="mt-3 space-y-2.5">
-              {product.whyWePicked[locale].map((reason) => (
-                <li key={reason} className="flex items-start gap-2.5 text-sm text-zinc-700">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#3F5E3B] mt-0.5" />
-                  <span>{reason}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Purchase & Gift Box Card */}
-          <div className="rounded-2xl border border-[#18181B] bg-white p-6 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-4">
+          {/* Purchase Box */}
+          <div className="border-t border-[#000000] pt-6 space-y-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-4">
               <div>
-                <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+                <span className="text-[12px] uppercase text-[#6C6C6C]">
                   {storefront.domain}
                 </span>
-                <div className="flex items-baseline gap-2.5 mt-0.5">
-                  <span className="font-editorial text-3xl font-bold text-[#18181B]">
+                <div className="flex items-baseline gap-3 mt-1">
+                  <span className="text-[30px] font-normal text-[#000000]">
                     ~{formatMoney(product.prices[storefront.currency], storefront)}
                   </span>
                   {product.listPrices && (
-                    <span className="text-sm text-zinc-400 line-through">
+                    <span className="text-[16px] text-[#6C6C6C] line-through">
                       {formatMoney(product.listPrices[storefront.currency], storefront)}
                     </span>
                   )}
                   {product.dealPercent && (
-                    <span className="rounded-full bg-[#D94E28] px-2.5 py-0.5 text-xs font-mono font-bold text-white">
+                    <span className="inline-flex items-center gap-1.5 border border-[#000000] px-2 py-0.5 text-[11px] uppercase text-[#000000]">
+                      <span className="h-[6px] w-[6px] rounded-full bg-[#FB2C36]" />
                       -{product.dealPercent}%
                     </span>
                   )}
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={() => toggleItem(product.slug)}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-5 py-3 text-xs font-bold transition-colors cursor-pointer ${
+                  className={`h-[50px] inline-flex items-center gap-1.5 border border-[#000000] px-5 text-[12px] font-medium uppercase cursor-pointer ${
                     inBox
-                      ? "border-[#3F5E3B] bg-[#3F5E3B] text-white"
-                      : "border-[#18181B] bg-[#F7F5F0] text-[#18181B] hover:bg-[#EAE5DC]"
+                      ? "bg-[#1D1D1B] text-[#FFFFFF]"
+                      : "bg-[#FFFFFF] text-[#000000] hover:bg-[#F3F3F3]"
                   }`}
                 >
                   {inBox ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
                   <span>
                     {inBox
                       ? locale === "fr"
-                        ? "Dans mon coffret"
-                        : "In Gift Box"
+                        ? "DANS LE COFFRET"
+                        : "IN BOX"
                       : locale === "fr"
-                      ? "Ajouter au coffret"
-                      : "Add to Gift Box"}
+                      ? "AJOUTER AU COFFRET"
+                      : "ADD TO BOX"}
                   </span>
                 </button>
 
@@ -183,7 +187,7 @@ export function ProductDetailClient({
                   href={amazonUrl}
                   target="_blank"
                   rel="noopener noreferrer nofollow sponsored"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#D94E28] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#C0411E] transition-colors"
+                  className="h-[50px] inline-flex items-center justify-center gap-1.5 bg-[#1D1D1B] px-6 text-[13px] font-normal uppercase text-[#FFFFFF] hover:bg-[#000000] transition-colors"
                 >
                   <span>{dict.productPage.checkAmazon}</span>
                   <ArrowUpRight className="h-4 w-4" />
@@ -191,50 +195,49 @@ export function ProductDetailClient({
               </div>
             </div>
 
-            <div className="flex items-start gap-2 text-xs text-zinc-500 border-t border-[#EFECE6] pt-3">
-              <Info className="h-4 w-4 shrink-0 text-zinc-400 mt-0.5" />
-              <p className="leading-relaxed">
+            <div className="flex items-start gap-2 text-[12px] text-[#6C6C6C]">
+              <Info className="h-3.5 w-3.5 shrink-0 mt-0.5" />
+              <p className="leading-[18px]">
                 {dict.productPage.amazonNotice} {dict.card.priceDisclaimer}
               </p>
             </div>
-          </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="text-xs font-semibold text-zinc-500">
-              {dict.productPage.shareTitle}:
-            </span>
-            <button
-              type="button"
-              onClick={handleCopy}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#DDD6C9] bg-white px-3.5 py-1.5 text-xs font-bold text-zinc-700 hover:border-[#18181B] cursor-pointer"
-            >
-              {copied ? <Check className="h-3.5 w-3.5 text-[#3F5E3B]" /> : <Share2 className="h-3.5 w-3.5" />}
-              <span>{copied ? dict.productPage.copied : dict.productPage.copyLink}</span>
-            </button>
-            <a
-              href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(
-                `${SITE_CONFIG.siteUrl.replace(/\/$/, "")}/${locale}/product/${product.slug}`
-              )}&description=${encodeURIComponent(
-                `${product.title[locale]} — ${product.tagline[locale]}`
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#E60023]/30 bg-[#E60023]/5 px-3.5 py-1.5 text-xs font-bold text-[#E60023] hover:bg-[#E60023] hover:text-white transition-colors"
-            >
-              <span>📌 {locale === "fr" ? "Épingler sur Pinterest" : "Pin on Pinterest"}</span>
-            </a>
+            <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-[#000000]/15 text-[12px] uppercase">
+              <button
+                type="button"
+                onClick={handleCopy}
+                className="inline-flex items-center gap-1.5 border border-[#000000] px-3 py-1.5 text-[#000000] hover:bg-[#F3F3F3] cursor-pointer"
+              >
+                {copied ? <Check className="h-3.5 w-3.5" /> : <Share2 className="h-3.5 w-3.5" />}
+                <span>{copied ? dict.productPage.copied : dict.productPage.copyLink}</span>
+              </button>
+              <a
+                href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(
+                  `${SITE_CONFIG.siteUrl.replace(/\/$/, "")}/${locale}/product/${product.slug}`
+                )}&description=${encodeURIComponent(
+                  `${product.title[locale]} — ${product.tagline[locale]}`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 border border-[#000000] px-3 py-1.5 text-[#000000] hover:bg-[#F3F3F3]"
+              >
+                <span>{locale === "fr" ? "ÉPINGLER PINTEREST" : "PIN ON PINTEREST"}</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
       {/* Bundle Suggestions */}
       {bundleProducts.length > 0 && (
-        <section className="rounded-3xl border border-[#E5E0D8] bg-white p-6 sm:p-8">
-          <h2 className="font-editorial text-2xl font-bold text-[#18181B]">
-            {dict.productPage.bundleTitle}
-          </h2>
-          <p className="mt-1 text-sm text-zinc-600 mb-6">{dict.productPage.bundleSubtitle}</p>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="space-y-5">
+          <div className="border-b border-[#000000] pb-4">
+            <h2 className="text-[24px] font-normal uppercase text-[#000000]">
+              {dict.productPage.bundleTitle}
+            </h2>
+            <p className="mt-1 text-[14px] text-[#6C6C6C]">{dict.productPage.bundleSubtitle}</p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#000000] border border-[#000000]">
             {bundleProducts.map((bp, i) => (
               <CatalogProductCard
                 key={bp.slug}
@@ -249,22 +252,22 @@ export function ProductDetailClient({
 
       {/* Guides */}
       {guides.length > 0 && (
-        <section>
-          <h2 className="font-editorial text-2xl font-bold text-[#18181B] mb-4">
+        <section className="space-y-5">
+          <h2 className="text-[24px] font-normal uppercase text-[#000000] border-b border-[#000000] pb-4">
             {dict.productPage.inGuides}
           </h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#000000] border border-[#000000]">
             {guides.map((g) => (
               <Link
                 key={g.slug}
                 href={`/${locale}/guides/${g.slug}`}
-                className="rounded-2xl border border-[#E5E0D8] bg-white p-5 hover:border-[#18181B] transition-colors"
+                className="bg-[#FFFFFF] p-[24px] hover:bg-[#F3F3F3] transition-colors"
               >
-                <span className="text-2xl">{g.emoji}</span>
-                <h3 className="mt-2 font-editorial text-base font-bold text-[#18181B]">
+                <span className="text-xl">{g.emoji}</span>
+                <h3 className="mt-3 text-[18px] font-normal text-[#000000]">
                   {g.title[locale]}
                 </h3>
-                <p className="mt-1 text-xs text-zinc-600">{g.subtitle[locale]}</p>
+                <p className="mt-1.5 text-[14px] text-[#6C6C6C]">{g.subtitle[locale]}</p>
               </Link>
             ))}
           </div>
@@ -273,11 +276,11 @@ export function ProductDetailClient({
 
       {/* Related */}
       {relatedProducts.length > 0 && (
-        <section>
-          <h2 className="font-editorial text-2xl font-bold text-[#18181B] mb-4">
+        <section className="space-y-5">
+          <h2 className="text-[24px] font-normal uppercase text-[#000000] border-b border-[#000000] pb-4">
             {dict.productPage.relatedTitle}
           </h2>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#000000] border border-[#000000]">
             {relatedProducts.map((rp, i) => (
               <CatalogProductCard
                 key={rp.slug}

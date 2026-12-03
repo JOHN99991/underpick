@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Gift, Globe, Menu, Shuffle, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import {
   DEFAULT_STOREFRONT_BY_LOCALE,
   STOREFRONTS,
@@ -41,71 +41,48 @@ export function Header({ locale }: { locale: Locale }) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E5E0D8] bg-[#F7F5F0]/92 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-        {/* Editorial Serif Wordmark */}
-        <Link href={`/${locale}`} className="flex items-baseline gap-2 group">
-          <span className="font-editorial text-2xl font-bold tracking-tight text-[#18181B]">
-            UnderPick<span className="text-[#D94E28]">.</span>
-          </span>
-          <span className="hidden lg:inline-block text-[10px] font-mono uppercase tracking-[0.18em] text-zinc-400">
-            {locale === "fr" ? "Concept Store Malin" : "Curated Finds"}
-          </span>
-        </Link>
+    <header className="sticky top-0 z-40 border-b border-[#000000] bg-[#FFFFFF]">
+      <div className="mx-auto flex h-[58px] max-w-[1440px] items-center justify-between px-5 sm:px-[30px]">
+        {/* Left: Wordmark + Primary Nav */}
+        <div className="flex items-center gap-8">
+          <Link
+            href={`/${locale}`}
+            className="flex items-center gap-2 text-[16px] font-normal uppercase text-[#000000]"
+          >
+            <span className="inline-block h-[7px] w-[7px] rounded-full bg-[#FB2C36]" />
+            <span>UNDERPICK</span>
+          </Link>
 
-        {/* Center Minimal Nav */}
-        <nav
-          aria-label="Main navigation"
-          className="hidden md:flex items-center gap-6 text-xs font-semibold tracking-wide text-zinc-600"
-        >
-          <Link
-            href={`/${locale}#budget-studio`}
-            className="hover:text-[#18181B] transition-colors"
+          <nav
+            aria-label="Main navigation"
+            className="hidden md:flex items-center gap-6 text-[14px] font-normal uppercase text-[#1D1D1B]"
           >
-            {locale === "fr" ? "Studio Budget" : "Budget Studio"}
-          </Link>
-          <Link
-            href={`/${locale}#roulette`}
-            className="inline-flex items-center gap-1 hover:text-[#D94E28] transition-colors"
-          >
-            <Shuffle className="h-3.5 w-3.5" />
-            <span>{locale === "fr" ? "Duel Express" : "Quick Match"}</span>
-          </Link>
-          <Link
-            href={`/${locale}/deals`}
-            className="hover:text-[#18181B] transition-colors"
-          >
-            {dict.nav.deals}
-          </Link>
-          <Link
-            href={`/${locale}/guides`}
-            className="hover:text-[#18181B] transition-colors"
-          >
-            {dict.nav.guides}
-          </Link>
-          <Link
-            href={`/${locale}/under/25`}
-            className="hover:text-[#18181B] transition-colors"
-          >
-            ≤ {formatMoney(25, storefront)}
-          </Link>
-        </nav>
+            <Link href={`/${locale}#budget-studio`} className="hover:text-[#6C6C6C] transition-colors">
+              {locale === "fr" ? "BUDGET" : "BUDGET"}
+            </Link>
+            <Link href={`/${locale}/deals`} className="hover:text-[#6C6C6C] transition-colors">
+              {dict.nav.deals}
+            </Link>
+            <Link href={`/${locale}/guides`} className="hover:text-[#6C6C6C] transition-colors">
+              {dict.nav.guides}
+            </Link>
+            <Link href={`/${locale}#roulette`} className="hover:text-[#6C6C6C] transition-colors">
+              {locale === "fr" ? "SÉLECTION EXPRESS" : "QUICK MATCH"}
+            </Link>
+          </nav>
+        </div>
 
-        {/* Right Controls: Language, Storefront, Gift Box Drawer */}
-        <div className="flex items-center gap-2">
-          {/* FR / EN Toggle */}
-          <div
-            className="inline-flex items-center rounded-full border border-[#DDD6C9] bg-white p-0.5 text-[11px] font-bold"
-            role="group"
-            aria-label="Language switcher"
-          >
+        {/* Right: Language, Storefront, Gift Box */}
+        <div className="flex items-center gap-4 text-[14px] font-normal uppercase text-[#1D1D1B]">
+          {/* FR / EN */}
+          <div className="inline-flex items-center border border-[#000000]" role="group" aria-label="Language switcher">
             <Link
               href={switchLocaleHref("fr")}
               onClick={() => handleLanguageChange("fr")}
-              className={`rounded-full px-2.5 py-1 transition-colors ${
+              className={`px-2.5 py-1 text-[12px] transition-colors ${
                 locale === "fr"
-                  ? "bg-[#18181B] text-white"
-                  : "text-zinc-500 hover:text-zinc-900"
+                  ? "bg-[#1D1D1B] text-[#FFFFFF]"
+                  : "bg-[#FFFFFF] text-[#000000] hover:bg-[#F3F3F3]"
               }`}
             >
               FR
@@ -113,53 +90,44 @@ export function Header({ locale }: { locale: Locale }) {
             <Link
               href={switchLocaleHref("en")}
               onClick={() => handleLanguageChange("en")}
-              className={`rounded-full px-2.5 py-1 transition-colors ${
+              className={`px-2.5 py-1 text-[12px] border-l border-[#000000] transition-colors ${
                 locale === "en"
-                  ? "bg-[#18181B] text-white"
-                  : "text-zinc-500 hover:text-zinc-900"
+                  ? "bg-[#1D1D1B] text-[#FFFFFF]"
+                  : "bg-[#FFFFFF] text-[#000000] hover:bg-[#F3F3F3]"
               }`}
             >
               EN
             </Link>
           </div>
 
-          {/* Storefront Selector */}
-          <div className="relative hidden sm:flex items-center">
-            <Globe className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-zinc-400" />
-            <select
-              aria-label={dict.nav.langAndStore}
-              value={storefrontCode}
-              onChange={(e) => setStorefrontCode(e.target.value as StorefrontCode)}
-              className="appearance-none rounded-full border border-[#DDD6C9] bg-white pl-7 pr-6 py-1.5 text-[11px] font-bold text-zinc-700 hover:border-zinc-400 focus:outline-none cursor-pointer"
-            >
-              {(Object.keys(STOREFRONTS) as StorefrontCode[]).map((code) => (
-                <option key={code} value={code}>
-                  {code} · {STOREFRONTS[code].symbol}
-                </option>
-              ))}
-            </select>
-          </div>
+          {/* Amazon Storefront */}
+          <select
+            aria-label={dict.nav.langAndStore}
+            value={storefrontCode}
+            onChange={(e) => setStorefrontCode(e.target.value as StorefrontCode)}
+            className="hidden sm:block border-b border-[#1D1D1B] bg-transparent py-1 pr-2 text-[12px] font-normal uppercase text-[#000000] focus:outline-none cursor-pointer"
+          >
+            {(Object.keys(STOREFRONTS) as StorefrontCode[]).map((code) => (
+              <option key={code} value={code}>
+                {code} ({STOREFRONTS[code].symbol})
+              </option>
+            ))}
+          </select>
 
-          {/* Gift Box Builder Trigger */}
+          {/* Gift Box Trigger */}
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#18181B] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#D94E28] transition-colors cursor-pointer"
+            className="border border-[#000000] bg-[#1D1D1B] px-3.5 py-1.5 text-[12px] font-medium uppercase text-[#FFFFFF] hover:bg-[#000000] transition-colors cursor-pointer"
           >
-            <Gift className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">
-              {locale === "fr" ? "Coffret" : "Gift Box"}
-            </span>
-            <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-white/20 px-1 text-[10px] font-extrabold">
-              {items.length}
-            </span>
+            {locale === "fr" ? "COFFRET" : "BOX"} ({items.length})
           </button>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Menu Toggle */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
-            className="inline-flex items-center justify-center rounded-full border border-[#DDD6C9] bg-white p-2 text-zinc-700 md:hidden"
+            className="md:hidden border border-[#000000] p-1.5 text-[#000000]"
             aria-label="Toggle menu"
           >
             {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -167,46 +135,30 @@ export function Header({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="border-t border-[#E5E0D8] bg-white px-4 py-4 md:hidden space-y-4">
-          <div className="flex flex-wrap gap-2">
-            <Link
-              href={`/${locale}#budget-studio`}
-              onClick={() => setMobileMenuOpen(false)}
-              className="rounded-full bg-[#18181B] px-3.5 py-1.5 text-xs font-bold text-white"
-            >
-              {locale === "fr" ? "Studio Budget" : "Budget Studio"}
+        <div className="border-t border-[#000000] bg-[#FFFFFF] px-5 py-5 md:hidden space-y-4 text-[14px] uppercase">
+          <div className="flex flex-col gap-3">
+            <Link href={`/${locale}#budget-studio`} onClick={() => setMobileMenuOpen(false)}>
+              {locale === "fr" ? "STUDIO BUDGET" : "BUDGET STUDIO"}
             </Link>
-            <Link
-              href={`/${locale}#roulette`}
-              onClick={() => setMobileMenuOpen(false)}
-              className="rounded-full bg-[#F7F5F0] border border-[#E5E0D8] px-3.5 py-1.5 text-xs font-bold text-zinc-800"
-            >
-              {locale === "fr" ? "Duel Express" : "Quick Match"}
-            </Link>
-            <Link
-              href={`/${locale}/deals`}
-              onClick={() => setMobileMenuOpen(false)}
-              className="rounded-full bg-[#F7F5F0] border border-[#E5E0D8] px-3.5 py-1.5 text-xs font-bold text-zinc-800"
-            >
+            <Link href={`/${locale}/deals`} onClick={() => setMobileMenuOpen(false)}>
               {dict.nav.deals}
             </Link>
-            <Link
-              href={`/${locale}/guides`}
-              onClick={() => setMobileMenuOpen(false)}
-              className="rounded-full bg-[#F7F5F0] border border-[#E5E0D8] px-3.5 py-1.5 text-xs font-bold text-zinc-800"
-            >
+            <Link href={`/${locale}/guides`} onClick={() => setMobileMenuOpen(false)}>
               {dict.nav.guides}
             </Link>
+            <Link href={`/${locale}#roulette`} onClick={() => setMobileMenuOpen(false)}>
+              {locale === "fr" ? "SÉLECTION EXPRESS" : "QUICK MATCH"}
+            </Link>
           </div>
-          <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#E5E0D8]">
+          <div className="flex flex-wrap gap-2 border-t border-[#000000] pt-4">
             {BUDGET_TIERS.map((b) => (
               <Link
                 key={b.tier}
                 href={`/${locale}/under/${b.tier}`}
                 onClick={() => setMobileMenuOpen(false)}
-                className="rounded-full border border-[#E5E0D8] px-3 py-1 text-xs font-semibold text-zinc-700"
+                className="border border-[#000000] px-3 py-1 text-[12px]"
               >
                 ≤ {formatMoney(b.tier, storefront)}
               </Link>

@@ -2,16 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  CheckCircle2,
-  Gift,
-  Plus,
-  Search,
-  SlidersHorizontal,
-} from "lucide-react";
+import { ArrowUpRight, Check, Plus } from "lucide-react";
 import {
   buildAmazonAffiliateUrl,
   formatMoney,
@@ -37,13 +28,10 @@ export function HomeClient({ locale }: { locale: Locale }) {
   const { storefront } = useStorefront();
   const { toggleItem, hasItem, setIsOpen, items } = useGiftBox();
 
-  // Interactive Budget Studio state
   const [maxBudget, setMaxBudget] = useState<number>(50);
   const [selectedCategory, setSelectedCategory] = useState<CategoryId | "all">("all");
   const [selectedRecipient, setSelectedRecipient] = useState<RecipientId | "all">("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const [newsletterEmail, setNewsletterEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
 
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -78,58 +66,44 @@ export function HomeClient({ locale }: { locale: Locale }) {
   );
 
   return (
-    <div className="space-y-16 pb-12">
-      {/* 1. ORIGINAL EDITORIAL SPLIT HERO + LIVE BUDGET SLIDER */}
-      <section
-        id="budget-studio"
-        className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 sm:pt-12"
-      >
-        <div className="grid gap-8 lg:grid-cols-12 items-stretch">
-          {/* Left Column: Editorial Headline + Tactile Budget Slider */}
-          <div className="lg:col-span-7 flex flex-col justify-between rounded-3xl border border-[#E5E0D8] bg-white p-7 sm:p-10 shadow-[0_18px_40px_-28px_rgba(24,24,27,0.2)]">
+    <div className="space-y-24">
+      {/* 1. ARCHITECTURAL SPLIT HERO STAGE (#D9D9D9 Packaging Gray + #FFFFFF Manifesto & Budget Control) */}
+      <section id="budget-studio" className="border-b border-[#000000]">
+        <div className="mx-auto max-w-[1440px] grid lg:grid-cols-12">
+          {/* Left: Manifesto & Live Budget Control */}
+          <div className="lg:col-span-6 p-[30px] sm:p-[48px] lg:p-[64px] flex flex-col justify-between bg-[#FFFFFF] border-b lg:border-b-0 lg:border-r border-[#000000]">
             <div>
-              <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-500">
-                <span className="inline-block h-2 w-2 rounded-full bg-[#D94E28]" />
+              <p className="text-[12px] uppercase text-[#6C6C6C] flex items-center gap-2">
+                <span className="h-[6px] w-[6px] rounded-full bg-[#FB2C36]" />
                 <span>
                   {locale === "fr"
-                    ? `SÉLECTION INDÉPENDANTE · ${storefront.domain.toUpperCase()}`
-                    : `INDEPENDENT CURATION · ${storefront.domain.toUpperCase()}`}
+                    ? `CATALOGUE CURATÉ · ${storefront.domain.toUpperCase()}`
+                    : `CURATED ATLAS · ${storefront.domain.toUpperCase()}`}
                 </span>
-              </div>
+              </p>
 
-              <h1 className="mt-4 font-editorial text-4xl sm:text-5xl font-bold tracking-tight text-[#18181B] leading-[1.08]">
-                {locale === "fr" ? (
-                  <>
-                    L&apos;art d&apos;offrir{" "}
-                    <span className="italic text-[#D94E28]">juste</span>, au prix exact.
-                  </>
-                ) : (
-                  <>
-                    Curated Amazon objects,{" "}
-                    <span className="italic text-[#D94E28]">tailored</span> to your budget.
-                  </>
-                )}
+              <h1 className="mt-6 text-[32px] sm:text-[42px] leading-[1.12] font-normal uppercase text-[#000000]">
+                {locale === "fr"
+                  ? "OBJETS UTILES & IDÉES CADEAUX, CLASSÉS AU BUDGET EXACT."
+                  : "USEFUL OBJECTS & GIFT FINDS, RULED BY EXACT BUDGET."}
               </h1>
 
-              <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-zinc-600">
+              <p className="mt-5 max-w-lg text-[16px] leading-[24px] text-[#6C6C6C]">
                 {locale === "fr"
-                  ? "Ajustez votre plafond ci-dessous : le catalogue, la pépite vedette et votre coffret cadeau se mettent à jour en direct."
-                  : "Slide to set your exact spending cap—our curated shelf, featured spotlight, and custom Gift Box update live."}
+                  ? "Réglez votre plafond ci-dessous : l'objet vedette et la grille du catalogue s'adaptent instantanément."
+                  : "Set your exact budget cap below: the featured object and ruled catalog grid update in real time."}
               </p>
             </div>
 
-            {/* Interactive Budget Slider Panel */}
-            <div className="mt-8 rounded-2xl border border-[#E5E0D8] bg-[#F7F5F0] p-5 space-y-5">
-              <div className="flex items-end justify-between gap-4">
-                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-500">
-                  <SlidersHorizontal className="h-3.5 w-3.5 text-[#D94E28]" />
-                  <span>
-                    {locale === "fr" ? "Votre budget maximum" : "Your max budget"}
-                  </span>
-                </div>
-                <div className="font-editorial text-3xl sm:text-4xl font-bold text-[#18181B] leading-none">
+            {/* Sharp Budget Slider Control */}
+            <div className="mt-10 border-t border-[#000000] pt-6 space-y-5">
+              <div className="flex items-baseline justify-between">
+                <span className="text-[12px] uppercase text-[#6C6C6C]">
+                  {locale === "fr" ? "BUDGET MAXIMUM" : "MAXIMUM BUDGET"}
+                </span>
+                <span className="text-[30px] leading-[36px] font-normal text-[#000000]">
                   {formatMoney(maxBudget, storefront)}
-                </div>
+                </span>
               </div>
 
               <input
@@ -140,25 +114,25 @@ export function HomeClient({ locale }: { locale: Locale }) {
                 value={maxBudget}
                 onChange={(e) => setMaxBudget(Number(e.target.value))}
                 aria-label="Maximum budget slider"
-                className="editorial-slider w-full"
+                className="atlas-slider w-full"
               />
 
-              <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400">
+              <div className="flex items-center justify-between text-[12px] text-[#6C6C6C]">
                 <span>{formatMoney(15, storefront)}</span>
                 <span>{formatMoney(50, storefront)}</span>
                 <span>{formatMoney(100, storefront)}</span>
                 <span>{formatMoney(150, storefront)}</span>
               </div>
 
-              {/* Quick Category Pills */}
-              <div className="flex flex-wrap gap-1.5 pt-2 border-t border-[#E5E0D8]">
+              {/* Category Tabs (Sharp 1px) */}
+              <div className="flex flex-wrap gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setSelectedCategory("all")}
-                  className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`border border-[#000000] px-3 py-1.5 text-[12px] font-medium uppercase transition-colors cursor-pointer ${
                     selectedCategory === "all"
-                      ? "bg-[#18181B] text-white"
-                      : "bg-white border border-[#DDD6C9] text-zinc-700 hover:border-zinc-500"
+                      ? "bg-[#1D1D1B] text-[#FFFFFF]"
+                      : "bg-[#FFFFFF] text-[#000000] hover:bg-[#F3F3F3]"
                   }`}
                 >
                   {dict.categories.all}
@@ -168,10 +142,10 @@ export function HomeClient({ locale }: { locale: Locale }) {
                     key={c.id}
                     type="button"
                     onClick={() => setSelectedCategory(c.id)}
-                    className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`border border-[#000000] px-3 py-1.5 text-[12px] font-medium uppercase transition-colors cursor-pointer ${
                       selectedCategory === c.id
-                        ? "bg-[#18181B] text-white"
-                        : "bg-white border border-[#DDD6C9] text-zinc-700 hover:border-zinc-500"
+                        ? "bg-[#1D1D1B] text-[#FFFFFF]"
+                        : "bg-[#FFFFFF] text-[#000000] hover:bg-[#F3F3F3]"
                     }`}
                   >
                     {c.label[locale]}
@@ -181,22 +155,20 @@ export function HomeClient({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          {/* Right Column: Live Dynamic Spotlight Object (Updates with Slider!) */}
-          <div className="lg:col-span-5 flex flex-col justify-between rounded-3xl bg-[#18181B] p-6 sm:p-8 text-white">
-            <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-400">
+          {/* Right: Packaging Gray (#D9D9D9) Product Stage */}
+          <div className="lg:col-span-6 bg-[#D9D9D9] p-[30px] sm:p-[48px] flex flex-col justify-between">
+            <div className="flex items-center justify-between text-[12px] uppercase text-[#000000]">
               <span>
                 {locale === "fr"
-                  ? `PÉPITE #1 SOUS ${formatMoney(maxBudget, storefront)}`
-                  : `#1 PICK UNDER ${formatMoney(maxBudget, storefront)}`}
+                  ? `OBJET N°01 · ≤ ${formatMoney(maxBudget, storefront)}`
+                  : `OBJECT NO. 01 · ≤ ${formatMoney(maxBudget, storefront)}`}
               </span>
-              <span className="text-[#F59E0B] font-bold">
-                ★ {spotlightProduct.rating.toFixed(1)}
-              </span>
+              <span>★ {spotlightProduct.rating.toFixed(1)}</span>
             </div>
 
             <Link
               href={`/${locale}/product/${spotlightProduct.slug}`}
-              className="my-5 block h-56 rounded-2xl overflow-hidden border border-zinc-800 group"
+              className="my-6 block aspect-[4/3] w-full border border-[#000000] bg-[#F3F3F3] group"
             >
               <ProductArtwork
                 category={spotlightProduct.category}
@@ -208,89 +180,85 @@ export function HomeClient({ locale }: { locale: Locale }) {
               />
             </Link>
 
-            <div className="space-y-3">
-              <Link href={`/${locale}/product/${spotlightProduct.slug}`}>
-                <h2 className="font-editorial text-2xl font-bold leading-snug text-white hover:text-[#F59E0B] transition-colors">
-                  {spotlightProduct.title[locale]}
-                </h2>
-              </Link>
-              <p className="text-xs leading-relaxed text-zinc-400 line-clamp-2">
+            <div className="border border-[#000000] bg-[#FFFFFF] p-6 space-y-3">
+              <div className="flex items-baseline justify-between gap-4">
+                <Link href={`/${locale}/product/${spotlightProduct.slug}`}>
+                  <h2 className="text-[20px] leading-[26px] font-normal text-[#000000] hover:text-[#6C6C6C]">
+                    {spotlightProduct.title[locale]}
+                  </h2>
+                </Link>
+                <span className="shrink-0 text-[18px] font-normal text-[#000000]">
+                  ~{formatMoney(spotlightProduct.prices[storefront.currency], storefront)}
+                </span>
+              </div>
+
+              <p className="text-[14px] leading-[20px] text-[#6C6C6C] line-clamp-2">
                 {spotlightProduct.pitch[locale]}
               </p>
 
-              <div className="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800">
-                <span className="font-editorial text-2xl font-bold text-white">
-                  ~{formatMoney(spotlightProduct.prices[storefront.currency], storefront)}
-                </span>
-
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => toggleItem(spotlightProduct.slug)}
-                    className={`inline-flex items-center gap-1 rounded-full border px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer ${
-                      spotlightInBox
-                        ? "border-[#3F5E3B] bg-[#3F5E3B] text-white"
-                        : "border-zinc-700 bg-zinc-900 text-zinc-200 hover:border-zinc-500"
-                    }`}
-                  >
-                    {spotlightInBox ? <Check className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
-                    <span>{locale === "fr" ? "Coffret" : "Box"}</span>
-                  </button>
-                  <a
-                    href={spotlightAmazonUrl}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow sponsored"
-                    className="inline-flex items-center gap-1 rounded-full bg-[#D94E28] px-4 py-2 text-xs font-bold text-white hover:bg-[#C0411E] transition-colors"
-                  >
-                    <span>Amazon</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                </div>
+              <div className="pt-2 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => toggleItem(spotlightProduct.slug)}
+                  className={`h-[44px] inline-flex items-center gap-1.5 border border-[#000000] px-4 text-[12px] font-medium uppercase cursor-pointer ${
+                    spotlightInBox
+                      ? "bg-[#1D1D1B] text-[#FFFFFF]"
+                      : "bg-[#FFFFFF] text-[#000000] hover:bg-[#F3F3F3]"
+                  }`}
+                >
+                  {spotlightInBox ? <Check className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
+                  <span>{locale === "fr" ? "AJOUTER AU COFFRET" : "ADD TO BOX"}</span>
+                </button>
+                <a
+                  href={spotlightAmazonUrl}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow sponsored"
+                  className="h-[44px] inline-flex items-center gap-1 bg-[#1D1D1B] px-5 text-[12px] font-normal uppercase text-[#FFFFFF] hover:bg-[#000000]"
+                >
+                  <span>{locale === "fr" ? "VOIR SUR AMAZON" : "VIEW ON AMAZON"}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. LIVE FILTERED CONCEPT-STORE SHELF */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 space-y-6">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#E5E0D8] pb-5">
+      {/* 2. RULED HAIRLINE PRODUCT ATLAS GRID */}
+      <section className="mx-auto max-w-[1440px] px-5 sm:px-[30px] space-y-6">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#000000] pb-5">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-400">
-              {locale === "fr"
-                ? `${filteredProducts.length} OBJETS SÉLECTIONNÉS · ≤ ${formatMoney(maxBudget, storefront)}`
-                : `${filteredProducts.length} CURATED OBJECTS · ≤ ${formatMoney(maxBudget, storefront)}`}
+            <p className="text-[12px] uppercase text-[#6C6C6C]">
+              {filteredProducts.length}{" "}
+              {locale === "fr" ? "OBJETS DISPONIBLES" : "OBJECTS AVAILABLE"} · ≤{" "}
+              {formatMoney(maxBudget, storefront)}
             </p>
-            <h2 className="mt-1 font-editorial text-3xl font-bold text-[#18181B]">
-              {locale === "fr" ? "La sélection en direct" : "Live Curated Shelf"}
+            <h2 className="mt-1 text-[24px] leading-[32px] font-normal uppercase text-[#000000]">
+              {locale === "fr" ? "SÉLECTION DU CATALOGUE" : "CATALOG SELECTION"}
             </h2>
           </div>
 
-          {/* Recipient filter + Instant Search */}
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-400" />
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={locale === "fr" ? "Filtrer par mot-clé..." : "Filter by keyword..."}
-                className="w-48 sm:w-56 rounded-full border border-[#DDD6C9] bg-white pl-8 pr-3.5 py-1.5 text-xs text-[#18181B] placeholder-zinc-400 focus:border-[#18181B] focus:outline-none"
-              />
-            </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={locale === "fr" ? "Rechercher un objet..." : "Search objects..."}
+              className="w-52 border-b border-[#1D1D1B] bg-transparent px-2 py-1.5 text-[14px] text-[#000000] placeholder-[#6C6C6C] focus:outline-none"
+            />
 
             <select
               aria-label={dict.filters.forWho}
               value={selectedRecipient}
               onChange={(e) => setSelectedRecipient(e.target.value as RecipientId | "all")}
-              className="rounded-full border border-[#DDD6C9] bg-white px-3.5 py-1.5 text-xs font-semibold text-zinc-700 focus:outline-none cursor-pointer"
+              className="border-b border-[#1D1D1B] bg-transparent py-1.5 pr-2 text-[12px] uppercase text-[#000000] focus:outline-none cursor-pointer"
             >
               <option value="all">
-                {locale === "fr" ? "Tous les destinataires" : "All recipients"}
+                {locale === "fr" ? "POUR : TOUS" : "FOR: ALL"}
               </option>
               {RECIPIENTS.map((r) => (
                 <option key={r.id} value={r.id}>
-                  {r.emoji} {r.label[locale]}
+                  {r.label[locale].toUpperCase()}
                 </option>
               ))}
             </select>
@@ -298,21 +266,16 @@ export function HomeClient({ locale }: { locale: Locale }) {
             <button
               type="button"
               onClick={() => setIsOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#18181B] bg-white px-3.5 py-1.5 text-xs font-bold text-[#18181B] hover:bg-[#18181B] hover:text-white transition-colors cursor-pointer"
+              className="border border-[#000000] px-4 py-1.5 text-[12px] font-medium uppercase text-[#000000] hover:bg-[#F3F3F3] cursor-pointer"
             >
-              <Gift className="h-3.5 w-3.5" />
-              <span>
-                {locale === "fr" ? `Mon coffret (${items.length})` : `My Box (${items.length})`}
-              </span>
+              {locale === "fr" ? `MON COFFRET (${items.length})` : `MY BOX (${items.length})`}
             </button>
           </div>
         </div>
 
         {filteredProducts.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-[#D6CFC2] bg-white p-12 text-center space-y-3">
-            <p className="font-editorial text-xl font-bold text-[#18181B]">
-              {dict.finder.noResults}
-            </p>
+          <div className="border border-[#000000] bg-[#F3F3F3] p-12 text-center space-y-4">
+            <p className="text-[18px] text-[#000000]">{dict.finder.noResults}</p>
             <button
               type="button"
               onClick={() => {
@@ -321,13 +284,13 @@ export function HomeClient({ locale }: { locale: Locale }) {
                 setSelectedRecipient("all");
                 setSearchQuery("");
               }}
-              className="rounded-full bg-[#18181B] px-5 py-2 text-xs font-bold text-white cursor-pointer"
+              className="h-[40px] bg-[#1D1D1B] px-6 text-[12px] uppercase text-[#FFFFFF] cursor-pointer"
             >
               {dict.finder.reset}
             </button>
           </div>
         ) : (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#000000] border border-[#000000]">
             {filteredProducts.slice(0, 9).map((product, i) => (
               <CatalogProductCard
                 key={product.slug}
@@ -340,137 +303,79 @@ export function HomeClient({ locale }: { locale: Locale }) {
         )}
       </section>
 
-      {/* 3. QUICK MATCH ROULETTE (ORIGINAL FEATURE) */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <QuickMatchRoulette locale={locale} />
-      </div>
+      {/* 3. QUICK MATCH INDEX (DARK CARBON BAND) */}
+      <QuickMatchRoulette locale={locale} />
 
-      {/* 4. EDITORIAL DEALS ROW */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 space-y-6">
-        <div className="flex items-end justify-between border-b border-[#E5E0D8] pb-4">
+      {/* 4. DEALS RULED ROW */}
+      <section className="mx-auto max-w-[1440px] px-5 sm:px-[30px] space-y-6">
+        <div className="flex items-end justify-between border-b border-[#000000] pb-4">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#D94E28]">
-              {locale === "fr" ? "BAISSES DE PRIX REPÉRÉES" : "NOTABLE PRICE DROPS"}
+            <p className="text-[12px] uppercase text-[#6C6C6C] flex items-center gap-2">
+              <span className="h-[6px] w-[6px] rounded-full bg-[#FB2C36]" />
+              <span>{locale === "fr" ? "BAISSES DE PRIX" : "PRICE DROPS"}</span>
             </p>
-            <h2 className="mt-1 font-editorial text-3xl font-bold text-[#18181B]">
+            <h2 className="mt-1 text-[24px] leading-[32px] font-normal uppercase text-[#000000]">
               {dict.dealsStrip.title}
             </h2>
           </div>
           <Link
             href={`/${locale}/deals`}
-            className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#18181B] hover:text-[#D94E28]"
+            className="text-[14px] font-medium uppercase text-[#000000] hover:text-[#6C6C6C]"
           >
-            <span>{dict.dealsStrip.seeAll}</span>
+            {dict.dealsStrip.seeAll}
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[#000000] border border-[#000000]">
           {topDeals.map((deal) => (
             <DealProductCard key={deal.slug} product={deal} locale={locale} />
           ))}
         </div>
       </section>
 
-      {/* 5. MAGAZINE BENTO GUIDES */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 space-y-6">
-        <div className="flex items-end justify-between border-b border-[#E5E0D8] pb-4">
+      {/* 5. ADJOINING BORDERED GUIDES ATLAS (STEREOSCOPE INFO GRID) */}
+      <section className="mx-auto max-w-[1440px] px-5 sm:px-[30px] space-y-6">
+        <div className="flex items-end justify-between border-b border-[#000000] pb-4">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-400">
-              {locale === "fr" ? "DOSSIERS & INSPIRATIONS" : "EDITORIAL DOSSIERS"}
+            <p className="text-[12px] uppercase text-[#6C6C6C]">
+              {locale === "fr" ? "INDEX DES GUIDES" : "CURATED GUIDES INDEX"}
             </p>
-            <h2 className="mt-1 font-editorial text-3xl font-bold text-[#18181B]">
+            <h2 className="mt-1 text-[24px] leading-[32px] font-normal uppercase text-[#000000]">
               {dict.guidesPage.title}
             </h2>
           </div>
           <Link
             href={`/${locale}/guides`}
-            className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#18181B] hover:text-[#D94E28]"
+            className="text-[14px] font-medium uppercase text-[#000000] hover:text-[#6C6C6C]"
           >
-            <span>{dict.budgets.seeAll}</span>
-            <ArrowRight className="h-3.5 w-3.5" />
+            {dict.budgets.seeAll} →
           </Link>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-3">
-          {GIFT_GUIDES.map((g, idx) => (
+        <div className="grid md:grid-cols-3 gap-px bg-[#000000] border border-[#000000]">
+          {GIFT_GUIDES.slice(0, 6).map((g, idx) => (
             <Link
               key={g.slug}
               href={`/${locale}/guides/${g.slug}`}
-              className={`group flex flex-col justify-between rounded-2xl border border-[#E5E0D8] bg-white p-6 transition-all hover:border-[#18181B] ${
-                idx === 0 ? "md:col-span-2 bg-[#EFECE6]/70" : ""
-              }`}
+              className="group flex flex-col justify-between bg-[#FFFFFF] p-[30px] hover:bg-[#F3F3F3] transition-colors"
             >
               <div>
-                <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
-                  <span>DOSSIER 0{idx + 1}</span>
-                  <span className="text-2xl">{g.emoji}</span>
+                <div className="flex items-center justify-between text-[12px] uppercase text-[#6C6C6C]">
+                  <span>INDEX 0{idx + 1}</span>
+                  <span>{g.emoji}</span>
                 </div>
-                <h3 className="mt-4 font-editorial text-xl font-bold text-[#18181B] group-hover:text-[#D94E28] transition-colors">
+                <h3 className="mt-5 text-[20px] leading-[26px] font-normal text-[#000000]">
                   {g.title[locale]}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-zinc-600">
+                <p className="mt-2 text-[14px] leading-[20px] text-[#6C6C6C]">
                   {g.subtitle[locale]}
                 </p>
               </div>
-              <span className="mt-5 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[#18181B]">
+              <span className="mt-6 text-[12px] font-medium uppercase text-[#000000] underline underline-offset-4">
                 {dict.guidesPage.readGuide}
               </span>
             </Link>
           ))}
-        </div>
-      </section>
-
-      {/* 6. MINIMALIST NEWSLETTER BAND */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="rounded-3xl border border-[#E5E0D8] bg-white p-8 sm:p-12 grid gap-8 lg:grid-cols-12 items-center">
-          <div className="lg:col-span-7 space-y-2">
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#3F5E3B] font-bold">
-              {locale === "fr" ? "LA LETTRE DU LUNDI" : "THE MONDAY DISPATCH"}
-            </span>
-            <h2 className="font-editorial text-3xl font-bold text-[#18181B]">
-              {locale === "fr"
-                ? "5 pépites Amazon bien pensées, zéro bruit."
-                : "5 smart Amazon finds, zero clutter."}
-            </h2>
-            <p className="text-sm text-zinc-600">
-              {locale === "fr"
-                ? "Recevez chaque lundi nos nouvelles trouvailles + notre checklist cadeaux à imprimer."
-                : "Get our weekly curated picks plus our printable gift-budget checklist every Monday."}
-            </p>
-          </div>
-          <div className="lg:col-span-5">
-            {subscribed ? (
-              <div className="flex items-center gap-2 rounded-2xl border border-[#3F5E3B]/30 bg-[#ECF3E8] p-4 text-xs font-bold text-[#3F5E3B]">
-                <CheckCircle2 className="h-4 w-4 shrink-0" />
-                <span>{dict.hero.newsletterSuccess}</span>
-              </div>
-            ) : (
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  if (!newsletterEmail.trim()) return;
-                  setSubscribed(true);
-                  setNewsletterEmail("");
-                }}
-                className="flex flex-col sm:flex-row gap-2.5"
-              >
-                <input
-                  type="email"
-                  required
-                  value={newsletterEmail}
-                  onChange={(e) => setNewsletterEmail(e.target.value)}
-                  placeholder={dict.hero.newsletterPlaceholder}
-                  className="flex-1 rounded-full border border-[#DDD6C9] bg-[#F7F5F0] px-4 py-3 text-sm text-[#18181B] placeholder-zinc-400 focus:border-[#18181B] focus:bg-white focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  className="rounded-full bg-[#18181B] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#D94E28] transition-colors cursor-pointer"
-                >
-                  {dict.hero.newsletterBtn}
-                </button>
-              </form>
-            )}
-          </div>
         </div>
       </section>
     </div>

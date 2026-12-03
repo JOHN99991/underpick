@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "UnderPick | Curated Amazon Objects by Budget",
+  title: "UNDERPICK — Curated Amazon Objects by Budget",
   description:
-    "Hand-picked Amazon gifts, tech desk gear, kitchen gadgets, cozy home picks, and family games tailored to your exact budget.",
+    "Curated Amazon gifts, desk tech, kitchen tools, cozy home objects, and games organized by budget.",
 };
 
 export default function RootLayout({
@@ -14,7 +14,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" className="h-full antialiased scroll-smooth">
-      <body className="min-h-full flex flex-col bg-[#F7F5F0] text-[#18181B]">
+      <body className="min-h-full flex flex-col bg-[#FFFFFF] text-[#000000]">
         {children}
       </body>
     </html>

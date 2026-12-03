@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { CheckCircle2 } from "lucide-react";
 import { formatMoney, type Locale } from "@/config/affiliates";
 import { BUDGET_TIERS, GIFT_GUIDES } from "@/data/catalog";
 import { DICTIONARIES } from "@/lib/i18n";
@@ -22,36 +21,21 @@ export function Footer({ locale }: { locale: Locale }) {
   };
 
   return (
-    <footer className="mt-20 border-t border-[#E5E0D8] bg-[#18181B] text-zinc-300">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-16">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-          {/* Editorial Brand */}
-          <div className="space-y-4">
-            <Link href={`/${locale}`} className="inline-block">
-              <span className="font-editorial text-2xl font-bold text-white">
-                UnderPick<span className="text-[#D94E28]">.</span>
-              </span>
-            </Link>
-            <p className="text-sm leading-relaxed text-zinc-400">
-              {dict.footer.tagline}
-            </p>
-            <div className="inline-flex items-center gap-2 rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 text-[11px] font-mono text-zinc-300">
-              <span>Amazon :</span>
-              <span className="text-[#F59E0B] font-bold">{storefront.domain}</span>
-            </div>
-          </div>
-
-          {/* Budgets */}
-          <div>
-            <h3 className="text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-zinc-400">
+    <footer className="mt-24 border-t border-[#000000] bg-[#F3F3F3] text-[#000000]">
+      {/* Ruled 2-column upper band */}
+      <div className="mx-auto max-w-[1440px] grid lg:grid-cols-12 border-b border-[#000000]">
+        {/* Left: Navigation Columns */}
+        <div className="lg:col-span-7 grid sm:grid-cols-2 border-b lg:border-b-0 lg:border-r border-[#000000]">
+          <div className="p-[30px] border-b sm:border-b-0 sm:border-r border-[#000000]">
+            <h3 className="text-[12px] font-normal uppercase text-[#6C6C6C]">
               {dict.footer.linksTitle}
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-5 space-y-2.5 text-[14px] uppercase">
               {BUDGET_TIERS.map((b) => (
                 <li key={b.tier}>
                   <Link
                     href={`/${locale}/under/${b.tier}`}
-                    className="hover:text-white transition-colors"
+                    className="hover:text-[#6C6C6C] transition-colors"
                   >
                     {dict.nav.underPrefix} {formatMoney(b.tier, storefront)}
                   </Link>
@@ -60,14 +44,13 @@ export function Footer({ locale }: { locale: Locale }) {
             </ul>
           </div>
 
-          {/* Guides */}
-          <div>
-            <h3 className="text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-zinc-400">
+          <div className="p-[30px]">
+            <h3 className="text-[12px] font-normal uppercase text-[#6C6C6C]">
               {dict.footer.guidesTitle}
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-5 space-y-2.5 text-[14px] uppercase">
               <li>
-                <Link href={`/${locale}/deals`} className="text-[#F59E0B] hover:text-amber-300">
+                <Link href={`/${locale}/deals`} className="hover:text-[#6C6C6C] transition-colors">
                   {dict.nav.deals}
                 </Link>
               </li>
@@ -75,7 +58,7 @@ export function Footer({ locale }: { locale: Locale }) {
                 <li key={g.slug}>
                   <Link
                     href={`/${locale}/guides/${g.slug}`}
-                    className="hover:text-white transition-colors"
+                    className="hover:text-[#6C6C6C] transition-colors line-clamp-1"
                   >
                     {g.title[locale]}
                   </Link>
@@ -83,54 +66,59 @@ export function Footer({ locale }: { locale: Locale }) {
               ))}
             </ul>
           </div>
-
-          {/* Newsletter */}
-          <div>
-            <h3 className="text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-zinc-400">
-              {dict.footer.newsletterTitle}
-            </h3>
-            <p className="mt-4 text-xs text-zinc-400">{dict.hero.newsletterLabel}</p>
-            {subscribed ? (
-              <div className="mt-3 flex items-center gap-2 rounded-xl bg-emerald-950/60 border border-emerald-700/50 p-3 text-xs font-semibold text-emerald-300">
-                <CheckCircle2 className="h-4 w-4 shrink-0" />
-                <span>{dict.hero.newsletterSuccess}</span>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="mt-3 flex flex-col gap-2">
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder={dict.hero.newsletterPlaceholder}
-                  className="rounded-full border border-zinc-700 bg-zinc-900 px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-[#D94E28] focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  className="rounded-full bg-[#D94E28] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#C0411E] transition-colors cursor-pointer"
-                >
-                  {dict.hero.newsletterBtn}
-                </button>
-              </form>
-            )}
-          </div>
         </div>
 
-        <div className="mt-12 border-t border-zinc-800 pt-8 space-y-3 text-xs text-zinc-500">
-          <p className="leading-relaxed">{dict.footer.disclosure}</p>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p>
-              © {new Date().getFullYear()} {dict.footer.copyright}
+        {/* Right: Newsletter with bottom-ruled input */}
+        <div className="lg:col-span-5 p-[30px] flex flex-col justify-between bg-[#FFFFFF]">
+          <div>
+            <p className="text-[12px] uppercase text-[#6C6C6C]">
+              {dict.footer.newsletterTitle} · {storefront.domain.toUpperCase()}
             </p>
-            <Link
-              href={`/${locale}/legal`}
-              className="text-zinc-400 hover:text-white underline underline-offset-4"
-            >
-              {locale === "fr"
-                ? "Mentions légales, Confidentialité & Affiliation"
-                : "Legal, Privacy & Affiliate Disclosure"}
-            </Link>
+            <p className="mt-3 text-[18px] leading-[26px] text-[#000000]">
+              {dict.hero.newsletterLabel}
+            </p>
           </div>
+
+          {subscribed ? (
+            <p className="mt-6 border border-[#000000] bg-[#F3F3F3] px-4 py-3 text-[14px] text-[#000000]">
+              {dict.hero.newsletterSuccess}
+            </p>
+          ) : (
+            <form onSubmit={handleSubmit} className="mt-6 flex flex-col sm:flex-row gap-3">
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder={dict.hero.newsletterPlaceholder}
+                className="flex-1 border-b border-[#1D1D1B] bg-transparent px-3 py-2 text-[16px] text-[#000000] placeholder-[#6C6C6C] focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="h-[40px] bg-[#1D1D1B] px-5 text-[14px] font-normal uppercase text-[#FFFFFF] hover:bg-[#000000] transition-colors cursor-pointer"
+              >
+                {dict.hero.newsletterBtn}
+              </button>
+            </form>
+          )}
+        </div>
+      </div>
+
+      {/* Disclosure + Legal Row */}
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-[30px] py-6 flex flex-col md:flex-row md:items-center justify-between gap-4 text-[12px] text-[#6C6C6C] border-b border-[#000000]">
+        <p className="max-w-3xl leading-[18px]">{dict.footer.disclosure}</p>
+        <div className="flex items-center gap-6 shrink-0 uppercase">
+          <Link href={`/${locale}/legal`} className="text-[#000000] hover:text-[#6C6C6C]">
+            {locale === "fr" ? "MENTIONS LÉGALES" : "LEGAL & DISCLOSURE"}
+          </Link>
+          <span>© {new Date().getFullYear()} UNDERPICK</span>
+        </div>
+      </div>
+
+      {/* Oversized Full-Width Wordmark (Stereoscope signature) */}
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-[30px] py-8 overflow-hidden select-none">
+        <div className="text-[13vw] leading-[0.88] font-normal uppercase tracking-[-0.03em] text-[#000000] text-center">
+          UNDERPICK
         </div>
       </div>
     </footer>

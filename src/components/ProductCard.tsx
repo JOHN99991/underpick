@@ -38,11 +38,11 @@ export function CatalogProductCard({
   });
 
   return (
-    <article className="group flex flex-col justify-between rounded-2xl border border-[#E5E0D8] bg-white overflow-hidden transition-all duration-300 hover:border-zinc-400/80 hover:shadow-[0_14px_34px_-18px_rgba(24,24,27,0.22)]">
-      {/* Studio Artwork Header */}
+    <article className="group flex flex-col justify-between bg-[#FFFFFF]">
+      {/* Square Gallery Mist Media Field */}
       <Link
         href={`/${locale}/product/${product.slug}`}
-        className="relative block h-48 w-full border-b border-[#EFECE6]"
+        className="relative block aspect-[4/3] w-full border-b border-[#000000]"
       >
         <ProductArtwork
           category={product.category}
@@ -52,55 +52,56 @@ export function CatalogProductCard({
           indexNumber={indexNumber}
         />
 
-        {/* Minimal Editorial Badges */}
-        <div className="absolute top-3 left-3 flex items-center gap-1.5">
+        {/* Top-left sharp status indicator */}
+        <div className="absolute top-3 left-3 flex items-center gap-2">
           {product.dealPercent && (
-            <span className="rounded-full bg-[#D94E28] px-2.5 py-0.5 text-[10px] font-mono font-bold text-white">
+            <span className="border border-[#000000] bg-[#FFFFFF] px-2 py-0.5 text-[11px] font-normal uppercase text-[#000000]">
               -{product.dealPercent}%
             </span>
           )}
           {product.isNew && (
-            <span className="rounded-full bg-[#18181B] px-2.5 py-0.5 text-[10px] font-mono font-bold uppercase text-white">
+            <span className="inline-flex items-center gap-1.5 border border-[#000000] bg-[#FFFFFF] px-2 py-0.5 text-[11px] font-normal uppercase text-[#000000]">
+              <span className="h-[6px] w-[6px] rounded-full bg-[#FB2C36]" />
               {dict.card.newBadge}
             </span>
           )}
         </div>
 
-        <span className="absolute top-3 right-3 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-mono font-semibold text-zinc-700 border border-black/8">
+        <span className="absolute top-3 right-3 text-[12px] font-normal text-[#000000]">
           ★ {product.rating.toFixed(1)}
         </span>
       </Link>
 
       {/* Editorial Body */}
-      <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-zinc-400">
+      <div className="flex flex-1 flex-col p-[24px]">
+        <div className="flex items-center justify-between text-[12px] font-normal uppercase text-[#6C6C6C]">
           <span>{categoryMeta?.label[locale]}</span>
           <span>≤ {formatMoney(product.budgetTier, storefront)}</span>
         </div>
 
-        <Link href={`/${locale}/product/${product.slug}`} className="mt-2 block">
-          <h3 className="font-editorial text-lg font-bold leading-snug text-[#18181B] group-hover:text-[#D94E28] transition-colors line-clamp-2">
+        <Link href={`/${locale}/product/${product.slug}`} className="mt-2.5 block">
+          <h3 className="text-[18px] leading-[24px] font-normal text-[#000000] group-hover:text-[#6C6C6C] transition-colors line-clamp-2">
             {product.title[locale]}
           </h3>
         </Link>
 
-        <p className="mt-2 text-xs leading-relaxed text-zinc-600 line-clamp-2">
+        <p className="mt-2 text-[14px] leading-[20px] font-normal text-[#6C6C6C] line-clamp-2">
           {product.pitch[locale]}
         </p>
 
-        {/* Price + Dual Action Footer */}
-        <div className="mt-auto pt-4">
-          <div className="flex items-center justify-between border-t border-[#EFECE6] pt-3">
+        {/* Bottom Price & Sharp Controls */}
+        <div className="mt-auto pt-5">
+          <div className="flex items-center justify-between border-t border-[#000000] pt-3">
             <div className="flex items-center gap-1.5">
               {storefront.showLiveDealPrices ? (
                 <>
-                  <span className="text-base font-bold text-[#18181B]">
+                  <span className="text-[16px] font-normal text-[#000000]">
                     ~{formatMoney(displayPrice, storefront)}
                   </span>
                   <button
                     type="button"
                     onClick={() => setShowDisclaimer((s) => !s)}
-                    className="text-zinc-400 hover:text-zinc-700 cursor-pointer"
+                    className="text-[#6C6C6C] hover:text-[#000000] cursor-pointer"
                     aria-label={dict.card.detailsBtn}
                     title={dict.card.priceDisclaimer}
                   >
@@ -108,7 +109,7 @@ export function CatalogProductCard({
                   </button>
                 </>
               ) : (
-                <span className="text-xs font-semibold text-zinc-600">
+                <span className="text-[14px] text-[#6C6C6C]">
                   {dict.card.underCap} {formatMoney(product.budgetTier, storefront)}
                 </span>
               )}
@@ -116,44 +117,39 @@ export function CatalogProductCard({
 
             <Link
               href={`/${locale}/product/${product.slug}`}
-              className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 hover:text-[#18181B]"
+              className="text-[12px] font-normal uppercase text-[#6C6C6C] hover:text-[#000000]"
             >
               {dict.card.viewDetails}
             </Link>
           </div>
 
           {showDisclaimer && (
-            <p className="mt-2 rounded-xl bg-[#F7F5F0] p-2.5 text-[11px] leading-snug text-zinc-500">
+            <p className="mt-2 border border-[#000000] bg-[#F3F3F3] p-2.5 text-[12px] leading-[16px] text-[#6C6C6C]">
               {dict.card.priceDisclaimer}
             </p>
           )}
 
-          <div className="mt-3 flex items-center gap-2">
+          <div className="mt-4 grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={() => toggleItem(product.slug)}
-              className={`inline-flex items-center justify-center gap-1 rounded-full border px-3 py-2 text-[11px] font-bold transition-colors cursor-pointer ${
+              className={`inline-flex h-[40px] items-center justify-center gap-1.5 border border-[#000000] px-3 text-[12px] font-medium uppercase transition-colors cursor-pointer ${
                 inBox
-                  ? "border-[#3F5E3B] bg-[#3F5E3B] text-white"
-                  : "border-[#DDD6C9] bg-[#F7F5F0] text-zinc-800 hover:border-[#18181B]"
+                  ? "bg-[#1D1D1B] text-[#FFFFFF]"
+                  : "bg-transparent text-[#000000] hover:bg-[#F3F3F3]"
               }`}
-              title={
-                locale === "fr"
-                  ? "Ajouter à votre coffret cadeau"
-                  : "Add to your custom gift box"
-              }
             >
               {inBox ? <Check className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
-              <span>{locale === "fr" ? "Coffret" : "Box"}</span>
+              <span>{locale === "fr" ? "COFFRET" : "BOX"}</span>
             </button>
 
             <a
               href={amazonUrl}
               target="_blank"
               rel="noopener noreferrer nofollow sponsored"
-              className="flex flex-1 items-center justify-center gap-1 rounded-full bg-[#18181B] px-3.5 py-2 text-[11px] font-bold text-white hover:bg-[#D94E28] transition-colors"
+              className="inline-flex h-[40px] items-center justify-center gap-1 bg-[#1D1D1B] px-3 text-[12px] font-normal uppercase text-[#FFFFFF] hover:bg-[#000000] transition-colors"
             >
-              <span>Amazon</span>
+              <span>AMAZON</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>
@@ -183,10 +179,10 @@ export function DealProductCard({
   });
 
   return (
-    <article className="group flex flex-col justify-between rounded-2xl border border-[#E5E0D8] bg-white p-4 transition-all hover:border-zinc-400">
+    <article className="group flex flex-col justify-between bg-[#FFFFFF]">
       <Link
         href={`/${locale}/product/${product.slug}`}
-        className="relative block h-36 rounded-xl overflow-hidden"
+        className="relative block aspect-square w-full border-b border-[#000000]"
       >
         <ProductArtwork
           category={product.category}
@@ -196,38 +192,39 @@ export function DealProductCard({
           size="sm"
         />
         {product.dealPercent && (
-          <span className="absolute top-2.5 left-2.5 rounded-full bg-[#D94E28] px-2.5 py-0.5 text-[11px] font-mono font-bold text-white">
+          <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 border border-[#000000] bg-[#FFFFFF] px-2 py-0.5 text-[11px] font-normal uppercase text-[#000000]">
+            <span className="h-[6px] w-[6px] rounded-full bg-[#FB2C36]" />
             -{product.dealPercent}%
           </span>
         )}
       </Link>
 
-      <div className="mt-3.5 flex flex-1 flex-col">
+      <div className="p-5 flex flex-1 flex-col">
         <Link href={`/${locale}/product/${product.slug}`}>
-          <h3 className="font-editorial text-base font-bold leading-snug text-[#18181B] line-clamp-2 group-hover:text-[#D94E28] transition-colors">
+          <h3 className="text-[16px] leading-[22px] font-normal text-[#000000] line-clamp-2 group-hover:text-[#6C6C6C] transition-colors">
             {product.title[locale]}
           </h3>
         </Link>
 
-        <div className="mt-2 flex items-baseline gap-2">
-          <span className="text-lg font-bold text-[#18181B]">
+        <div className="mt-3 flex items-baseline gap-2.5">
+          <span className="text-[16px] font-normal text-[#000000]">
             {formatMoney(price, storefront)}
           </span>
           {listPrice && (
-            <span className="text-xs text-zinc-400 line-through">
+            <span className="text-[13px] text-[#6C6C6C] line-through">
               {formatMoney(listPrice, storefront)}
             </span>
           )}
         </div>
 
-        <div className="mt-3 flex items-center gap-1.5">
+        <div className="mt-4 flex items-center gap-2">
           <button
             type="button"
             onClick={() => toggleItem(product.slug)}
-            className={`rounded-full border p-2 text-xs font-bold transition-colors cursor-pointer ${
+            className={`h-[40px] w-[40px] shrink-0 flex items-center justify-center border border-[#000000] transition-colors cursor-pointer ${
               inBox
-                ? "border-[#3F5E3B] bg-[#3F5E3B] text-white"
-                : "border-[#DDD6C9] bg-[#F7F5F0] text-zinc-800 hover:border-[#18181B]"
+                ? "bg-[#1D1D1B] text-[#FFFFFF]"
+                : "bg-transparent text-[#000000] hover:bg-[#F3F3F3]"
             }`}
             aria-label="Toggle gift box"
           >
@@ -237,9 +234,9 @@ export function DealProductCard({
             href={amazonUrl}
             target="_blank"
             rel="noopener noreferrer nofollow sponsored"
-            className="flex flex-1 items-center justify-center gap-1 rounded-full bg-[#18181B] px-3 py-2 text-[11px] font-bold text-white hover:bg-[#D94E28] transition-colors"
+            className="flex h-[40px] flex-1 items-center justify-center gap-1 bg-[#1D1D1B] px-3 text-[12px] font-normal uppercase text-[#FFFFFF] hover:bg-[#000000] transition-colors"
           >
-            <span>{locale === "fr" ? "Voir l'offre" : "View deal"}</span>
+            <span>{locale === "fr" ? "VOIR L'OFFRE" : "VIEW DEAL"}</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
         </div>

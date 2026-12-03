@@ -45,26 +45,26 @@ export function BudgetPageClient({
   }, [tierProducts, recipient, category]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 space-y-8">
-      <nav className="text-xs font-mono text-zinc-500 flex items-center gap-2">
-        <Link href={`/${locale}`} className="hover:text-[#18181B]">
+    <div className="mx-auto max-w-[1440px] px-5 py-10 sm:px-[30px] space-y-10">
+      <nav className="text-[12px] uppercase text-[#6C6C6C] flex items-center gap-2">
+        <Link href={`/${locale}`} className="hover:text-[#000000]">
           {dict.brandName}
         </Link>
         <span>/</span>
-        <span className="text-[#18181B]">
+        <span className="text-[#000000]">
           {dict.nav.underPrefix} {formatMoney(tier, storefront)}
         </span>
       </nav>
 
-      {/* Editorial Header */}
-      <header className="rounded-3xl border border-[#E5E0D8] bg-[#18181B] p-8 sm:p-10 text-white">
-        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#F59E0B]">
+      {/* Architectural Packaging Gray Header */}
+      <header className="border border-[#000000] bg-[#D9D9D9] p-[30px] sm:p-[48px]">
+        <p className="text-[12px] uppercase text-[#000000]">
           {tierProducts.length} {dict.budgets.picksLabel}
         </p>
-        <h1 className="mt-2 font-editorial text-4xl sm:text-5xl font-bold">
+        <h1 className="mt-2 text-[32px] sm:text-[42px] leading-[1.12] font-normal uppercase text-[#000000]">
           {dict.nav.underPrefix} {formatMoney(tier, storefront)}
         </h1>
-        <p className="mt-2 text-sm sm:text-base text-zinc-400 max-w-2xl">
+        <p className="mt-3 text-[16px] text-[#1D1D1B] max-w-2xl">
           {meta.subtitle[locale]}
         </p>
 
@@ -73,10 +73,10 @@ export function BudgetPageClient({
             <Link
               key={b.tier}
               href={`/${locale}/under/${b.tier}`}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors ${
+              className={`border border-[#000000] px-4 py-2 text-[12px] font-medium uppercase transition-colors ${
                 b.tier === tier
-                  ? "bg-[#D94E28] text-white"
-                  : "border border-zinc-700 text-zinc-300 hover:border-zinc-500 hover:text-white"
+                  ? "bg-[#1D1D1B] text-[#FFFFFF]"
+                  : "bg-[#FFFFFF] text-[#000000] hover:bg-[#F3F3F3]"
               }`}
             >
               ≤ {formatMoney(b.tier, storefront)}
@@ -85,19 +85,19 @@ export function BudgetPageClient({
         </div>
       </header>
 
-      {/* Filters */}
-      <div className="rounded-2xl border border-[#E5E0D8] bg-white p-4 space-y-3">
+      {/* Sharp Filter Strip */}
+      <div className="border border-[#000000] bg-[#FFFFFF] p-5 space-y-4">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400 mr-1">
+          <span className="text-[12px] uppercase text-[#6C6C6C] mr-2">
             {dict.filters.forWho}
           </span>
           <button
             type="button"
             onClick={() => setRecipient("all")}
-            className={`rounded-full px-3 py-1 text-xs font-semibold cursor-pointer ${
+            className={`border border-[#000000] px-3 py-1 text-[12px] uppercase cursor-pointer ${
               recipient === "all"
-                ? "bg-[#18181B] text-white"
-                : "bg-[#F7F5F0] text-zinc-700 hover:bg-[#EAE5DC]"
+                ? "bg-[#1D1D1B] text-[#FFFFFF]"
+                : "bg-[#FFFFFF] text-[#000000] hover:bg-[#F3F3F3]"
             }`}
           >
             {dict.filters.all} ({tierProducts.length})
@@ -110,29 +110,29 @@ export function BudgetPageClient({
                 key={r.id}
                 type="button"
                 onClick={() => setRecipient(r.id)}
-                className={`rounded-full px-3 py-1 text-xs font-semibold cursor-pointer ${
+                className={`border border-[#000000] px-3 py-1 text-[12px] uppercase cursor-pointer ${
                   recipient === r.id
-                    ? "bg-[#18181B] text-white"
-                    : "bg-[#F7F5F0] text-zinc-700 hover:bg-[#EAE5DC]"
+                    ? "bg-[#1D1D1B] text-[#FFFFFF]"
+                    : "bg-[#FFFFFF] text-[#000000] hover:bg-[#F3F3F3]"
                 }`}
               >
-                {r.emoji} {r.label[locale]} ({count})
+                {r.label[locale]} ({count})
               </button>
             );
           })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 border-t border-[#EFECE6] pt-3">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400 mr-1">
+        <div className="flex flex-wrap items-center gap-2 border-t border-[#000000] pt-4">
+          <span className="text-[12px] uppercase text-[#6C6C6C] mr-2">
             {dict.filters.category}
           </span>
           <button
             type="button"
             onClick={() => setCategory("all")}
-            className={`rounded-full px-3 py-1 text-xs font-semibold cursor-pointer ${
+            className={`border border-[#000000] px-3 py-1 text-[12px] uppercase cursor-pointer ${
               category === "all"
-                ? "bg-[#D94E28] text-white"
-                : "bg-[#F7F5F0] text-zinc-700 hover:bg-[#EAE5DC]"
+                ? "bg-[#1D1D1B] text-[#FFFFFF]"
+                : "bg-[#FFFFFF] text-[#000000] hover:bg-[#F3F3F3]"
             }`}
           >
             {dict.filters.all}
@@ -145,10 +145,10 @@ export function BudgetPageClient({
                 key={c.id}
                 type="button"
                 onClick={() => setCategory(c.id)}
-                className={`rounded-full px-3 py-1 text-xs font-semibold cursor-pointer ${
+                className={`border border-[#000000] px-3 py-1 text-[12px] uppercase cursor-pointer ${
                   category === c.id
-                    ? "bg-[#D94E28] text-white"
-                    : "bg-[#F7F5F0] text-zinc-700 hover:bg-[#EAE5DC]"
+                    ? "bg-[#1D1D1B] text-[#FFFFFF]"
+                    : "bg-[#FFFFFF] text-[#000000] hover:bg-[#F3F3F3]"
                 }`}
               >
                 {c.label[locale]} ({count})
@@ -158,13 +158,12 @@ export function BudgetPageClient({
         </div>
       </div>
 
-      {/* Grid */}
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#D6CFC2] bg-white p-10 text-center text-sm font-semibold text-zinc-600">
+        <div className="border border-[#000000] bg-[#F3F3F3] p-12 text-center text-[16px] text-[#000000]">
           {dict.finder.noResults}
         </div>
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#000000] border border-[#000000]">
           {filtered.map((p, idx) => (
             <CatalogProductCard
               key={p.slug}

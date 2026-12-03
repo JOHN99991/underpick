@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ExternalLink, Gift, Trash2, X } from "lucide-react";
+import { ArrowUpRight, Trash2, X } from "lucide-react";
 import {
   buildAmazonAffiliateUrl,
   formatMoney,
@@ -31,56 +31,49 @@ export function GiftBoxDrawer({ locale }: { locale: Locale }) {
   const remaining = Math.max(0, targetBudget - total);
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-[2px]">
-      <div
-        className="fixed inset-0"
-        onClick={() => setIsOpen(false)}
-        aria-hidden="true"
-      />
-      <aside className="relative z-10 flex h-full w-full max-w-md flex-col bg-[#F7F5F0] border-l border-[#E5E0D8] shadow-2xl">
+    <div className="fixed inset-0 z-50 flex justify-end bg-black/40">
+      <div className="fixed inset-0" onClick={() => setIsOpen(false)} aria-hidden="true" />
+      <aside className="relative z-10 flex h-full w-full max-w-md flex-col bg-[#FFFFFF] border-l border-[#000000]">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#E5E0D8] bg-white px-6 py-5">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#18181B] text-white">
-              <Gift className="h-4 w-4" />
-            </div>
-            <div>
-              <h2 className="font-editorial text-xl font-bold text-[#18181B] leading-none">
-                {locale === "fr" ? "Mon Coffret Cadeau" : "My Custom Gift Box"}
-              </h2>
-              <p className="mt-1 text-xs text-zinc-500">
-                {locale === "fr"
-                  ? "Combinez plusieurs pépites dans votre budget"
-                  : "Combine multiple finds within your target budget"}
-              </p>
-            </div>
+        <div className="flex items-center justify-between border-b border-[#000000] px-[30px] py-5">
+          <div>
+            <h2 className="text-[18px] font-normal uppercase text-[#000000]">
+              {locale === "fr" ? "MON COFFRET CADEAU" : "CUSTOM GIFT BOX"}
+            </h2>
+            <p className="mt-1 text-[12px] text-[#6C6C6C]">
+              {locale === "fr"
+                ? "Assemblez plusieurs objets dans votre plafond."
+                : "Combine multiple objects within your budget cap."}
+            </p>
           </div>
           <button
             type="button"
             onClick={() => setIsOpen(false)}
-            className="rounded-full p-2 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 cursor-pointer"
+            className="border border-[#000000] p-2 text-[#000000] hover:bg-[#F3F3F3] cursor-pointer"
             aria-label="Close"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Budget Meter */}
-        <div className="border-b border-[#E5E0D8] bg-white/70 px-6 py-4 space-y-3">
-          <div className="flex items-center justify-between text-xs font-semibold">
-            <span className="uppercase tracking-wider text-zinc-500">
-              {locale === "fr" ? "Plafond du coffret" : "Box target budget"}
+        <div className="border-b border-[#000000] bg-[#F3F3F3] px-[30px] py-5 space-y-3">
+          <div className="flex items-center justify-between text-[12px] uppercase">
+            <span className="text-[#6C6C6C]">
+              {locale === "fr" ? "PLAFOND" : "TARGET CAP"}
             </span>
-            <div className="flex gap-1.5">
-              {[25, 50, 100, 150].map((cap) => (
+            <div className="flex border border-[#000000]">
+              {[25, 50, 100, 150].map((cap, idx) => (
                 <button
                   key={cap}
                   type="button"
                   onClick={() => setTargetBudget(cap)}
-                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1 text-[11px] uppercase cursor-pointer ${
+                    idx > 0 ? "border-l border-[#000000]" : ""
+                  } ${
                     targetBudget === cap
-                      ? "bg-[#18181B] text-white"
-                      : "bg-[#EAE5DC] text-zinc-700 hover:bg-[#DDD6C9]"
+                      ? "bg-[#1D1D1B] text-[#FFFFFF]"
+                      : "bg-[#FFFFFF] text-[#000000] hover:bg-[#D9D9D9]"
                   }`}
                 >
                   {formatMoney(cap, storefront)}
@@ -89,48 +82,44 @@ export function GiftBoxDrawer({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#E5E0D8]">
+          <div className="h-[6px] w-full bg-[#D9D9D9]">
             <div
-              className={`h-full transition-all duration-300 ${
-                overBudget ? "bg-[#D94E28]" : "bg-[#3F5E3B]"
-              }`}
-              style={{ width: `${progress}%` }}
+              className="h-full transition-all duration-300"
+              style={{
+                width: `${progress}%`,
+                backgroundColor: overBudget ? "#FB2C36" : "#1D1D1B",
+              }}
             />
           </div>
 
-          <div className="flex items-center justify-between text-xs">
-            <span className="font-bold text-[#18181B]">
-              {locale === "fr" ? "Total estimé :" : "Est. total:"}{" "}
+          <div className="flex items-center justify-between text-[12px]">
+            <span className="text-[#000000]">
+              {locale === "fr" ? "TOTAL ESTIMÉ :" : "EST. TOTAL:"}{" "}
               {formatMoney(Number(total.toFixed(2)), storefront)}
             </span>
-            <span
-              className={`font-semibold ${
-                overBudget ? "text-[#D94E28]" : "text-[#3F5E3B]"
-              }`}
-            >
+            <span className="text-[#6C6C6C]">
               {overBudget
                 ? locale === "fr"
-                  ? `Dépasse de ${formatMoney(Number((total - targetBudget).toFixed(2)), storefront)}`
-                  : `Over by ${formatMoney(Number((total - targetBudget).toFixed(2)), storefront)}`
+                  ? `+${formatMoney(Number((total - targetBudget).toFixed(2)), storefront)} AU-DESSUS`
+                  : `+${formatMoney(Number((total - targetBudget).toFixed(2)), storefront)} OVER`
                 : locale === "fr"
-                ? `${formatMoney(Number(remaining.toFixed(2)), storefront)} disponibles`
-                : `${formatMoney(Number(remaining.toFixed(2)), storefront)} left`}
+                ? `${formatMoney(Number(remaining.toFixed(2)), storefront)} RESTANTS`
+                : `${formatMoney(Number(remaining.toFixed(2)), storefront)} LEFT`}
             </span>
           </div>
         </div>
 
-        {/* Items List */}
-        <div className="flex-1 overflow-y-auto px-6 py-5 space-y-3">
+        {/* Items */}
+        <div className="flex-1 overflow-y-auto divide-y divide-[#000000]">
           {items.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#D6CFC2] bg-white/60 p-8 text-center space-y-2">
-              <p className="text-3xl">🎁</p>
-              <p className="font-editorial text-lg font-bold text-[#18181B]">
-                {locale === "fr" ? "Votre coffret est vide" : "Your gift box is empty"}
+            <div className="p-[30px] text-center space-y-2">
+              <p className="text-[16px] uppercase text-[#000000]">
+                {locale === "fr" ? "COFFRET VIDE" : "EMPTY BOX"}
               </p>
-              <p className="text-xs leading-relaxed text-zinc-500">
+              <p className="text-[14px] text-[#6C6C6C]">
                 {locale === "fr"
-                  ? "Cliquez sur « + Coffret » sur n'importe quel produit pour composer un cadeau sur mesure."
-                  : "Click '+ Box' on any product to assemble a custom multi-item gift."}
+                  ? "Cliquez sur « + COFFRET » sur n'importe quel objet pour composer votre sélection."
+                  : "Click '+ BOX' on any product to assemble your selection."}
               </p>
             </div>
           ) : (
@@ -141,42 +130,35 @@ export function GiftBoxDrawer({ locale }: { locale: Locale }) {
                 searchQuery: item.searchQuery,
               });
               return (
-                <div
-                  key={item.slug}
-                  className="flex items-start gap-3 rounded-2xl border border-[#E5E0D8] bg-white p-3.5"
-                >
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#F7F5F0] text-2xl">
+                <div key={item.slug} className="flex items-start gap-4 px-[30px] py-5">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center bg-[#F3F3F3] border border-[#000000] text-2xl">
                     {item.badgeEmoji}
                   </div>
                   <div className="min-w-0 flex-1">
                     <Link
                       href={`/${locale}/product/${item.slug}`}
                       onClick={() => setIsOpen(false)}
-                      className="text-sm font-bold text-[#18181B] hover:text-[#D94E28] line-clamp-1"
+                      className="text-[15px] text-[#000000] hover:text-[#6C6C6C] line-clamp-1"
                     >
                       {item.title[locale]}
                     </Link>
-                    <p className="text-xs font-semibold text-zinc-500 mt-0.5">
+                    <p className="text-[13px] text-[#6C6C6C] mt-0.5">
                       ~{formatMoney(item.prices[storefront.currency], storefront)}
                     </p>
                     <a
                       href={amazonUrl}
                       target="_blank"
                       rel="noopener noreferrer nofollow sponsored"
-                      className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[#D94E28] hover:underline"
+                      className="mt-2 inline-flex items-center gap-1 text-[12px] uppercase text-[#000000] underline underline-offset-4 hover:text-[#6C6C6C]"
                     >
-                      <span>
-                        {locale === "fr"
-                          ? `Commander sur ${storefront.domain}`
-                          : `Buy on ${storefront.domain}`}
-                      </span>
-                      <ExternalLink className="h-3 w-3" />
+                      <span>{storefront.domain}</span>
+                      <ArrowUpRight className="h-3 w-3" />
                     </a>
                   </div>
                   <button
                     type="button"
                     onClick={() => removeItem(item.slug)}
-                    className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-800 cursor-pointer"
+                    className="p-1.5 text-[#6C6C6C] hover:text-[#000000] cursor-pointer"
                     aria-label="Remove"
                   >
                     <Trash2 className="h-4 w-4" />
@@ -189,20 +171,20 @@ export function GiftBoxDrawer({ locale }: { locale: Locale }) {
 
         {/* Footer */}
         {items.length > 0 && (
-          <div className="border-t border-[#E5E0D8] bg-white px-6 py-4 flex items-center justify-between gap-3">
+          <div className="border-t border-[#000000] px-[30px] py-4 flex items-center justify-between gap-3">
             <button
               type="button"
               onClick={clearBox}
-              className="text-xs font-semibold text-zinc-500 hover:text-zinc-900 cursor-pointer"
+              className="text-[12px] uppercase text-[#6C6C6C] hover:text-[#000000] cursor-pointer"
             >
-              {locale === "fr" ? "Vider le coffret" : "Clear box"}
+              {locale === "fr" ? "VIDER" : "CLEAR"}
             </button>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="rounded-full bg-[#18181B] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#D94E28] transition-colors cursor-pointer"
+              className="h-[40px] bg-[#1D1D1B] px-5 text-[12px] uppercase text-[#FFFFFF] hover:bg-[#000000] cursor-pointer"
             >
-              {locale === "fr" ? "Continuer à explorer" : "Keep browsing"}
+              {locale === "fr" ? "CONTINUER" : "CONTINUE"}
             </button>
           </div>
         )}

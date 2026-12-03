@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Check, Heart, Shuffle, X } from "lucide-react";
+import { ArrowUpRight, Check, Plus } from "lucide-react";
 import {
   buildAmazonAffiliateUrl,
   formatMoney,
@@ -27,41 +27,32 @@ export function QuickMatchRoulette({ locale }: { locale: Locale }) {
     searchQuery: current.searchQuery,
   });
 
-  const nextPick = () => {
-    setIndex((prev) => (prev + 1) % PRODUCTS.length);
-  };
-
-  const randomPick = () => {
-    const next = (index + 3 + (index % 5)) % PRODUCTS.length;
-    setIndex(next);
-  };
+  const nextPick = () => setIndex((prev) => (prev + 1) % PRODUCTS.length);
+  const randomPick = () => setIndex((prev) => (prev + 5) % PRODUCTS.length);
 
   return (
-    <section
-      id="roulette"
-      className="scroll-mt-24 rounded-3xl border border-[#E5E0D8] bg-[#18181B] text-white overflow-hidden"
-    >
-      <div className="grid lg:grid-cols-12">
-        {/* Left editorial pitch */}
-        <div className="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-zinc-800">
+    <section id="roulette" className="scroll-mt-20 border-y border-[#000000] bg-[#1D1D1B] text-[#FFFFFF]">
+      <div className="mx-auto max-w-[1440px] grid lg:grid-cols-12">
+        {/* Left: Editorial Index Pitch */}
+        <div className="lg:col-span-5 p-[30px] lg:p-[48px] flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#FFFFFF]/20">
           <div>
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#F59E0B]">
-              <Shuffle className="h-3.5 w-3.5" />
-              {locale === "fr" ? "MODE DÉCOUVERTE RAPIDE" : "QUICK MATCH MODE"}
-            </span>
-            <h2 className="mt-3 font-editorial text-3xl sm:text-4xl font-bold leading-tight text-white">
+            <p className="text-[12px] uppercase text-[#D9D9D9] flex items-center gap-2">
+              <span className="h-[6px] w-[6px] rounded-full bg-[#FB2C36]" />
+              <span>{locale === "fr" ? "SÉLECTION EXPRESS" : "QUICK MATCH INDEX"}</span>
+            </p>
+            <h2 className="mt-4 text-[30px] leading-[36px] font-normal uppercase text-[#FFFFFF]">
               {locale === "fr"
-                ? "Pas d'idée ? Laissez le hasard décider."
-                : "No idea yet? Let serendipity pick."}
+                ? "PAS D'IDÉE ? LAISSEZ LE CATALOGUE CHOISIR."
+                : "NO IDEA YET? FLIP THROUGH THE CATALOG."}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            <p className="mt-4 text-[16px] leading-[24px] text-[#D9D9D9]">
               {locale === "fr"
-                ? "Faites défiler nos pépites une par une : passez ce qui ne convient pas, ou ajoutez directement votre coup de cœur dans votre coffret."
-                : "Flip through our vetted catalog one object at a time—skip what doesn't fit, or save instant winners straight to your Gift Box."}
+                ? "Parcourez les objets un par un : passez au suivant ou ajoutez directement votre coup de cœur au coffret."
+                : "Step through curated objects one by one—skip or save instant winners directly into your box."}
             </p>
           </div>
 
-          <div className="mt-8 flex items-center justify-between text-xs font-mono text-zinc-500">
+          <div className="mt-10 flex items-center justify-between text-[12px] uppercase text-[#D9D9D9]">
             <span>
               {String((index % PRODUCTS.length) + 1).padStart(2, "0")} /{" "}
               {String(PRODUCTS.length).padStart(2, "0")}
@@ -69,19 +60,18 @@ export function QuickMatchRoulette({ locale }: { locale: Locale }) {
             <button
               type="button"
               onClick={randomPick}
-              className="inline-flex items-center gap-1.5 text-zinc-300 hover:text-white transition-colors cursor-pointer"
+              className="underline underline-offset-4 hover:text-[#FFFFFF] cursor-pointer"
             >
-              <Shuffle className="h-3.5 w-3.5" />
-              <span>{locale === "fr" ? "Surprise aléatoire" : "Random surprise"}</span>
+              {locale === "fr" ? "TIRAGE ALÉATOIRE" : "RANDOM JUMP"}
             </button>
           </div>
         </div>
 
-        {/* Right interactive card */}
-        <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col sm:flex-row gap-6 items-center">
+        {/* Right: Active Object */}
+        <div className="lg:col-span-7 p-[30px] lg:p-[48px] grid sm:grid-cols-12 gap-8 items-center">
           <Link
             href={`/${locale}/product/${current.slug}`}
-            className="w-full sm:w-56 h-56 shrink-0 rounded-2xl overflow-hidden border border-zinc-700 group"
+            className="sm:col-span-5 block aspect-square border border-[#FFFFFF]/20 group"
           >
             <ProductArtwork
               category={current.category}
@@ -93,66 +83,54 @@ export function QuickMatchRoulette({ locale }: { locale: Locale }) {
             />
           </Link>
 
-          <div className="flex-1 space-y-3.5 w-full">
-            <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-zinc-400">
+          <div className="sm:col-span-7 space-y-4">
+            <div className="flex flex-wrap items-center gap-3 text-[12px] uppercase text-[#D9D9D9]">
               <span>{category?.label[locale]}</span>
-              <span>•</span>
-              <span className="text-[#F59E0B] font-bold">
-                ~{formatMoney(current.prices[storefront.currency], storefront)}
-              </span>
-              <span>•</span>
+              <span>/</span>
+              <span>~{formatMoney(current.prices[storefront.currency], storefront)}</span>
+              <span>/</span>
               <span>★ {current.rating.toFixed(1)}</span>
             </div>
 
             <Link href={`/${locale}/product/${current.slug}`}>
-              <h3 className="font-editorial text-2xl font-bold text-white hover:text-[#F59E0B] transition-colors">
+              <h3 className="text-[24px] leading-[30px] font-normal text-[#FFFFFF] hover:text-[#D9D9D9] transition-colors">
                 {current.title[locale]}
               </h3>
             </Link>
 
-            <p className="text-sm leading-relaxed text-zinc-300">
+            <p className="text-[14px] leading-[22px] text-[#D9D9D9]">
               {current.pitch[locale]}
             </p>
 
-            {/* Swipe-style Action Buttons */}
-            <div className="pt-2 flex flex-wrap items-center gap-2.5">
+            <div className="pt-3 flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={nextPick}
-                className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 bg-zinc-900 px-4 py-2.5 text-xs font-bold text-zinc-300 hover:border-zinc-500 hover:text-white transition-colors cursor-pointer"
+                className="h-[44px] border border-[#FFFFFF] px-5 text-[12px] font-medium uppercase text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#000000] transition-colors cursor-pointer"
               >
-                <X className="h-3.5 w-3.5" />
-                <span>{locale === "fr" ? "Suivant" : "Skip"}</span>
+                {locale === "fr" ? "SUIVANT →" : "NEXT →"}
               </button>
 
               <button
                 type="button"
                 onClick={() => toggleItem(current.slug)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-bold transition-colors cursor-pointer ${
+                className={`h-[44px] inline-flex items-center gap-1.5 border border-[#FFFFFF] px-5 text-[12px] font-medium uppercase transition-colors cursor-pointer ${
                   inBox
-                    ? "bg-[#3F5E3B] text-white"
-                    : "bg-white text-[#18181B] hover:bg-[#F7F5F0]"
+                    ? "bg-[#FFFFFF] text-[#000000]"
+                    : "bg-transparent text-[#FFFFFF] hover:bg-[#FFFFFF]/10"
                 }`}
               >
-                {inBox ? <Check className="h-3.5 w-3.5" /> : <Heart className="h-3.5 w-3.5 text-[#D94E28]" />}
-                <span>
-                  {inBox
-                    ? locale === "fr"
-                      ? "Dans le coffret"
-                      : "In Gift Box"
-                    : locale === "fr"
-                    ? "Ajouter au coffret"
-                    : "Save to Box"}
-                </span>
+                {inBox ? <Check className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
+                <span>{locale === "fr" ? "COFFRET" : "BOX"}</span>
               </button>
 
               <a
                 href={amazonUrl}
                 target="_blank"
                 rel="noopener noreferrer nofollow sponsored"
-                className="inline-flex items-center gap-1 rounded-full bg-[#D94E28] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#C0411E] transition-colors"
+                className="h-[44px] inline-flex items-center gap-1 bg-[#FFFFFF] px-5 text-[12px] font-medium uppercase text-[#000000] hover:bg-[#D9D9D9] transition-colors"
               >
-                <span>Amazon</span>
+                <span>AMAZON</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </div>
