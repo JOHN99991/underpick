@@ -1,6 +1,6 @@
 export const SITE_CONFIG = {
-  /** Replace with your real custom domain once deployed (e.g. https://underpick.fr) */
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://underpick.example.com",
+  /** Live GitHub Pages URL (automatically overridden in GitHub Actions if needed) */
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://john99991.github.io/underpick",
   brandName: "UnderPick",
   contactEmail: "contact@underpick.example.com",
 };
