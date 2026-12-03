@@ -1281,7 +1281,415 @@ export const PRODUCTS: Product[] = [
       en: "wifi automatic cat feeder stainless steel bowl",
     },
   },
+  // ================= EXTRA HIGH-CONVERSION BESTSELLERS =================
+  {
+    slug: "silicone-air-fryer-liners-set",
+    title: {
+      fr: "Lot de 2 Moules Silicone Réutilisables Air Fryer",
+      en: "Reusable Silicone Air Fryer Basket Liners (2-Pack)",
+    },
+    tagline: {
+      fr: "Fini de récurer le panier de l'air fryer après chaque repas",
+      en: "Zero scrubbing—keeps your air fryer spotless every night",
+    },
+    pitch: {
+      fr: "Silicone alimentaire épais avec rainures d'écoulement d'huile et poignées anti-brûlure, passe au lave-vaisselle.",
+      en: "Thick food-grade silicone with grease-draining ridges and cool-touch handles—dishwasher safe and reusable.",
+    },
+    whyWePicked: {
+      fr: [
+        "L'accessoire n°1 le plus acheté par tous les propriétaires d'air fryer",
+        "Économise des dizaines de feuilles de papier cuisson",
+        "Cadeau cuisine malin à moins de 15 €",
+      ],
+      en: [
+        "Top impulse add-on for every air fryer owner",
+        "Replaces hundreds of disposable parchment liners",
+        "Easy under-$15 kitchen stocking stuffer",
+      ],
+    },
+    category: "kitchen",
+    recipients: ["her", "him", "coworker"],
+    budgetTier: 15,
+    prices: { EUR: 11.99, USD: 12.99, GBP: 10.99, CAD: 16.99 },
+    listPrices: { EUR: 16.99, USD: 17.99, GBP: 14.99, CAD: 21.99 },
+    dealPercent: 29,
+    isDeal: true,
+    rating: 4.7,
+    reviewsLabel: "4.7 ★ (19,200+)",
+    badgeEmoji: "🥘",
+    searchQuery: {
+      fr: "moule silicone air fryer reutilisable lot de 2",
+      en: "reusable silicone air fryer liners 2 pack",
+    },
+    bundleSlugs: ["compact-digital-air-fryer-5l"],
+  },
+  {
+    slug: "electric-wine-opener-rechargeable",
+    title: {
+      fr: "Tire-Bouchon Électrique Inox + Coupe-Capsule",
+      en: "Rechargeable Stainless Electric Wine Opener Set",
+    },
+    tagline: {
+      fr: "Ouvre n'importe quelle bouteille en 6 secondes sans effort",
+      en: "Uncorks any wine bottle effortlessly in 6 seconds",
+    },
+    pitch: {
+      fr: "Corps en acier brossé élégant, base de charge compacte et coupe-capsule intégré : un classique imparable pour recevoir.",
+      en: "Brushed stainless design with countertop charging dock and foil cutter—opens up to 30 bottles per charge.",
+    },
+    whyWePicked: {
+      fr: [
+        "Cadeau d'hôte ou crémaillère qui fait toujours son effet",
+        "Beaucoup plus fiable que les modèles à piles",
+        "Coffret élégant prêt à offrir sous 25 €",
+      ],
+      en: [
+        "Effortless dinner-party host gift under $25",
+        "Sleek stainless finish looks twice the price",
+        "Arrives gift-ready with foil cutter",
+      ],
+    },
+    category: "kitchen",
+    recipients: ["him", "her", "coworker"],
+    budgetTier: 25,
+    prices: { EUR: 22.99, USD: 23.99, GBP: 19.99, CAD: 29.99 },
+    isFavorite: true,
+    rating: 4.7,
+    reviewsLabel: "4.7 ★ (27,400+)",
+    badgeEmoji: "🍷",
+    searchQuery: {
+      fr: "tire bouchon electrique rechargeable inox cadeau",
+      en: "rechargeable electric wine opener stainless steel",
+    },
+  },
+  {
+    slug: "rechargeable-clip-book-reading-light",
+    title: {
+      fr: "Lampe de Lecture Pince Ambrée Anti-Lumière Bleue",
+      en: "Amber Blue-Light-Free Clip-On Book Reading Light",
+    },
+    tagline: {
+      fr: "Lisez au lit sans réveiller votre partenaire",
+      en: "Read late at night without disturbing your partner",
+    },
+    pitch: {
+      fr: "3 températures dont mode ambre apaisant, jusqu'à 80 heures d'autonomie USB-C et pince ultra légère qui n'abîme pas les pages.",
+      en: "3 color modes including sleep-friendly amber glow, 80-hour USB-C battery, and featherweight clip for paperbacks or e-readers.",
+    },
+    whyWePicked: {
+      fr: [
+        "Coup de cœur absolu des lecteurs sur Amazon",
+        "Lumière ambre qui préserve le sommeil avant de dormir",
+        "Petit prix imbattable pour un cadeau utile",
+      ],
+      en: [
+        "Cult favorite among book lovers on Amazon",
+        "True amber LED mode avoids harsh sleep-disrupting blue light",
+        "Easy under-$15 gift for travelers and readers",
+      ],
+    },
+    category: "home",
+    recipients: ["her", "him", "kids"],
+    budgetTier: 15,
+    prices: { EUR: 12.99, USD: 13.99, GBP: 11.99, CAD: 17.99 },
+    isNew: true,
+    isFavorite: true,
+    rating: 4.8,
+    reviewsLabel: "4.8 ★ (44,000+)",
+    badgeEmoji: "📖",
+    searchQuery: {
+      fr: "lampe de lecture pince livre rechargeable ambre",
+      en: "amber clip on book reading light usb c rechargeable",
+    },
+  },
+  {
+    slug: "tech-cable-travel-organizer-pouch",
+    title: {
+      fr: "Trousse Organisateur Câbles & Chargeurs Voyage",
+      en: "Water-Resistant Tech Cable & Charger Travel Pouch",
+    },
+    tagline: {
+      fr: "Fini les chargeurs emmêlés au fond du sac à dos",
+      en: "Keeps every charger, SSD, and adapter neatly separated",
+    },
+    pitch: {
+      fr: "Ouverture accordéon à 180°, poches filet élastiques, tissu déperlant et format compact pour valise cabine ou sac de bureau.",
+      en: "Wide origami-style opening, elastic mesh pockets, water-repellent shell—fits power bank, GaN charger, earbuds, and cords.",
+    },
+    whyWePicked: {
+      fr: [
+        "Indispensable en train, avion et télétravail nomade",
+        "Tient debout tout seul sur un bureau ou une tablette d'avion",
+        "Cadeau homme/femme ultra pratique sous 25 €",
+      ],
+      en: [
+        "Stands upright on airplane trays and café tables",
+        "Eliminates tangled cords forever",
+        "Universal practical gift for commuters and travelers",
+      ],
+    },
+    category: "tech",
+    recipients: ["him", "her", "coworker"],
+    budgetTier: 25,
+    prices: { EUR: 19.9, USD: 21.99, GBP: 18.99, CAD: 27.99 },
+    isFavorite: true,
+    rating: 4.8,
+    reviewsLabel: "4.8 ★ (15,100+)",
+    badgeEmoji: "🎒",
+    searchQuery: {
+      fr: "trousse organisateur cables voyage chargeur tech",
+      en: "tech organizer pouch travel cable bag",
+    },
+    bundleSlugs: ["gan-65w-3port-fast-charger-kit", "magnetic-cable-organizer-clips"],
+  },
+  {
+    slug: "magsafe-slim-powerbank-10000",
+    title: {
+      fr: "Batterie Externe Magnétique Fine 10 000 mAh",
+      en: "Slim 10,000mAh Magnetic Wireless Power Bank",
+    },
+    tagline: {
+      fr: "Se clipse au dos du smartphone sans aucun câble qui pend",
+      en: "Snaps onto your phone for cable-free all-day power",
+    },
+    pitch: {
+      fr: "Aimants puissants compatibles MagSafe, béquille intégrée pour regarder des vidéos et charge rapide USB-C 20W.",
+      en: "Strong MagSafe-compatible magnets, built-in foldable kickstand, and 20W USB-C fast charging in a pocket-thin shell.",
+    },
+    whyWePicked: {
+      fr: [
+        "La batterie que les gens emportent vraiment partout",
+        "Béquille intégrée géniale dans le train ou l'avion",
+        "Valeur sûre tech sous 50 €",
+      ],
+      en: [
+        "Zero dangling cables in your pocket or purse",
+        "Fold-out kickstand doubles as a travel phone stand",
+        "Top-converting tech gift under $50",
+      ],
+    },
+    category: "tech",
+    recipients: ["him", "her", "kids"],
+    budgetTier: 50,
+    prices: { EUR: 39.99, USD: 42.99, GBP: 35.99, CAD: 54.99 },
+    listPrices: { EUR: 49.99, USD: 54.99, GBP: 44.99, CAD: 69.99 },
+    dealPercent: 20,
+    isDeal: true,
+    isFavorite: true,
+    rating: 4.7,
+    reviewsLabel: "4.7 ★ (13,800+)",
+    badgeEmoji: "🔋",
+    searchQuery: {
+      fr: "batterie externe magnetique magsafe 10000mah bequille",
+      en: "magnetic magsafe power bank 10000mah kickstand",
+    },
+  },
+  {
+    slug: "smart-sunrise-wake-up-alarm-clock",
+    title: {
+      fr: "Réveil Simulateur d'Aube Lumière Douce & Sons Nature",
+      en: "Sunrise Simulation Wake-Up Light Alarm Clock",
+    },
+    tagline: {
+      fr: "Se réveiller en douceur l'hiver sans sursauter au téléphone",
+      en: "Wake up gently on dark winter mornings without phone glare",
+    },
+    pitch: {
+      fr: "Augmente progressivement la luminosité sur 30 minutes avant la sonnerie, avec sons apaisants et fonction lampe de chevet.",
+      en: "Gradually brightens over 30 minutes like natural dawn, paired with soft nature sounds and warm bedside reading light.",
+    },
+    whyWePicked: {
+      fr: [
+        "Carton plein de novembre à mars contre la fatigue hivernale",
+        "Permet enfin de laisser son smartphone hors de la chambre",
+        "Superbe cadeau bien-être sous 50 €",
+      ],
+      en: [
+        "Huge winter bestseller for gentler dark-morning wakeups",
+        "Helps keep phones off the nightstand",
+        "Thoughtful wellness gift under $50",
+      ],
+    },
+    category: "home",
+    recipients: ["her", "him", "kids"],
+    budgetTier: 50,
+    prices: { EUR: 38.99, USD: 39.99, GBP: 34.99, CAD: 52.99 },
+    listPrices: { EUR: 49.99, USD: 52.99, GBP: 44.99, CAD: 64.99 },
+    dealPercent: 22,
+    isDeal: true,
+    isNew: true,
+    rating: 4.6,
+    reviewsLabel: "4.6 ★ (11,400+)",
+    badgeEmoji: "🌤️",
+    searchQuery: {
+      fr: "reveil simulateur d aube lumiere douce",
+      en: "sunrise alarm clock wake up light",
+    },
+  },
+  {
+    slug: "insulated-stainless-tumbler-900ml",
+    title: {
+      fr: "Gourde Mug Isotherme Inox 900 ml avec Paille & Poignée",
+      en: "30oz Insulated Stainless Tumbler with Handle & Straw",
+    },
+    tagline: {
+      fr: "Garde l'eau glacée 24h et rentre dans le porte-gobelet",
+      en: "Keeps drinks ice-cold for 24 hours & fits car cup holders",
+    },
+    pitch: {
+      fr: "Double paroi acier inoxydable sans BPA, couvercle anti-éclaboussures et poignée ergonomique pour le bureau, la salle de sport ou la voiture.",
+      en: "Double-wall vacuum stainless steel with ergonomic handle, spill-resistant lid, and tapered cup-holder base.",
+    },
+    whyWePicked: {
+      fr: [
+        "L'objet tendance le plus recherché sur Pinterest et TikTok",
+        "Aide à boire plus d'eau toute la journée au bureau",
+        "Cadeau femme/ado ultra populaire sous 50 €",
+      ],
+      en: [
+        "Massive Pinterest & TikTok favorite across all ages",
+        "Fits standard car cup holders despite generous capacity",
+        "Easy crowd-pleasing gift under $50",
+      ],
+    },
+    category: "kitchen",
+    recipients: ["her", "kids", "coworker"],
+    budgetTier: 50,
+    prices: { EUR: 29.99, USD: 32.99, GBP: 27.99, CAD: 42.99 },
+    isFavorite: true,
+    rating: 4.8,
+    reviewsLabel: "4.8 ★ (38,000+)",
+    badgeEmoji: "🥤",
+    searchQuery: {
+      fr: "gourde mug isotherme inox paille poignee 900ml",
+      en: "insulated stainless tumbler with handle and straw 30oz",
+    },
+  },
+  {
+    slug: "mini-electric-massage-gun-pocket",
+    title: {
+      fr: "Mini Pistolet de Massage Musculaire Silencieux USB-C",
+      en: "Pocket-Sized Quiet Percussion Massage Gun (USB-C)",
+    },
+    tagline: {
+      fr: "Détend nuque, épaules et jambes après le sport ou le bureau",
+      en: "Melts away neck, shoulder & post-workout tightness",
+    },
+    pitch: {
+      fr: "Format ultra compact dans son étui de transport avec 4 embouts interchangeables et moteur brushless silencieux.",
+      en: "Travel-size brushless motor with 4 interchangeable heads and carrying case—quiet enough for the couch or gym bag.",
+    },
+    whyWePicked: {
+      fr: [
+        "Génial autant pour les sportifs que pour les douleurs de télétravail",
+        "Format mini beaucoup plus pratique que les gros modèles lourds",
+        "Cadeau bluffant sous 50 €",
+      ],
+      en: [
+        "Loved by both runners and desk-bound remote workers",
+        "Compact size actually gets used daily instead of sitting in a closet",
+        "High perceived value under $50",
+      ],
+    },
+    category: "home",
+    recipients: ["him", "her"],
+    budgetTier: 50,
+    prices: { EUR: 44.99, USD: 46.99, GBP: 39.99, CAD: 59.99 },
+    listPrices: { EUR: 59.99, USD: 64.99, GBP: 52.99, CAD: 79.99 },
+    dealPercent: 25,
+    isDeal: true,
+    rating: 4.7,
+    reviewsLabel: "4.7 ★ (9,200+)",
+    badgeEmoji: "💆",
+    searchQuery: {
+      fr: "mini pistolet de massage musculaire silencieux usb c",
+      en: "mini percussion massage gun quiet usb c",
+    },
+  },
+  {
+    slug: "logic-maze-board-game-kids",
+    title: {
+      fr: "Jeu de Logique Solo & Défis Évolutifs (60 défis)",
+      en: "60-Challenge Solo Brainteaser Logic Game",
+    },
+    tagline: {
+      fr: "Captive les enfants de 7 à 12 ans sans aucun écran",
+      en: "Keeps ages 7–12 absorbed through 60 progressive puzzles",
+    },
+    pitch: {
+      fr: "De niveau débutant à expert, ce jeu de logique compact développe la réflexion spatiale et occupe des heures en autonomie.",
+      en: "Compact travel case with 60 progressively harder spatial puzzles—builds problem-solving confidence on flights and rainy days.",
+    },
+    whyWePicked: {
+      fr: [
+        "Les enfants y jouent seuls sans demander d'écran",
+        "Progression maline qui plaît aussi aux adultes",
+        "Cadeau d'anniversaire malin sous 25 €",
+      ],
+      en: [
+        "Genuinely holds kids' focus independently",
+        "Harder levels stump parents too",
+        "Smart birthday gift under $25",
+      ],
+    },
+    category: "kids",
+    recipients: ["kids"],
+    budgetTier: 25,
+    prices: { EUR: 18.9, USD: 19.99, GBP: 16.99, CAD: 25.99 },
+    rating: 4.8,
+    reviewsLabel: "4.8 ★ (11,900+)",
+    badgeEmoji: "🧠",
+    searchQuery: {
+      fr: "smartgames jeu de logique enfant 60 defis",
+      en: "smartgames logic puzzle game kids travel",
+    },
+  },
+  {
+    slug: "stainless-cat-water-fountain-quiet",
+    title: {
+      fr: "Fontaine à Eau Chat & Petit Chien Inox Ultra Silencieuse",
+      en: "Ultra-Quiet Stainless Steel Pet Water Fountain",
+    },
+    tagline: {
+      fr: "Encourage votre chat à boire plus d'eau fraîche filtrée",
+      en: "Keeps water fresh, filtered & encourages healthy hydration",
+    },
+    pitch: {
+      fr: "Cuve en acier inoxydable 304 hygiénique (anti-acné féline), pompe silencieuse < 25 dB et double filtration charbon.",
+      en: "Hygienic 304 stainless steel bowl, whisper-quiet sub-25dB pump, and multi-layer carbon filter—easy to clean in the dishwasher.",
+    },
+    whyWePicked: {
+      fr: [
+        "L'inox est bien plus hygiénique que les fontaines en plastique",
+        "Pompe quasiment inaudible même dans un studio",
+        "Meilleure vente animaux sous 50 €",
+      ],
+      en: [
+        "Stainless steel avoids plastic slime and chin acne",
+        "Whisper-quiet pump won't buzz in living rooms",
+        "Bestselling cat parent upgrade under $50",
+      ],
+    },
+    category: "pets",
+    recipients: ["petlover"],
+    budgetTier: 50,
+    prices: { EUR: 31.99, USD: 33.99, GBP: 28.99, CAD: 43.99 },
+    isFavorite: true,
+    rating: 4.7,
+    reviewsLabel: "4.7 ★ (16,300+)",
+    badgeEmoji: "💧",
+    searchQuery: {
+      fr: "fontaine a eau chat inox silencieuse filtre",
+      en: "stainless steel cat water fountain ultra quiet",
+    },
+  },
 ];
+
+export interface GuideFaq {
+  question: string;
+  answer: string;
+}
 
 export interface GiftGuide {
   slug: string;
@@ -1290,6 +1698,7 @@ export interface GiftGuide {
   subtitle: Record<Locale, string>;
   intro: Record<Locale, string>;
   accentBg: string;
+  faqs?: Record<Locale, GuideFaq[]>;
   filter: {
     maxBudget?: BudgetTier;
     category?: CategoryId;
@@ -1315,13 +1724,34 @@ export const GIFT_GUIDES: GiftGuide[] = [
       en: "Skip forgettable novelty mugs. Every under-$15 pick below solves a small daily annoyance or brings instant joy.",
     },
     accentBg: "from-rose-50 to-amber-50",
+    faqs: {
+      fr: [
+        {
+          question: "Quel cadeau Secret Santa offrir à un collègue qu'on connaît peu ?",
+          answer:
+            "Privilégiez un objet utile au quotidien qui ne dépend ni d'une taille ni d'un goût trop précis : clips range-câbles aimantés, mousseur à lait USB-C, lampe de lecture ambrée ou bougie cire de soja.",
+        },
+        {
+          question: "Peut-on combiner deux petits articles pour un budget de 20–25 € ?",
+          answer:
+            "Oui : cliquez sur « + Coffret » sur chaque produit pour vérifier votre total en direct et composer un duo sur mesure.",
+        },
+      ],
+      en: [
+        {
+          question: "What is the safest Secret Santa gift under $15 for a coworker?",
+          answer:
+            "Stick to universally useful upgrades that require no sizing: magnetic desk cable clips, a USB-C milk frother, an amber reading light, or a gift-boxed soy candle.",
+        },
+      ],
+    },
     filter: { maxBudget: 15 },
   },
   {
     slug: "wfh-desk-setup-upgrades",
     emoji: "💻",
     title: {
-      fr: "Upgrades Bureau & Télétravail (25 € – 150 €)",
+      fr: "Upgrades Bureau & Télétravail (15 € – 150 €)",
       en: "WFH & Desk Setup Upgrades",
     },
     subtitle: {
@@ -1333,6 +1763,22 @@ export const GIFT_GUIDES: GiftGuide[] = [
       en: "High-ROI workspace upgrades—from a $10 magnetic cable clip to a 75% gasket mechanical keyboard.",
     },
     accentBg: "from-sky-50 to-indigo-50",
+    faqs: {
+      fr: [
+        {
+          question: "Quel est l'accessoire bureau le plus rentable sous 50 € ?",
+          answer:
+            "La barre lumineuse LED d'écran sans reflet combinée à un support PC aluminium pliable : gain immédiat en confort visuel et en posture.",
+        },
+      ],
+      en: [
+        {
+          question: "What is the single best WFH desk upgrade under $50?",
+          answer:
+            "An asymmetric LED monitor light bar paired with a foldable aluminum laptop stand immediately improves eye comfort and posture.",
+        },
+      ],
+    },
     filter: { category: "tech" },
   },
   {
@@ -1397,8 +1843,8 @@ export const GIFT_GUIDES: GiftGuide[] = [
       en: "Best Gifts for Dogs, Cats & Pet Parents",
     },
     subtitle: {
-      fr: "Jeux d'intelligence, distributeurs et caméras rassurantes",
-      en: "Enrichment puzzles, smart feeders & peace-of-mind cameras",
+      fr: "Jeux d'intelligence, fontaines inox et caméras rassurantes",
+      en: "Enrichment puzzles, stainless fountains & peace-of-mind cameras",
     },
     intro: {
       fr: "Les propriétaires d'animaux adorent recevoir des cadeaux qui facilitent leur quotidien ou amusent leur compagnon.",
@@ -1406,6 +1852,149 @@ export const GIFT_GUIDES: GiftGuide[] = [
     },
     accentBg: "from-emerald-50 to-teal-50",
     filter: { category: "pets" },
+  },
+  // ================= NEW HIGH-INTENT SEO GUIDES =================
+  {
+    slug: "cadeaux-homme-moins-25",
+    emoji: "🎁",
+    title: {
+      fr: "Idées Cadeaux Homme à moins de 25 €",
+      en: "Best Gifts for Him Under $25",
+    },
+    subtitle: {
+      fr: "Utiles, bien pensés et jamais clichés pour un ami, frère ou papa",
+      en: "Practical everyday upgrades he will actually use",
+    },
+    intro: {
+      fr: "Trouver un bon cadeau homme sous 25 € sans tomber dans les coffrets génériques : voici nos trouvailles tech, café et maison les mieux notées sur Amazon.",
+      en: "Skip novelty socks—these under-$25 picks for men cover desk gear, coffee tools, and travel essentials.",
+    },
+    accentBg: "from-slate-50 to-stone-100",
+    faqs: {
+      fr: [
+        {
+          question: "Que offrir à un homme qui a déjà tout pour moins de 25 € ?",
+          answer:
+            "Misez sur un consommable ou un accessoire qui améliore un geste quotidien : trousse range-câbles de voyage, tire-bouchon électrique inox ou lot de verres espresso double paroi.",
+        },
+      ],
+      en: [
+        {
+          question: "What do you buy a guy who has everything under $25?",
+          answer:
+            "Focus on daily friction-removers: a structured travel cable pouch, stainless electric wine opener, or double-wall espresso glassware.",
+        },
+      ],
+    },
+    filter: { maxBudget: 25, recipient: "him" },
+  },
+  {
+    slug: "cadeaux-femme-moins-25",
+    emoji: "✨",
+    title: {
+      fr: "Idées Cadeaux Femme à moins de 25 €",
+      en: "Thoughtful Gifts for Her Under $25",
+    },
+    subtitle: {
+      fr: "Cocooning, lecture, café et belles attentions prêtes à offrir",
+      en: "Cozy home, reading, coffee & aesthetic picks under $25",
+    },
+    intro: {
+      fr: "Des cadeaux élégants et utiles sous 25 € qui font plaisir dès l'ouverture : lumière chaude, pause café barista ou soirée lecture.",
+      en: "Elevated, gift-ready finds under $25 that feel far more personal than a generic gift card.",
+    },
+    accentBg: "from-rose-50 to-orange-50",
+    filter: { maxBudget: 25, recipient: "her" },
+  },
+  {
+    slug: "cadeaux-noel-moins-50",
+    emoji: "🎄",
+    title: {
+      fr: "Meilleurs Cadeaux de Noël à moins de 50 €",
+      en: "Best Holiday & Christmas Gifts Under $50",
+    },
+    subtitle: {
+      fr: "Notre sélection phare pour gâter toute la famille sans dépasser 50 €",
+      en: "Our top crowd-pleasing holiday picks under $50",
+    },
+    intro: {
+      fr: "Le budget 25–50 € est le plus efficace à Noël : assez élevé pour offrir un objet vraiment marquant (simulateur d'aube, batterie magnétique, barre LED, plaid sherpa) tout en maîtrisant son budget.",
+      en: "The $25–$50 sweet spot delivers standout gifts—sunrise alarms, magnetic power banks, plush throws, and STEM toys.",
+    },
+    accentBg: "from-amber-50 to-emerald-50",
+    filter: { maxBudget: 50 },
+  },
+  {
+    slug: "gadgets-tech-moins-25",
+    emoji: "⚡",
+    title: {
+      fr: "Gadgets Tech & Bureau Utiles à moins de 25 €",
+      en: "Smart Tech & Desk Gadgets Under $25",
+    },
+    subtitle: {
+      fr: "Petits accessoires malins qui règlent un vrai problème chaque jour",
+      en: "Clever everyday tech upgrades that cost less than lunch",
+    },
+    intro: {
+      fr: "Pas de gadgets en plastique jetables : uniquement des accessoires tech solides, bien notés et utilisés tous les jours.",
+      en: "Zero novelty junk—only durable, highly rated desk and travel tech under $25.",
+    },
+    accentBg: "from-sky-50 to-cyan-50",
+    filter: { maxBudget: 25, category: "tech" },
+  },
+  {
+    slug: "cadeaux-voyage-pratique",
+    emoji: "✈️",
+    title: {
+      fr: "Cadeaux Voyage & Télétravail Nomade",
+      en: "Smart Travel & Commuter Gifts",
+    },
+    subtitle: {
+      fr: "Batterie magnétique, chargeur GaN 65W, trousse câbles et lampe lecture",
+      en: "Magnetic power, 65W GaN charging, cable pouches & travel games",
+    },
+    intro: {
+      fr: "Les indispensables testés pour voyager léger en train ou en avion sans jamais manquer de batterie ni chercher un câble.",
+      en: "Compact essentials for frequent flyers, commuters, and digital nomads.",
+    },
+    accentBg: "from-indigo-50 to-sky-50",
+    filter: {
+      productSlugs: [
+        "tech-cable-travel-organizer-pouch",
+        "magsafe-slim-powerbank-10000",
+        "gan-65w-3port-fast-charger-kit",
+        "rechargeable-clip-book-reading-light",
+        "foldable-aluminum-laptop-stand",
+        "dobble-classic-card-game",
+      ],
+    },
+  },
+  {
+    slug: "cadeaux-bien-etre-hiver",
+    emoji: "🧣",
+    title: {
+      fr: "Cadeaux Bien-Être & Cocooning d'Hiver",
+      en: "Winter Wellness & Self-Care Gifts",
+    },
+    subtitle: {
+      fr: "Simulateur d'aube, mini pistolet de massage, plaid sherpa et bougie",
+      en: "Sunrise wake-up light, pocket massage gun, plush throw & diffuser",
+    },
+    intro: {
+      fr: "Tout pour affronter les journées courtes avec plus de confort, de lumière douce et de détente à la maison.",
+      en: "Thoughtful winter upgrades for better sleep, muscle recovery, and cozy evenings.",
+    },
+    accentBg: "from-orange-50 to-amber-50",
+    filter: {
+      productSlugs: [
+        "smart-sunrise-wake-up-alarm-clock",
+        "mini-electric-massage-gun-pocket",
+        "sherpa-weighted-throw-blanket",
+        "essential-oil-stone-diffuser",
+        "wax-sealed-soy-candle-amber-jar",
+        "rechargeable-clip-book-reading-light",
+      ],
+    },
   },
 ];
 

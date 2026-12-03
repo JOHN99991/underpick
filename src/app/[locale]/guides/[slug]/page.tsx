@@ -36,5 +36,32 @@ export default async function GuideDetailPage({
   const guide = GIFT_GUIDES.find((g) => g.slug === slug);
   if (!guide) notFound();
 
-  return <GuideDetailClient locale={locale} guide={guide} />;
+  const faqs = guide.faqs?.[locale];
+  const faqJsonLd =
+    faqs && faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((item) => ({
+            "@type": "Question",
+            name: item.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: item.answer,
+            },
+          })),
+        }
+      : null;
+
+  return (
+    <>
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
+      <GuideDetailClient locale={locale} guide={guide} />
+    </>
+  );
 }

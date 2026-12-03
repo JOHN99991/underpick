@@ -95,10 +95,33 @@ export function GuideDetailClient({
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((p) => (
-          <CatalogProductCard key={p.slug} product={p} locale={locale} />
+        {filtered.map((p, idx) => (
+          <CatalogProductCard
+            key={p.slug}
+            product={p}
+            locale={locale}
+            indexNumber={String(idx + 1).padStart(2, "0")}
+          />
         ))}
       </div>
+
+      {guide.faqs?.[locale] && guide.faqs[locale].length > 0 && (
+        <section className="rounded-3xl border border-[#E5E0D8] bg-white p-6 sm:p-8 space-y-4">
+          <h2 className="font-editorial text-2xl font-bold text-[#18181B]">
+            {locale === "fr" ? "Questions fréquentes" : "Frequently Asked Questions"}
+          </h2>
+          <div className="divide-y divide-[#EFECE6]">
+            {guide.faqs[locale].map((faq) => (
+              <div key={faq.question} className="py-4 first:pt-0 last:pb-0">
+                <h3 className="text-sm font-bold text-[#18181B]">{faq.question}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
