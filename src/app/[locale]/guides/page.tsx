@@ -13,51 +13,53 @@ export default async function GuidesHubPage({
   const dict = DICTIONARIES[locale];
 
   return (
-    <div className="mx-auto max-w-[1440px] px-5 py-10 sm:px-[30px] space-y-10">
-      <nav className="text-[12px] uppercase text-[#6C6C6C] flex items-center gap-2">
-        <Link href={`/${locale}`} className="hover:text-[#000000]">
+    <div className="mx-auto max-w-[1440px] px-5 py-10 sm:px-10 space-y-10">
+      <nav className="text-[13px] font-semibold text-[#666666] flex items-center gap-2">
+        <Link href={`/${locale}`} className="hover:text-[#204E4A]">
           {dict.brandName}
         </Link>
         <span>/</span>
-        <span className="text-[#000000]">{dict.nav.guides}</span>
+        <span className="text-[#204E4A]">{dict.nav.guides}</span>
       </nav>
 
-      <header className="border border-[#000000] bg-[#D9D9D9] p-[30px] sm:p-[48px]">
-        <p className="text-[12px] uppercase text-[#000000]">
-          {GIFT_GUIDES.length} {locale === "fr" ? "GUIDES DISPONIBLES" : "CURATED GUIDES"}
-        </p>
-        <h1 className="mt-2 text-[32px] sm:text-[42px] leading-[1.12] font-normal uppercase text-[#000000]">
+      <header className="rounded-[40px] bg-[#204E4A] p-8 sm:p-12 text-[#FFFFFF]">
+        <span className="inline-block rounded-full bg-[#E1E53F] px-4 py-1 text-[12px] font-bold uppercase tracking-[1px] text-[#204E4A]">
+          {GIFT_GUIDES.length} {locale === "fr" ? "GUIDES CADEAUX" : "CURATED GUIDES"}
+        </span>
+        <h1 className="mt-4 text-[34px] sm:text-[46px] leading-[1.15] font-medium">
           {dict.guidesPage.title}
         </h1>
-        <p className="mt-3 text-[16px] text-[#1D1D1B] max-w-2xl">
+        <p className="mt-3 text-[17px] text-[#B3C3C1] max-w-2xl">
           {dict.guidesPage.subtitle}
         </p>
       </header>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#000000] border border-[#000000]">
-        {GIFT_GUIDES.map((guide, idx) => {
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {GIFT_GUIDES.map((guide) => {
           const count = getGuideProducts(guide).length;
           return (
             <Link
               key={guide.slug}
               href={`/${locale}/guides/${guide.slug}`}
-              className="group flex flex-col justify-between bg-[#FFFFFF] p-[30px] hover:bg-[#F3F3F3] transition-colors"
+              className="group flex flex-col justify-between rounded-[30px] bg-[#F4F1EB] p-7 hover:-translate-y-1 transition-transform"
             >
               <div>
-                <div className="flex items-center justify-between text-[12px] uppercase text-[#6C6C6C]">
-                  <span>INDEX {String(idx + 1).padStart(2, "0")}</span>
-                  <span>
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#FFFFFF] text-2xl">
+                    {guide.emoji}
+                  </span>
+                  <span className="rounded-full bg-[#E1E53F] px-3.5 py-1 text-[12px] font-bold text-[#204E4A]">
                     {count} {dict.guidesPage.productsCount}
                   </span>
                 </div>
-                <h2 className="mt-5 text-[20px] leading-[26px] font-normal text-[#000000]">
+                <h2 className="mt-5 text-[20px] leading-[26px] font-semibold text-[#204E4A] group-hover:text-[#C1452E] transition-colors">
                   {guide.title[locale]}
                 </h2>
-                <p className="mt-2 text-[14px] leading-[20px] text-[#6C6C6C]">
+                <p className="mt-2 text-[15px] leading-relaxed text-[#666666]">
                   {guide.subtitle[locale]}
                 </p>
               </div>
-              <span className="mt-6 text-[12px] font-medium uppercase text-[#000000] underline underline-offset-4">
+              <span className="mt-6 text-[14px] font-semibold text-[#204E4A]">
                 {dict.guidesPage.readGuide}
               </span>
             </Link>

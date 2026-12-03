@@ -1,63 +1,78 @@
 @import "tailwindcss";
 
-/* Design System: Stereoscope Coffee ("Paper bag, ruled atlas.") via ui.gradientdeck.com */
+/* Design System: VOLDOG Food ("Lime ribbon over a butcher's apron.") via ui.gradientdeck.com */
 :root {
   --paper: #ffffff;
-  --gallery-mist: #f3f3f3;
-  --packaging-gray: #d9d9d9;
-  --carbon-panel: #1d1d1b;
-  --ink: #000000;
-  --caption-gray: #6c6c6c;
-  --status-red: #fb2c36;
+  --oat-canvas: #f4f1eb;
+  --cloud-gray: #f2f3f4;
+  --butcher-green: #204e4a;
+  --stone-gray: #666666;
+  --mist-text: #b3c3c1;
+  --lime-zest: #e1e53f;
+  --paprika-price: #c1452e;
+  --carrot-scribble: #ec7357;
+  --sage-hairline: #e4e8e6;
 }
 
 @theme inline {
   --color-background: var(--paper);
-  --color-foreground: var(--ink);
-  --font-sans: "Helvetica Neue", "Neue Haas Grotesk", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-foreground: var(--butcher-green);
+  --font-sans: "Manrope", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 body {
   background: var(--paper);
-  color: var(--ink);
+  color: var(--butcher-green);
   font-family: var(--font-sans);
   font-weight: 400;
-  letter-spacing: 0px;
 }
 
-/* Sharp architectural range slider (Stereoscope Coffee) */
-input[type="range"].atlas-slider {
+.shadow-pill-halo {
+  box-shadow: 0 6px 34px 0 rgba(0, 0, 0, 0.05);
+}
+
+.shadow-finder-glow {
+  box-shadow: 0 0 30px 6px rgba(0, 0, 0, 0.05);
+}
+
+.shadow-toggle-lift {
+  box-shadow: 0 6px 34px 0 rgba(0, 0, 0, 0.14);
+}
+
+/* Tactile Lime + Butcher Green Budget Slider */
+input[type="range"].voldog-slider {
   -webkit-appearance: none;
   appearance: none;
-  height: 2px;
-  border-radius: 0px;
-  background: #1d1d1b;
+  height: 8px;
+  border-radius: 9999px;
+  background: #e4e8e6;
   outline: none;
 }
 
-input[type="range"].atlas-slider::-webkit-slider-thumb {
+input[type="range"].voldog-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 18px;
-  height: 18px;
-  border-radius: 0px;
-  background: #1d1d1b;
-  border: 1px solid #000000;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background: #e1e53f;
+  border: 3px solid #204e4a;
+  box-shadow: 0 4px 14px rgba(32, 78, 74, 0.25);
   cursor: pointer;
-  transition: transform 0.12s ease;
+  transition: transform 0.15s ease;
 }
 
-input[type="range"].atlas-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.15);
+input[type="range"].voldog-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
 }
 
-input[type="range"].atlas-slider::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
-  border-radius: 0px;
-  background: #1d1d1b;
-  border: 1px solid #000000;
+input[type="range"].voldog-slider::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background: #e1e53f;
+  border: 3px solid #204e4a;
   cursor: pointer;
 }
 

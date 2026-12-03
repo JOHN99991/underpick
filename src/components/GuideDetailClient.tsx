@@ -30,42 +30,45 @@ export function GuideDetailClient({
   }, [products, recipient]);
 
   return (
-    <div className="mx-auto max-w-[1440px] px-5 py-10 sm:px-[30px] space-y-10">
-      <nav className="text-[12px] uppercase text-[#6C6C6C] flex items-center gap-2">
-        <Link href={`/${locale}`} className="hover:text-[#000000]">
+    <div className="mx-auto max-w-[1440px] px-5 py-10 sm:px-10 space-y-10">
+      <nav className="text-[13px] font-semibold text-[#666666] flex items-center gap-2">
+        <Link href={`/${locale}`} className="hover:text-[#204E4A]">
           {dict.brandName}
         </Link>
         <span>/</span>
-        <Link href={`/${locale}/guides`} className="hover:text-[#000000]">
+        <Link href={`/${locale}/guides`} className="hover:text-[#204E4A]">
           {dict.nav.guides}
         </Link>
         <span>/</span>
-        <span className="text-[#000000] truncate">{guide.title[locale]}</span>
+        <span className="text-[#204E4A] truncate">{guide.title[locale]}</span>
       </nav>
 
-      <header className="border border-[#000000] bg-[#F3F3F3] p-[30px] sm:p-[48px]">
-        <div className="text-3xl">{guide.emoji}</div>
-        <h1 className="mt-4 text-[30px] sm:text-[40px] leading-[1.15] font-normal uppercase text-[#000000]">
+      <header className="rounded-[40px] bg-[#F4F1EB] p-8 sm:p-12">
+        <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#FFFFFF] text-3xl">
+          {guide.emoji}
+        </span>
+        <h1 className="mt-4 text-[32px] sm:text-[42px] leading-[1.2] font-semibold text-[#204E4A]">
           {guide.title[locale]}
         </h1>
-        <p className="mt-3 text-[18px] text-[#1D1D1B]">{guide.subtitle[locale]}</p>
-        <p className="mt-3 max-w-3xl text-[15px] leading-[22px] text-[#6C6C6C]">
+        <p className="mt-3 text-[18px] font-medium text-[#204E4A]/85">
+          {guide.subtitle[locale]}
+        </p>
+        <p className="mt-3 max-w-3xl text-[16px] leading-relaxed text-[#666666]">
           {guide.intro[locale]}
         </p>
       </header>
 
-      {/* Filter Bar */}
-      <div className="flex flex-wrap items-center gap-2 border border-[#000000] bg-[#FFFFFF] p-4">
-        <span className="text-[12px] uppercase text-[#6C6C6C] mr-2">
+      <div className="flex flex-wrap items-center gap-2 rounded-[25px] bg-[#FFFFFF] p-4 shadow-finder-glow border border-[#E4E8E6]">
+        <span className="text-[12px] font-semibold uppercase tracking-[1px] text-[#666666] mr-2">
           {dict.filters.forWho}
         </span>
         <button
           type="button"
           onClick={() => setRecipient("all")}
-          className={`border border-[#000000] px-3 py-1 text-[12px] uppercase cursor-pointer ${
+          className={`rounded-full px-4 py-1.5 text-[13px] font-semibold cursor-pointer ${
             recipient === "all"
-              ? "bg-[#1D1D1B] text-[#FFFFFF]"
-              : "bg-[#FFFFFF] text-[#000000] hover:bg-[#F3F3F3]"
+              ? "bg-[#E1E53F] text-[#204E4A]"
+              : "bg-[#F2F3F4] text-[#204E4A] hover:bg-[#E4E8E6]"
           }`}
         >
           {dict.filters.all} ({products.length})
@@ -78,39 +81,34 @@ export function GuideDetailClient({
               key={r.id}
               type="button"
               onClick={() => setRecipient(r.id)}
-              className={`border border-[#000000] px-3 py-1 text-[12px] uppercase cursor-pointer ${
+              className={`rounded-full px-4 py-1.5 text-[13px] font-semibold cursor-pointer ${
                 recipient === r.id
-                  ? "bg-[#1D1D1B] text-[#FFFFFF]"
-                  : "bg-[#FFFFFF] text-[#000000] hover:bg-[#F3F3F3]"
+                  ? "bg-[#E1E53F] text-[#204E4A]"
+                  : "bg-[#F2F3F4] text-[#204E4A] hover:bg-[#E4E8E6]"
               }`}
             >
-              {r.label[locale]} ({count})
+              {r.emoji} {r.label[locale]} ({count})
             </button>
           );
         })}
       </div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#000000] border border-[#000000]">
-        {filtered.map((p, idx) => (
-          <CatalogProductCard
-            key={p.slug}
-            product={p}
-            locale={locale}
-            indexNumber={String(idx + 1).padStart(2, "0")}
-          />
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {filtered.map((p) => (
+          <CatalogProductCard key={p.slug} product={p} locale={locale} />
         ))}
       </div>
 
       {guide.faqs?.[locale] && guide.faqs[locale].length > 0 && (
-        <section className="border border-[#000000] bg-[#FFFFFF] p-[30px] space-y-6">
-          <h2 className="text-[20px] font-normal uppercase text-[#000000]">
-            {locale === "fr" ? "QUESTIONS FRÉQUENTES" : "FREQUENTLY ASKED QUESTIONS"}
+        <section className="rounded-[34px] bg-[#F4F1EB] p-8 sm:p-10 space-y-6">
+          <h2 className="text-[26px] font-semibold text-[#204E4A]">
+            {locale === "fr" ? "Questions fréquentes" : "Frequently Asked Questions"}
           </h2>
-          <div className="divide-y divide-[#000000] border-t border-[#000000]">
+          <div className="divide-y-2 divide-[#E4E8E6]">
             {guide.faqs[locale].map((faq) => (
-              <div key={faq.question} className="py-5">
-                <h3 className="text-[16px] font-normal text-[#000000]">{faq.question}</h3>
-                <p className="mt-2 text-[14px] leading-[22px] text-[#6C6C6C]">
+              <div key={faq.question} className="py-5 first:pt-0 last:pb-0">
+                <h3 className="text-[17px] font-semibold text-[#204E4A]">{faq.question}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-[#666666]">
                   {faq.answer}
                 </p>
               </div>

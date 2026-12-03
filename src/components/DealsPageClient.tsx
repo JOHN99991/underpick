@@ -34,37 +34,36 @@ export function DealsPageClient({ locale }: { locale: Locale }) {
   }, [maxBudget, sortMode, storefront.currency]);
 
   return (
-    <div className="mx-auto max-w-[1440px] px-5 py-10 sm:px-[30px] space-y-10">
-      <nav className="text-[12px] uppercase text-[#6C6C6C] flex items-center gap-2">
-        <Link href={`/${locale}`} className="hover:text-[#000000]">
+    <div className="mx-auto max-w-[1440px] px-5 py-10 sm:px-10 space-y-10">
+      <nav className="text-[13px] font-semibold text-[#666666] flex items-center gap-2">
+        <Link href={`/${locale}`} className="hover:text-[#204E4A]">
           {dict.brandName}
         </Link>
         <span>/</span>
-        <span className="text-[#000000]">{dict.nav.deals}</span>
+        <span className="text-[#204E4A]">{dict.nav.deals}</span>
       </nav>
 
-      <header className="border border-[#000000] bg-[#1D1D1B] p-[30px] sm:p-[48px] text-[#FFFFFF]">
-        <p className="text-[12px] uppercase text-[#D9D9D9] flex items-center gap-2">
-          <span className="h-[6px] w-[6px] rounded-full bg-[#FB2C36]" />
-          <span>{locale === "fr" ? "BAISSES DE PRIX REPÉRÉES" : "CURATED MARKDOWNS"}</span>
-        </p>
-        <h1 className="mt-3 text-[32px] sm:text-[42px] leading-[1.12] font-normal uppercase">
+      <header className="rounded-[40px] bg-[#204E4A] p-8 sm:p-12 text-[#FFFFFF]">
+        <span className="inline-block rounded-full bg-[#E1E53F] px-4 py-1 text-[12px] font-bold uppercase tracking-[1px] text-[#204E4A]">
+          {locale === "fr" ? "BAISSES DE PRIX" : "TOP MARKDOWNS"}
+        </span>
+        <h1 className="mt-4 text-[34px] sm:text-[46px] leading-[1.15] font-medium">
           {dict.dealsPage.title}
         </h1>
-        <p className="mt-3 text-[16px] text-[#D9D9D9] max-w-2xl">
+        <p className="mt-3 text-[17px] text-[#B3C3C1] max-w-2xl">
           {dict.dealsPage.subtitle}
         </p>
       </header>
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-[#000000] bg-[#FFFFFF] p-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[25px] bg-[#FFFFFF] p-5 shadow-finder-glow border border-[#E4E8E6]">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setMaxBudget("all")}
-            className={`border border-[#000000] px-3.5 py-1.5 text-[12px] uppercase cursor-pointer ${
+            className={`rounded-full px-4 py-2 text-[13px] font-semibold cursor-pointer ${
               maxBudget === "all"
-                ? "bg-[#1D1D1B] text-[#FFFFFF]"
-                : "bg-[#FFFFFF] text-[#000000] hover:bg-[#F3F3F3]"
+                ? "bg-[#E1E53F] text-[#204E4A]"
+                : "bg-[#F2F3F4] text-[#204E4A] hover:bg-[#E4E8E6]"
             }`}
           >
             {dict.filters.all}
@@ -74,10 +73,10 @@ export function DealsPageClient({ locale }: { locale: Locale }) {
               key={b.tier}
               type="button"
               onClick={() => setMaxBudget(b.tier)}
-              className={`border border-[#000000] px-3.5 py-1.5 text-[12px] uppercase cursor-pointer ${
+              className={`rounded-full px-4 py-2 text-[13px] font-semibold cursor-pointer ${
                 maxBudget === b.tier
-                  ? "bg-[#1D1D1B] text-[#FFFFFF]"
-                  : "bg-[#FFFFFF] text-[#000000] hover:bg-[#F3F3F3]"
+                  ? "bg-[#E1E53F] text-[#204E4A]"
+                  : "bg-[#F2F3F4] text-[#204E4A] hover:bg-[#E4E8E6]"
               }`}
             >
               ≤ {formatMoney(b.tier, storefront)}
@@ -85,14 +84,14 @@ export function DealsPageClient({ locale }: { locale: Locale }) {
           ))}
         </div>
 
-        <div className="flex items-center gap-3">
-          <span className="text-[12px] uppercase text-[#6C6C6C]">
+        <div className="flex items-center gap-2.5">
+          <span className="text-[12px] font-semibold uppercase tracking-[1px] text-[#666666]">
             {dict.filters.sortBy}
           </span>
           <select
             value={sortMode}
             onChange={(e) => setSortMode(e.target.value as SortMode)}
-            className="border-b border-[#1D1D1B] bg-transparent py-1 pr-2 text-[12px] uppercase text-[#000000] focus:outline-none cursor-pointer"
+            className="rounded-full bg-[#F2F3F4] px-4 py-2 text-[13px] font-semibold text-[#204E4A] focus:outline-none cursor-pointer"
           >
             <option value="discount">{dict.filters.sortDiscount}</option>
             <option value="best">{dict.filters.sortBest}</option>
@@ -101,7 +100,7 @@ export function DealsPageClient({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-px bg-[#000000] border border-[#000000]">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {deals.map((p) => (
           <DealProductCard key={p.slug} product={p} locale={locale} />
         ))}
