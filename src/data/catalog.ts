@@ -211,6 +211,7 @@ export const PRODUCTS: Product[] = [
     reviewsLabel: "4.7 ★ (8,400+)",
     badgeEmoji: "🧲",
     imageUrl: "https://api.openverse.org/v1/images/a515db48-6241-41ac-afd4-8099b584f538/thumb/",
+    asins: { FR: "B0DXDVLV4W" },
     searchQuery: {
       fr: "clips magnetiques range cables bureau",
       en: "magnetic cable organizer clips desk",
@@ -255,6 +256,7 @@ export const PRODUCTS: Product[] = [
     reviewsLabel: "4.7 ★ (5,100+)",
     badgeEmoji: "🥛",
     imageUrl: "https://api.openverse.org/v1/images/e9ef3a9e-a0b5-4d82-a1ef-cbc8f90db90f/thumb/",
+    asins: { FR: "B0F328Y3ZG" },
     searchQuery: {
       fr: "mousseur a lait electrique usb c",
       en: "usb c rechargeable milk frother",
@@ -296,6 +298,7 @@ export const PRODUCTS: Product[] = [
     reviewsLabel: "4.8 ★ (21,000+)",
     badgeEmoji: "🃏",
     imageUrl: "https://api.openverse.org/v1/images/5371d379-40d8-4e76-95c1-c3a8cadd0322/thumb/",
+    asins: { FR: "B08R7VCH9X" },
     searchQuery: {
       fr: "dobble jeu de societe boite metal",
       en: "spot it classic card game tin",
@@ -461,6 +464,7 @@ export const PRODUCTS: Product[] = [
     reviewsLabel: "4.8 ★ (9,700+)",
     badgeEmoji: "☕",
     imageUrl: "https://api.openverse.org/v1/images/0da08fdf-2ef3-4530-a8c3-9f893904311b/thumb/",
+    asins: { FR: "B004MALMT2" },
     searchQuery: {
       fr: "verres espresso double paroi borosilicate lot de 4",
       en: "double wall insulated espresso glasses set of 4",
@@ -589,6 +593,7 @@ export const PRODUCTS: Product[] = [
     reviewsLabel: "4.8 ★ (18,900+)",
     badgeEmoji: "💻",
     imageUrl: "https://api.openverse.org/v1/images/40c5cb30-7108-42c8-8e52-26ff08e5ad6b/thumb/",
+    asins: { FR: "B0D69T4MGW" },
     searchQuery: {
       fr: "support pc portable aluminium pliable ergonomique",
       en: "foldable aluminum laptop stand portable",
@@ -718,6 +723,7 @@ export const PRODUCTS: Product[] = [
     reviewsLabel: "4.8 ★ (7,600+)",
     badgeEmoji: "💡",
     imageUrl: "https://api.openverse.org/v1/images/0aaeb9b2-ef19-49dd-8fc2-17ac73e37538/thumb/",
+    asins: { FR: "B0D99ZNDMK" },
     searchQuery: {
       fr: "barre lumineuse ecran led sans reflet",
       en: "led monitor light bar asymmetric glare free",
@@ -762,6 +768,7 @@ export const PRODUCTS: Product[] = [
     reviewsLabel: "4.8 ★ (6,100+)",
     badgeEmoji: "⚖️",
     imageUrl: "https://api.openverse.org/v1/images/6b019b32-e1e5-40d0-9fe9-e6c22ca964a4/thumb/",
+    asins: { FR: "B0BNL5JCVR" },
     searchQuery: {
       fr: "balance cafe precision 0.1g minuteur usb c",
       en: "digital coffee scale 0.1g timer usb c",
@@ -805,6 +812,7 @@ export const PRODUCTS: Product[] = [
     reviewsLabel: "4.9 ★ (5,800+)",
     badgeEmoji: "🚀",
     imageUrl: "https://api.openverse.org/v1/images/1463548f-09ae-4648-b68f-70ce06969c65/thumb/",
+    asins: { FR: "B0CFW2SH2H" },
     searchQuery: {
       fr: "lego creator 3 en 1 astronaute espace 31152",
       en: "lego creator 3 in 1 space astronaut 31152",
@@ -1346,6 +1354,7 @@ export const PRODUCTS: Product[] = [
     reviewsLabel: "4.7 ★ (19,200+)",
     badgeEmoji: "🥘",
     imageUrl: "https://api.openverse.org/v1/images/cf658136-f73c-444d-b1d4-5bb2315a1ac1/thumb/",
+    asins: { FR: "B0F9K9YNKH" },
     searchQuery: {
       fr: "moule silicone air fryer reutilisable lot de 2",
       en: "reusable silicone air fryer liners 2 pack",
@@ -1428,6 +1437,7 @@ export const PRODUCTS: Product[] = [
     reviewsLabel: "4.8 ★ (44,000+)",
     badgeEmoji: "📖",
     imageUrl: "https://api.openverse.org/v1/images/0415e2ee-aab0-4b8d-9707-55f5544f897c/thumb/",
+    asins: { FR: "B0FW4G86L7" },
     searchQuery: {
       fr: "lampe de lecture pince livre rechargeable ambre",
       en: "amber clip on book reading light usb c rechargeable",
@@ -1512,6 +1522,7 @@ export const PRODUCTS: Product[] = [
     reviewsLabel: "4.7 ★ (13,800+)",
     badgeEmoji: "🔋",
     imageUrl: "https://api.openverse.org/v1/images/4f4fd492-2eac-4bf7-b204-c804e42feda5/thumb/",
+    asins: { FR: "B0CFDPQXN4" },
     searchQuery: {
       fr: "batterie externe magnetique magsafe 10000mah bequille",
       en: "magnetic magsafe power bank 10000mah kickstand",
@@ -1555,6 +1566,7 @@ export const PRODUCTS: Product[] = [
     reviewsLabel: "4.6 ★ (11,400+)",
     badgeEmoji: "🌤️",
     imageUrl: "https://api.openverse.org/v1/images/fcfebe50-0af4-45ad-970f-87ad14bfdbfb/thumb/",
+    asins: { FR: "B0FJFM5YKN" },
     searchQuery: {
       fr: "reveil simulateur d aube lumiere douce",
       en: "sunrise alarm clock wake up light",
