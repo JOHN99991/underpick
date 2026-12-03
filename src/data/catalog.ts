@@ -210,6 +210,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewsLabel: "4.7 ★ (8,400+)",
     badgeEmoji: "🧲",
+    imageUrl: "https://api.openverse.org/v1/images/a515db48-6241-41ac-afd4-8099b584f538/thumb/",
     searchQuery: {
       fr: "clips magnetiques range cables bureau",
       en: "magnetic cable organizer clips desk",
@@ -253,6 +254,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewsLabel: "4.7 ★ (5,100+)",
     badgeEmoji: "🥛",
+    imageUrl: "https://api.openverse.org/v1/images/e9ef3a9e-a0b5-4d82-a1ef-cbc8f90db90f/thumb/",
     searchQuery: {
       fr: "mousseur a lait electrique usb c",
       en: "usb c rechargeable milk frother",
@@ -293,6 +295,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsLabel: "4.8 ★ (21,000+)",
     badgeEmoji: "🃏",
+    imageUrl: "https://api.openverse.org/v1/images/5371d379-40d8-4e76-95c1-c3a8cadd0322/thumb/",
     searchQuery: {
       fr: "dobble jeu de societe boite metal",
       en: "spot it classic card game tin",
@@ -333,6 +336,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.6,
     reviewsLabel: "4.6 ★ (4,300+)",
     badgeEmoji: "🐕",
+    imageUrl: "https://api.openverse.org/v1/images/966002e6-41b2-441a-88d2-a12cb1820781/thumb/",
     searchQuery: {
       fr: "tapis de lechage chien ventouse silicone",
       en: "dog lick mat suction cup silicone",
@@ -372,6 +376,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.6,
     reviewsLabel: "4.6 ★ (6,200+)",
     badgeEmoji: "✨",
+    imageUrl: "https://api.openverse.org/v1/images/9d13907d-185d-46e6-88da-ce53f13fdf2c/thumb/",
     searchQuery: {
       fr: "kit nettoyant ecran spray microfibre 2 en 1",
       en: "all in one screen cleaner spray microfiber cube",
@@ -410,6 +415,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewsLabel: "4.7 ★ (3,800+)",
     badgeEmoji: "🕯️",
+    imageUrl: "https://api.openverse.org/v1/images/aa66ddcb-a00f-4ae2-821f-7efb4fe4d3ee/thumb/",
     searchQuery: {
       fr: "bougie cire de soja pot ambre cadeau",
       en: "amber jar soy candle gift box",
@@ -454,6 +460,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsLabel: "4.8 ★ (9,700+)",
     badgeEmoji: "☕",
+    imageUrl: "https://api.openverse.org/v1/images/0da08fdf-2ef3-4530-a8c3-9f893904311b/thumb/",
     searchQuery: {
       fr: "verres espresso double paroi borosilicate lot de 4",
       en: "double wall insulated espresso glasses set of 4",
@@ -497,6 +504,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.6,
     reviewsLabel: "4.6 ★ (5,400+)",
     badgeEmoji: "🌅",
+    imageUrl: "https://api.openverse.org/v1/images/31fa1e10-0bbc-43ea-97f8-f19f598fcb49/thumb/",
     searchQuery: {
       fr: "lampe projecteur coucher de soleil ambiance led",
       en: "sunset projection lamp led dimmable",
@@ -536,6 +544,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewsLabel: "4.7 ★ (14,200+)",
     badgeEmoji: "🎨",
+    imageUrl: "https://api.openverse.org/v1/images/9d0f7057-d94b-4386-b08a-05cf0cd4d762/thumb/",
     searchQuery: {
       fr: "tablette ecriture lcd couleur enfant 12 pouces",
       en: "12 inch lcd writing drawing tablet kids",
@@ -579,6 +588,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsLabel: "4.8 ★ (18,900+)",
     badgeEmoji: "💻",
+    imageUrl: "https://api.openverse.org/v1/images/40c5cb30-7108-42c8-8e52-26ff08e5ad6b/thumb/",
     searchQuery: {
       fr: "support pc portable aluminium pliable ergonomique",
       en: "foldable aluminum laptop stand portable",
@@ -619,6 +629,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.6,
     reviewsLabel: "4.6 ★ (31,000+)",
     badgeEmoji: "🧩",
+    imageUrl: "https://api.openverse.org/v1/images/8984907b-4267-46dd-8ce2-012f044d2837/thumb/",
     searchQuery: {
       fr: "jeu intelligence chien distributeur friandises",
       en: "nina ottosson interactive dog treat puzzle",
@@ -659,6 +670,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewsLabel: "4.7 ★ (4,900+)",
     badgeEmoji: "🖥️",
+    imageUrl: "https://api.openverse.org/v1/images/d390c832-728e-4c8b-afe7-24ad9797829b/thumb/",
     searchQuery: {
       fr: "tapis de bureau feutrine laine xxl",
       en: "large wool felt desk pad mat",
@@ -705,6 +717,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsLabel: "4.8 ★ (7,600+)",
     badgeEmoji: "💡",
+    imageUrl: "https://api.openverse.org/v1/images/0aaeb9b2-ef19-49dd-8fc2-17ac73e37538/thumb/",
     searchQuery: {
       fr: "barre lumineuse ecran led sans reflet",
       en: "led monitor light bar asymmetric glare free",
@@ -748,6 +761,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsLabel: "4.8 ★ (6,100+)",
     badgeEmoji: "⚖️",
+    imageUrl: "https://api.openverse.org/v1/images/6b019b32-e1e5-40d0-9fe9-e6c22ca964a4/thumb/",
     searchQuery: {
       fr: "balance cafe precision 0.1g minuteur usb c",
       en: "digital coffee scale 0.1g timer usb c",
@@ -790,6 +804,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewsLabel: "4.9 ★ (5,800+)",
     badgeEmoji: "🚀",
+    imageUrl: "https://api.openverse.org/v1/images/1463548f-09ae-4648-b68f-70ce06969c65/thumb/",
     searchQuery: {
       fr: "lego creator 3 en 1 astronaute espace 31152",
       en: "lego creator 3 in 1 space astronaut 31152",
@@ -829,6 +844,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsLabel: "4.8 ★ (12,400+)",
     badgeEmoji: "🛋️",
+    imageUrl: "https://api.openverse.org/v1/images/60cbcaf0-7fa8-4ffd-8417-ae3cc7d79c22/thumb/",
     searchQuery: {
       fr: "plaid sherpa reversible grand format canape",
       en: "reversible sherpa fleece throw blanket large",
@@ -871,6 +887,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.5,
     reviewsLabel: "4.5 ★ (3,900+)",
     badgeEmoji: "🐈",
+    imageUrl: "https://api.openverse.org/v1/images/765b8def-d611-4394-9a52-945cdd080f9a/thumb/",
     searchQuery: {
       fr: "jouet interactif chat rechargeable automatique",
       en: "rechargeable motion activated cat toy interactive",
@@ -910,6 +927,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsLabel: "4.8 ★ (16,500+)",
     badgeEmoji: "🔷",
+    imageUrl: "https://api.openverse.org/v1/images/57112c3d-0bb2-437c-9f4f-5a6981d4f431/thumb/",
     searchQuery: {
       fr: "tuiles magnetiques construction enfant 60 pieces",
       en: "magnetic building tiles 60 pieces kids stem",
@@ -953,6 +971,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsLabel: "4.8 ★ (11,300+)",
     badgeEmoji: "⚡",
+    imageUrl: "https://api.openverse.org/v1/images/5c1aa326-c277-4958-8f08-1891f548f4fd/thumb/",
     searchQuery: {
       fr: "chargeur gan 65w 3 ports usb c",
       en: "65w gan 3 port usb c charger",
@@ -995,6 +1014,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.6,
     reviewsLabel: "4.6 ★ (4,200+)",
     badgeEmoji: "♨️",
+    imageUrl: "https://api.openverse.org/v1/images/982b40d2-906a-4cfa-8591-6a5e5bd303d5/thumb/",
     searchQuery: {
       fr: "mug chauffant intelligent tasse cafe bureau",
       en: "smart temperature control coffee mug warmer",
@@ -1034,6 +1054,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.6,
     reviewsLabel: "4.6 ★ (7,900+)",
     badgeEmoji: "📸",
+    imageUrl: "https://api.openverse.org/v1/images/132b5369-8c0f-4333-9f1b-8e3b5f5844df/thumb/",
     searchQuery: {
       fr: "mini imprimante photo poche bluetooth zink",
       en: "pocket bluetooth photo printer zink",
@@ -1072,6 +1093,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewsLabel: "4.7 ★ (3,100+)",
     badgeEmoji: "🌿",
+    imageUrl: "https://api.openverse.org/v1/images/02f2c4c5-a936-4673-8dd2-c0497f60a34b/thumb/",
     searchQuery: {
       fr: "diffuseur huiles essentielles ceramique mate",
       en: "matte ceramic ultrasonic essential oil diffuser",
@@ -1113,6 +1135,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewsLabel: "4.7 ★ (19,400+)",
     badgeEmoji: "📷",
+    imageUrl: "https://api.openverse.org/v1/images/d43ff38d-657e-4db4-afac-11fa87ff3aa4/thumb/",
     searchQuery: {
       fr: "camera surveillance animaux wifi 360 interieur",
       en: "360 wifi pet camera indoor two way audio",
@@ -1157,6 +1180,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsLabel: "4.8 ★ (3,400+)",
     badgeEmoji: "⌨️",
+    imageUrl: "https://api.openverse.org/v1/images/544eccf4-565a-4937-9a6c-dd3bb48ef027/thumb/",
     searchQuery: {
       fr: "clavier mecanique 75 sans fil gasket hot swap",
       en: "75 percent wireless gasket mechanical keyboard",
@@ -1200,6 +1224,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsLabel: "4.8 ★ (22,100+)",
     badgeEmoji: "🍟",
+    imageUrl: "https://api.openverse.org/v1/images/8fe657f4-ea3d-4bfc-b819-3605b5720eb9/thumb/",
     searchQuery: {
       fr: "air fryer friteuse sans huile 5l fenetre",
       en: "5.5 qt air fryer viewing window",
@@ -1238,6 +1263,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewsLabel: "4.9 ★ (2,700+)",
     badgeEmoji: "🪵",
+    imageUrl: "https://api.openverse.org/v1/images/6ec6b535-f266-4d7d-8151-c21f9787fd1d/thumb/",
     searchQuery: {
       fr: "planche equilibre bois enfant feutrine montessori",
       en: "wooden balance board felt bottom kids",
@@ -1276,6 +1302,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewsLabel: "4.7 ★ (8,800+)",
     badgeEmoji: "🥣",
+    imageUrl: "https://api.openverse.org/v1/images/29b10f40-f304-4f0a-a5cd-de17e36577aa/thumb/",
     searchQuery: {
       fr: "distributeur croquettes automatique wifi chat inox",
       en: "wifi automatic cat feeder stainless steel bowl",
@@ -1318,6 +1345,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewsLabel: "4.7 ★ (19,200+)",
     badgeEmoji: "🥘",
+    imageUrl: "https://api.openverse.org/v1/images/cf658136-f73c-444d-b1d4-5bb2315a1ac1/thumb/",
     searchQuery: {
       fr: "moule silicone air fryer reutilisable lot de 2",
       en: "reusable silicone air fryer liners 2 pack",
@@ -1358,6 +1386,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewsLabel: "4.7 ★ (27,400+)",
     badgeEmoji: "🍷",
+    imageUrl: "https://api.openverse.org/v1/images/791a6bc4-61f4-4511-aa25-d349e843d023/thumb/",
     searchQuery: {
       fr: "tire bouchon electrique rechargeable inox cadeau",
       en: "rechargeable electric wine opener stainless steel",
@@ -1398,6 +1427,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsLabel: "4.8 ★ (44,000+)",
     badgeEmoji: "📖",
+    imageUrl: "https://api.openverse.org/v1/images/0415e2ee-aab0-4b8d-9707-55f5544f897c/thumb/",
     searchQuery: {
       fr: "lampe de lecture pince livre rechargeable ambre",
       en: "amber clip on book reading light usb c rechargeable",
@@ -1437,6 +1467,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsLabel: "4.8 ★ (15,100+)",
     badgeEmoji: "🎒",
+    imageUrl: "https://api.openverse.org/v1/images/170d0daf-e149-49d9-b016-2369959b2cda/thumb/",
     searchQuery: {
       fr: "trousse organisateur cables voyage chargeur tech",
       en: "tech organizer pouch travel cable bag",
@@ -1480,6 +1511,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewsLabel: "4.7 ★ (13,800+)",
     badgeEmoji: "🔋",
+    imageUrl: "https://api.openverse.org/v1/images/4f4fd492-2eac-4bf7-b204-c804e42feda5/thumb/",
     searchQuery: {
       fr: "batterie externe magnetique magsafe 10000mah bequille",
       en: "magnetic magsafe power bank 10000mah kickstand",
@@ -1522,6 +1554,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.6,
     reviewsLabel: "4.6 ★ (11,400+)",
     badgeEmoji: "🌤️",
+    imageUrl: "https://api.openverse.org/v1/images/fcfebe50-0af4-45ad-970f-87ad14bfdbfb/thumb/",
     searchQuery: {
       fr: "reveil simulateur d aube lumiere douce",
       en: "sunrise alarm clock wake up light",
@@ -1561,6 +1594,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsLabel: "4.8 ★ (38,000+)",
     badgeEmoji: "🥤",
+    imageUrl: "https://api.openverse.org/v1/images/26a64abe-00dd-45ef-971b-2abc38eb4180/thumb/",
     searchQuery: {
       fr: "gourde mug isotherme inox paille poignee 900ml",
       en: "insulated stainless tumbler with handle and straw 30oz",
@@ -1602,6 +1636,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewsLabel: "4.7 ★ (9,200+)",
     badgeEmoji: "💆",
+    imageUrl: "https://api.openverse.org/v1/images/a424a480-0ebd-4a8e-9e50-1c4bb1ba0e81/thumb/",
     searchQuery: {
       fr: "mini pistolet de massage musculaire silencieux usb c",
       en: "mini percussion massage gun quiet usb c",
@@ -1640,6 +1675,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsLabel: "4.8 ★ (11,900+)",
     badgeEmoji: "🧠",
+    imageUrl: "https://api.openverse.org/v1/images/fe2b37bd-e601-40ab-8a49-386b194970b4/thumb/",
     searchQuery: {
       fr: "smartgames jeu de logique enfant 60 defis",
       en: "smartgames logic puzzle game kids travel",
@@ -1679,6 +1715,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewsLabel: "4.7 ★ (16,300+)",
     badgeEmoji: "💧",
+    imageUrl: "https://api.openverse.org/v1/images/aeadeb02-42d6-41bd-a07e-a52299a5d3f0/thumb/",
     searchQuery: {
       fr: "fontaine a eau chat inox silencieuse filtre",
       en: "stainless steel cat water fountain ultra quiet",

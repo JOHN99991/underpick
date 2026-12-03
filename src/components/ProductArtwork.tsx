@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import type { CategoryId } from "@/data/catalog";
 
 export function ProductArtwork({
@@ -15,14 +17,20 @@ export function ProductArtwork({
   size?: "sm" | "md" | "lg";
   indexNumber?: string;
 }) {
-  if (imageUrl) {
+  const [imgError, setImgError] = useState(false);
+
+  if (imageUrl && !imgError) {
     return (
-      <div className="relative h-full w-full overflow-hidden bg-[#F2F3F4] flex items-center justify-center p-6">
+      <div
+        className="relative h-full w-full overflow-hidden bg-[#F2F3F4]"
+        data-category={category}
+      >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={imageUrl}
           alt={title}
-          className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+          onError={() => setImgError(true)}
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           loading="lazy"
         />
       </div>
@@ -38,8 +46,7 @@ export function ProductArtwork({
       aria-label={title}
       data-category={category}
     >
-      {/* Subtle soft spotlight disc */}
-      <div className="h-36 w-36 rounded-full bg-[#FFFFFF]/80 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+      <div className="h-36 w-36 rounded-full bg-[#FFFFFF]/85 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
         <span className={emojiSize} role="img" aria-hidden="true">
           {emoji}
         </span>
