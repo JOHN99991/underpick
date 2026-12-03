@@ -33,7 +33,7 @@ export const STOREFRONTS: Record<StorefrontCode, StorefrontConfig> = {
     currency: "EUR",
     symbol: "€",
     symbolAfter: true,
-    affiliateTag: "underpickfr-21",
+    affiliateTag: "underpick-21",
     showLiveDealPrices: true,
   },
   US: {
