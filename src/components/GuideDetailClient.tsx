@@ -2,7 +2,9 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import { Check, Share2 } from "lucide-react";
 import type { Locale } from "@/config/affiliates";
+import { SITE_CONFIG } from "@/config/site";
 import {
   RECIPIENTS,
   getGuideProducts,
@@ -21,6 +23,7 @@ export function GuideDetailClient({
 }) {
   const dict = DICTIONARIES[locale];
   const [recipient, setRecipient] = useState<RecipientId | "all">("all");
+  const [copied, setCopied] = useState(false);
 
   const products = useMemo(() => getGuideProducts(guide), [guide]);
 
@@ -28,6 +31,16 @@ export function GuideDetailClient({
     if (recipient === "all") return products;
     return products.filter((p) => p.recipients.includes(recipient));
   }, [products, recipient]);
+
+  const handleCopyGuide = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Ignore clipboard failure
+    }
+  };
 
   return (
     <div className="mx-auto max-w-[1440px] px-5 py-10 sm:px-10 space-y-10">
@@ -56,6 +69,33 @@ export function GuideDetailClient({
         <p className="mt-3 max-w-3xl text-[16px] leading-relaxed text-[#666666]">
           {guide.intro[locale]}
         </p>
+
+        <div className="mt-6 flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={handleCopyGuide}
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFFFF] px-4 py-2 text-[13px] font-semibold text-[#204E4A] hover:bg-[#E1E53F] transition-colors cursor-pointer"
+          >
+            {copied ? <Check className="h-3.5 w-3.5" /> : <Share2 className="h-3.5 w-3.5" />}
+            <span>
+              {copied
+                ? dict.productPage.copied
+                : locale === "fr"
+                ? "Partager ce guide"
+                : "Share this guide"}
+            </span>
+          </button>
+          <a
+            href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(
+              `${SITE_CONFIG.siteUrl.replace(/\/$/, "")}/${locale}/guides/${guide.slug}/`
+            )}&description=${encodeURIComponent(guide.title[locale])}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#E1E53F] px-4 py-2 text-[13px] font-semibold text-[#204E4A] hover:brightness-95 transition-all"
+          >
+            <span>📌 {locale === "fr" ? "Épingler sur Pinterest" : "Pin on Pinterest"}</span>
+          </a>
+        </div>
       </header>
 
       <div className="flex flex-wrap items-center gap-2 rounded-[25px] bg-[#FFFFFF] p-4 shadow-finder-glow border border-[#E4E8E6]">

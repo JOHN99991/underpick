@@ -354,9 +354,60 @@ export function HomeClient({ locale }: { locale: Locale }) {
       <section className="bg-[#E1E53F] py-5 overflow-hidden">
         <div className="mx-auto max-w-[1440px] px-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-[15px] font-bold uppercase tracking-[1px] text-[#204E4A]">
           <span>✦ {locale === "fr" ? "CLASSÉ PAR BUDGET" : "SORTED BY BUDGET"}</span>
-          <span>✦ {locale === "fr" ? "SÉLECTION INDÉPENDANTE" : "INDEPENDENT PICKS"}</span>
+          <span>✦ {locale === "fr" ? "LIENS DIRECTS AMAZON" : "DIRECT AMAZON LINKS"}</span>
           <span>✦ {locale === "fr" ? "COFFRET MULTI-CADEAUX" : "CUSTOM GIFT BOX"}</span>
-          <span>✦ {storefront.domain.toUpperCase()}</span>
+          <span>✦ {locale === "fr" ? "ZÉRO SURCOÛT" : "ZERO EXTRA COST"}</span>
+        </div>
+      </section>
+
+      {/* 3B. CONVERSION TRUST & QUICK BUDGET JUMP STRIP */}
+      <section className="mx-auto max-w-[1440px] px-5 sm:px-10">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              emoji: "🎯",
+              title: locale === "fr" ? "Triés par vrai budget" : "Sorted by real budget",
+              desc:
+                locale === "fr"
+                  ? "Choisissez votre plafond exact (15 €, 25 €, 50 €…) sans perdre 2 heures sur Amazon."
+                  : "Start from your exact cap ($15, $25, $50…) without endless Amazon scrolling.",
+            },
+            {
+              emoji: "⭐",
+              title: locale === "fr" ? "Bestsellers vérifiés" : "Vetted bestsellers",
+              desc:
+                locale === "fr"
+                  ? "Uniquement des produits notés 4,5★+ et plébiscités par des milliers d'acheteurs."
+                  : "Only 4.5★+ top-rated picks backed by thousands of verified reviews.",
+            },
+            {
+              emoji: "🎁",
+              title: locale === "fr" ? "Coffret sur mesure" : "Custom Gift Box",
+              desc:
+                locale === "fr"
+                  ? "Combinez 2 ou 3 petites idées dans le tiroir Coffret en suivant votre total en direct."
+                  : "Combine 2–3 small finds in the Gift Box drawer with a live budget meter.",
+            },
+            {
+              emoji: "🔒",
+              title: locale === "fr" ? "Achat direct Amazon" : "Direct Amazon checkout",
+              desc:
+                locale === "fr"
+                  ? "Livraison Prime, retours faciles et prix identique — sans aucun frais supplémentaire."
+                  : "Prime shipping, easy returns, and the exact same Amazon price.",
+            },
+          ].map((item) => (
+            <div
+              key={item.title}
+              className="rounded-[28px] bg-[#F4F1EB] p-6 space-y-2.5"
+            >
+              <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#FFFFFF] text-xl">
+                {item.emoji}
+              </span>
+              <h3 className="text-[17px] font-semibold text-[#204E4A]">{item.title}</h3>
+              <p className="text-[14px] leading-relaxed text-[#666666]">{item.desc}</p>
+            </div>
+          ))}
         </div>
       </section>
 

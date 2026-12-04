@@ -340,6 +340,7 @@ export const PRODUCTS: Product[] = [
     reviewsLabel: "4.6 ★ (4,300+)",
     badgeEmoji: "🐕",
     imageUrl: "https://api.openverse.org/v1/images/966002e6-41b2-441a-88d2-a12cb1820781/thumb/",
+    asins: { FR: "B0C376JPL4" },
     searchQuery: {
       fr: "tapis de lechage chien ventouse silicone",
       en: "dog lick mat suction cup silicone",
@@ -419,6 +420,7 @@ export const PRODUCTS: Product[] = [
     reviewsLabel: "4.7 ★ (3,800+)",
     badgeEmoji: "🕯️",
     imageUrl: "https://api.openverse.org/v1/images/aa66ddcb-a00f-4ae2-821f-7efb4fe4d3ee/thumb/",
+    asins: { FR: "B0HN4WGVBH" },
     searchQuery: {
       fr: "bougie cire de soja pot ambre cadeau",
       en: "amber jar soy candle gift box",
@@ -509,6 +511,7 @@ export const PRODUCTS: Product[] = [
     reviewsLabel: "4.6 ★ (5,400+)",
     badgeEmoji: "🌅",
     imageUrl: "https://api.openverse.org/v1/images/31fa1e10-0bbc-43ea-97f8-f19f598fcb49/thumb/",
+    asins: { FR: "B09P8HS8CK" },
     searchQuery: {
       fr: "lampe projecteur coucher de soleil ambiance led",
       en: "sunset projection lamp led dimmable",
@@ -549,6 +552,7 @@ export const PRODUCTS: Product[] = [
     reviewsLabel: "4.7 ★ (14,200+)",
     badgeEmoji: "🎨",
     imageUrl: "https://api.openverse.org/v1/images/9d0f7057-d94b-4386-b08a-05cf0cd4d762/thumb/",
+    asins: { FR: "B09MM1WRBC" },
     searchQuery: {
       fr: "tablette ecriture lcd couleur enfant 12 pouces",
       en: "12 inch lcd writing drawing tablet kids",
@@ -635,6 +639,7 @@ export const PRODUCTS: Product[] = [
     reviewsLabel: "4.6 ★ (31,000+)",
     badgeEmoji: "🧩",
     imageUrl: "https://api.openverse.org/v1/images/8984907b-4267-46dd-8ce2-012f044d2837/thumb/",
+    asins: { FR: "B087DNTV2V" },
     searchQuery: {
       fr: "jeu intelligence chien distributeur friandises",
       en: "nina ottosson interactive dog treat puzzle",
@@ -676,6 +681,7 @@ export const PRODUCTS: Product[] = [
     reviewsLabel: "4.7 ★ (4,900+)",
     badgeEmoji: "🖥️",
     imageUrl: "https://api.openverse.org/v1/images/d390c832-728e-4c8b-afe7-24ad9797829b/thumb/",
+    asins: { FR: "B09V2PL6G5" },
     searchQuery: {
       fr: "tapis de bureau feutrine laine xxl",
       en: "large wool felt desk pad mat",
@@ -853,6 +859,7 @@ export const PRODUCTS: Product[] = [
     reviewsLabel: "4.8 ★ (12,400+)",
     badgeEmoji: "🛋️",
     imageUrl: "https://api.openverse.org/v1/images/60cbcaf0-7fa8-4ffd-8417-ae3cc7d79c22/thumb/",
+    asins: { FR: "B0FK58HJQH" },
     searchQuery: {
       fr: "plaid sherpa reversible grand format canape",
       en: "reversible sherpa fleece throw blanket large",
@@ -936,6 +943,7 @@ export const PRODUCTS: Product[] = [
     reviewsLabel: "4.8 ★ (16,500+)",
     badgeEmoji: "🔷",
     imageUrl: "https://api.openverse.org/v1/images/57112c3d-0bb2-437c-9f4f-5a6981d4f431/thumb/",
+    asins: { FR: "B0F2N9752K" },
     searchQuery: {
       fr: "tuiles magnetiques construction enfant 60 pieces",
       en: "magnetic building tiles 60 pieces kids stem",
@@ -980,6 +988,7 @@ export const PRODUCTS: Product[] = [
     reviewsLabel: "4.8 ★ (11,300+)",
     badgeEmoji: "⚡",
     imageUrl: "https://api.openverse.org/v1/images/5c1aa326-c277-4958-8f08-1891f548f4fd/thumb/",
+    asins: { FR: "B091BRJSRN" },
     searchQuery: {
       fr: "chargeur gan 65w 3 ports usb c",
       en: "65w gan 3 port usb c charger",
@@ -1396,6 +1405,7 @@ export const PRODUCTS: Product[] = [
     reviewsLabel: "4.7 ★ (27,400+)",
     badgeEmoji: "🍷",
     imageUrl: "https://api.openverse.org/v1/images/791a6bc4-61f4-4511-aa25-d349e843d023/thumb/",
+    asins: { FR: "B0BVQLRBXW" },
     searchQuery: {
       fr: "tire bouchon electrique rechargeable inox cadeau",
       en: "rechargeable electric wine opener stainless steel",
@@ -1607,6 +1617,7 @@ export const PRODUCTS: Product[] = [
     reviewsLabel: "4.8 ★ (38,000+)",
     badgeEmoji: "🥤",
     imageUrl: "https://api.openverse.org/v1/images/26a64abe-00dd-45ef-971b-2abc38eb4180/thumb/",
+    asins: { FR: "B0F7F617T3" },
     searchQuery: {
       fr: "gourde mug isotherme inox paille poignee 900ml",
       en: "insulated stainless tumbler with handle and straw 30oz",
@@ -1728,6 +1739,7 @@ export const PRODUCTS: Product[] = [
     reviewsLabel: "4.7 ★ (16,300+)",
     badgeEmoji: "💧",
     imageUrl: "https://api.openverse.org/v1/images/aeadeb02-42d6-41bd-a07e-a52299a5d3f0/thumb/",
+    asins: { FR: "B0FG2LQQLC" },
     searchQuery: {
       fr: "fontaine a eau chat inox silencieuse filtre",
       en: "stainless steel cat water fountain ultra quiet",
