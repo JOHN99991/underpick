@@ -1,78 +1,71 @@
 @import "tailwindcss";
 
-/* Design System: VOLDOG Food ("Lime ribbon over a butcher's apron.") via ui.gradientdeck.com */
+/* Warm Editorial Slow Tech & Maker Studio Aesthetic (Kinfolk Oak + Matte Clay + Charcoal) */
 :root {
-  --paper: #ffffff;
-  --oat-canvas: #f4f1eb;
-  --cloud-gray: #f2f3f4;
-  --butcher-green: #204e4a;
-  --stone-gray: #666666;
-  --mist-text: #b3c3c1;
-  --lime-zest: #e1e53f;
-  --paprika-price: #c1452e;
-  --carrot-scribble: #ec7357;
-  --sage-hairline: #e4e8e6;
+  --linen-bg: #f6f3ec;
+  --studio-surface: #ffffff;
+  --warm-sand: #ede8dd;
+  --packshot-bg: #f9f8f5;
+  --espresso-ink: #1c1b19;
+  --stone-muted: #6e6a63;
+  --terracotta: #c65d3b;
+  --pine-accent: #204e4a;
+  --hairline: #e5dfd3;
 }
 
 @theme inline {
-  --color-background: var(--paper);
-  --color-foreground: var(--butcher-green);
-  --font-sans: "Manrope", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-background: var(--linen-bg);
+  --color-foreground: var(--espresso-ink);
+  --font-sans: "Inter", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, Cambria, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 body {
-  background: var(--paper);
-  color: var(--butcher-green);
+  background: var(--linen-bg);
+  color: var(--espresso-ink);
   font-family: var(--font-sans);
   font-weight: 400;
 }
 
-.shadow-pill-halo {
-  box-shadow: 0 6px 34px 0 rgba(0, 0, 0, 0.05);
+.font-editorial {
+  font-family: var(--font-serif);
 }
 
-.shadow-finder-glow {
-  box-shadow: 0 0 30px 6px rgba(0, 0, 0, 0.05);
-}
-
-.shadow-toggle-lift {
-  box-shadow: 0 6px 34px 0 rgba(0, 0, 0, 0.14);
-}
-
-/* Tactile Lime + Butcher Green Budget Slider */
-input[type="range"].voldog-slider {
+/* Warm tactile studio slider */
+input[type="range"].studio-slider {
   -webkit-appearance: none;
   appearance: none;
-  height: 8px;
+  height: 5px;
   border-radius: 9999px;
-  background: #e4e8e6;
+  background: #ddd6c7;
   outline: none;
 }
 
-input[type="range"].voldog-slider::-webkit-slider-thumb {
+input[type="range"].studio-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 26px;
-  height: 26px;
+  width: 22px;
+  height: 22px;
   border-radius: 9999px;
-  background: #e1e53f;
-  border: 3px solid #204e4a;
-  box-shadow: 0 4px 14px rgba(32, 78, 74, 0.25);
+  background: #1c1b19;
+  border: 3px solid #f6f3ec;
+  box-shadow: 0 2px 10px rgba(28, 27, 25, 0.22);
   cursor: pointer;
-  transition: transform 0.15s ease;
+  transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
-input[type="range"].voldog-slider::-webkit-slider-thumb:hover {
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
   transform: scale(1.12);
+  background: #c65d3b;
 }
 
-input[type="range"].voldog-slider::-moz-range-thumb {
-  width: 26px;
-  height: 26px;
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
   border-radius: 9999px;
-  background: #e1e53f;
-  border: 3px solid #204e4a;
+  background: #1c1b19;
+  border: 3px solid #f6f3ec;
   cursor: pointer;
 }
 

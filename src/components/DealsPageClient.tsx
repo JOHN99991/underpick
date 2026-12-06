@@ -34,49 +34,49 @@ export function DealsPageClient({ locale }: { locale: Locale }) {
   }, [maxBudget, sortMode, storefront.currency]);
 
   return (
-    <div className="mx-auto max-w-[1440px] px-5 py-10 sm:px-10 space-y-10">
-      <nav className="text-[13px] font-semibold text-[#666666] flex items-center gap-2">
-        <Link href={`/${locale}`} className="hover:text-[#204E4A]">
+    <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 space-y-10">
+      <nav className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#6E6A63] flex items-center gap-2">
+        <Link href={`/${locale}`} className="hover:text-[#1C1B19]">
           {dict.brandName}
         </Link>
         <span>/</span>
-        <span className="text-[#204E4A]">{dict.nav.deals}</span>
+        <span className="text-[#1C1B19]">{dict.nav.deals}</span>
       </nav>
 
-      <header className="rounded-[40px] bg-[#204E4A] p-8 sm:p-12 text-[#FFFFFF]">
-        <span className="inline-block rounded-full bg-[#E1E53F] px-4 py-1 text-[12px] font-bold uppercase tracking-[1px] text-[#204E4A]">
-          {locale === "fr" ? "BAISSES DE PRIX" : "TOP MARKDOWNS"}
+      <header className="rounded-3xl border border-[#E5DFD3] bg-[#EDE8DD] p-8 sm:p-12">
+        <span className="inline-block rounded-full border border-[#D4CCB9] bg-[#FFFFFF] px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C65D3B]">
+          {locale === "fr" ? "BAISSES DE PRIX VÉRIFIÉES" : "VERIFIED MARKDOWNS"}
         </span>
-        <h1 className="mt-4 text-[34px] sm:text-[46px] leading-[1.15] font-medium">
+        <h1 className="mt-4 font-editorial text-[34px] sm:text-[46px] leading-[1.12] font-bold text-[#1C1B19]">
           {dict.dealsPage.title}
         </h1>
-        <p className="mt-3 text-[17px] text-[#B3C3C1] max-w-2xl">
+        <p className="mt-3 text-[16px] text-[#6E6A63] max-w-2xl">
           {dict.dealsPage.subtitle}
         </p>
       </header>
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[25px] bg-[#FFFFFF] p-5 shadow-finder-glow border border-[#E4E8E6]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] p-5">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setMaxBudget("all")}
-            className={`rounded-full px-4 py-2 text-[13px] font-semibold cursor-pointer ${
+            className={`rounded-full px-4 py-1.5 text-[12.5px] font-semibold cursor-pointer ${
               maxBudget === "all"
-                ? "bg-[#E1E53F] text-[#204E4A]"
-                : "bg-[#F2F3F4] text-[#204E4A] hover:bg-[#E4E8E6]"
+                ? "bg-[#1C1B19] text-[#FFFFFF]"
+                : "bg-[#F6F3EC] text-[#1C1B19] border border-[#E5DFD3] hover:border-[#1C1B19]"
             }`}
           >
             {dict.filters.all}
           </button>
-          {BUDGET_TIERS.slice(0, 4).map((b) => (
+          {BUDGET_TIERS.map((b) => (
             <button
               key={b.tier}
               type="button"
               onClick={() => setMaxBudget(b.tier)}
-              className={`rounded-full px-4 py-2 text-[13px] font-semibold cursor-pointer ${
+              className={`rounded-full px-4 py-1.5 font-mono text-[12px] font-semibold cursor-pointer ${
                 maxBudget === b.tier
-                  ? "bg-[#E1E53F] text-[#204E4A]"
-                  : "bg-[#F2F3F4] text-[#204E4A] hover:bg-[#E4E8E6]"
+                  ? "bg-[#1C1B19] text-[#FFFFFF]"
+                  : "bg-[#F6F3EC] text-[#1C1B19] border border-[#E5DFD3] hover:border-[#1C1B19]"
               }`}
             >
               ≤ {formatMoney(b.tier, storefront)}
@@ -85,13 +85,13 @@ export function DealsPageClient({ locale }: { locale: Locale }) {
         </div>
 
         <div className="flex items-center gap-2.5">
-          <span className="text-[12px] font-semibold uppercase tracking-[1px] text-[#666666]">
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6E6A63]">
             {dict.filters.sortBy}
           </span>
           <select
             value={sortMode}
             onChange={(e) => setSortMode(e.target.value as SortMode)}
-            className="rounded-full bg-[#F2F3F4] px-4 py-2 text-[13px] font-semibold text-[#204E4A] focus:outline-none cursor-pointer"
+            className="rounded-full border border-[#E5DFD3] bg-[#F6F3EC] px-4 py-1.5 text-[12.5px] font-semibold text-[#1C1B19] focus:outline-none cursor-pointer"
           >
             <option value="discount">{dict.filters.sortDiscount}</option>
             <option value="best">{dict.filters.sortBest}</option>

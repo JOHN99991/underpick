@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" fill="#F4EFE6"/>
+  <rect y="336" width="600" height="114" fill="#DFCBB0"/>
+  <!-- Deburring tool -->
+  <g transform="rotate(-18 245 220)">
+    <rect x="233" y="150" width="24" height="130" rx="10" fill="#2A403B"/>
+    <rect x="241" y="118" width="8" height="34" fill="#B8B3AA"/>
+    <path d="M245 118C245 104 260 100 262 112" stroke="#1C1B19" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <!-- Precision scraper -->
+  <g transform="rotate(14 345 215)">
+    <path d="M322 112H368L358 182H332L322 112Z" fill="#D2CEC6" stroke="#8C8881" stroke-width="2"/>
+    <rect x="334" y="182" width="22" height="96" rx="8" fill="#C65D3B"/>
+  </g>
+  <!-- Precision tweezers -->
+  <path d="M294 104L286 250H292L298 124L304 250H310L302 104H294Z" fill="#6E6A63"/>
+  <!-- Matte stoneware cup -->
+  <ellipse cx="300" cy="352" rx="76" ry="12" fill="#1C1B19" fill-opacity="0.12"/>
+  <path d="M236 226H364L354 344C353 352 346 358 338 358H262C254 358 247 352 246 344L236 226Z" fill="#EBE5D8" stroke="#CFC7B6" stroke-width="3"/>
+  <ellipse cx="300" cy="226" rx="64" ry="10" fill="#DED7C7" stroke="#CFC7B6" stroke-width="2"/>
+</svg>

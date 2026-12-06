@@ -3,8 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Menu, X } from "lucide-react";
-import { BrandLogoMark } from "./BrandLogo";
+import { Globe, Menu, Package, X } from "lucide-react";
 import {
   DEFAULT_STOREFRONT_BY_LOCALE,
   STOREFRONTS,
@@ -16,6 +15,7 @@ import { BUDGET_TIERS } from "@/data/catalog";
 import { DICTIONARIES } from "@/lib/i18n";
 import { useStorefront } from "./StorefrontProvider";
 import { useGiftBox } from "./GiftBoxProvider";
+import { BrandLogoMark } from "./BrandLogo";
 
 export function Header({ locale }: { locale: Locale }) {
   const dict = DICTIONARIES[locale];
@@ -42,51 +42,58 @@ export function Header({ locale }: { locale: Locale }) {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#E4E8E6]">
-      <div className="mx-auto flex h-[80px] max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-10">
-        {/* Left Nav Links (Uppercase +1px tracking per VOLDOG spec) */}
+    <header className="sticky top-0 z-40 border-b border-[#E5DFD3] bg-[#F6F3EC]/92 backdrop-blur-md">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+        {/* Brand Wordmark */}
+        <Link href={`/${locale}`} className="flex items-center gap-2.5 group">
+          <BrandLogoMark className="h-8 w-8 shrink-0 transition-transform group-hover:scale-105" />
+          <div className="flex flex-col leading-none">
+            <span className="font-editorial text-[22px] font-bold tracking-tight text-[#1C1B19]">
+              UnderPick<span className="text-[#C65D3B]">.</span>
+            </span>
+            <span className="text-[9px] font-mono uppercase tracking-[0.16em] text-[#6E6A63]">
+              Slow Tech · 3D · Maker
+            </span>
+          </div>
+        </Link>
+
+        {/* Center Editorial Niche Links */}
         <nav
           aria-label="Main navigation"
-          className="hidden lg:flex items-center gap-7 text-[14px] font-semibold uppercase tracking-[1px] text-[#204E4A]"
+          className="hidden lg:flex items-center gap-6 text-[13px] font-medium text-[#1C1B19]/80"
         >
-          <Link href={`/${locale}#budget-studio`} className="hover:opacity-70 transition-opacity">
-            {locale === "fr" ? "BUDGET" : "BUDGET"}
+          <Link href={`/${locale}/guides/dumbphones-slow-tech`} className="hover:text-[#C65D3B] transition-colors">
+            Dumbphones & Détox
           </Link>
-          <Link href={`/${locale}/deals`} className="hover:opacity-70 transition-opacity">
-            {dict.nav.deals}
+          <Link href={`/${locale}/guides/impression-3d-debutant`} className="hover:text-[#C65D3B] transition-colors">
+            Impression 3D
           </Link>
-          <Link href={`/${locale}/guides`} className="hover:opacity-70 transition-opacity">
-            {dict.nav.guides}
+          <Link href={`/${locale}/guides/setup-ia-productivite`} className="hover:text-[#C65D3B] transition-colors">
+            Setup IA
           </Link>
-          <Link href={`/${locale}#roulette`} className="hover:opacity-70 transition-opacity">
-            {locale === "fr" ? "SURPRISE" : "MATCH"}
+          <Link href={`/${locale}/guides/photo-argentique-instantane`} className="hover:text-[#C65D3B] transition-colors">
+            Argentique
+          </Link>
+          <Link href={`/${locale}/guides`} className="hover:text-[#C65D3B] transition-colors">
+            {locale === "fr" ? "Tous les dossiers" : "All Dossiers"}
           </Link>
         </nav>
 
-        {/* Centered Wordmark + Geometric Monogram */}
-        <Link
-          href={`/${locale}`}
-          className="text-[24px] font-bold tracking-tight text-[#204E4A] flex items-center gap-2.5"
-        >
-          <BrandLogoMark className="h-9 w-9 shrink-0" />
-          <span>UnderPick</span>
-        </Link>
-
-        {/* Right Controls: FR/EN + Storefront + Lime Zest Pill CTA */}
-        <div className="flex items-center gap-2.5">
-          {/* FR / EN Pill Tray */}
+        {/* Right Controls */}
+        <div className="flex items-center gap-2">
+          {/* FR / EN */}
           <div
-            className="inline-flex items-center rounded-full bg-[#F2F3F4] p-1 text-[12px] font-semibold"
+            className="inline-flex items-center rounded-full border border-[#DDD6C7] bg-[#FFFFFF] p-0.5 text-[11px] font-semibold"
             role="group"
             aria-label="Language switcher"
           >
             <Link
               href={switchLocaleHref("fr")}
               onClick={() => handleLanguageChange("fr")}
-              className={`rounded-full px-3 py-1 transition-colors ${
+              className={`rounded-full px-2.5 py-1 transition-colors ${
                 locale === "fr"
-                  ? "bg-[#E1E53F] text-[#204E4A]"
-                  : "text-[#204E4A]/70 hover:text-[#204E4A]"
+                  ? "bg-[#1C1B19] text-[#FFFFFF]"
+                  : "text-[#6E6A63] hover:text-[#1C1B19]"
               }`}
             >
               FR
@@ -94,10 +101,10 @@ export function Header({ locale }: { locale: Locale }) {
             <Link
               href={switchLocaleHref("en")}
               onClick={() => handleLanguageChange("en")}
-              className={`rounded-full px-3 py-1 transition-colors ${
+              className={`rounded-full px-2.5 py-1 transition-colors ${
                 locale === "en"
-                  ? "bg-[#E1E53F] text-[#204E4A]"
-                  : "text-[#204E4A]/70 hover:text-[#204E4A]"
+                  ? "bg-[#1C1B19] text-[#FFFFFF]"
+                  : "text-[#6E6A63] hover:text-[#1C1B19]"
               }`}
             >
               EN
@@ -105,85 +112,93 @@ export function Header({ locale }: { locale: Locale }) {
           </div>
 
           {/* Storefront */}
-          <select
-            aria-label={dict.nav.langAndStore}
-            value={storefrontCode}
-            onChange={(e) => setStorefrontCode(e.target.value as StorefrontCode)}
-            className="hidden sm:block rounded-full bg-[#F2F3F4] px-3.5 py-2 text-[12px] font-semibold uppercase text-[#204E4A] focus:outline-none cursor-pointer"
-          >
-            {(Object.keys(STOREFRONTS) as StorefrontCode[]).map((code) => (
-              <option key={code} value={code}>
-                {code} · {STOREFRONTS[code].symbol}
-              </option>
-            ))}
-          </select>
+          <div className="relative hidden sm:flex items-center">
+            <Globe className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-[#6E6A63]" />
+            <select
+              aria-label={dict.nav.langAndStore}
+              value={storefrontCode}
+              onChange={(e) => setStorefrontCode(e.target.value as StorefrontCode)}
+              className="appearance-none rounded-full border border-[#DDD6C7] bg-[#FFFFFF] pl-7 pr-5 py-1.5 text-[11px] font-semibold text-[#1C1B19] focus:outline-none cursor-pointer"
+            >
+              {(Object.keys(STOREFRONTS) as StorefrontCode[]).map((code) => (
+                <option key={code} value={code}>
+                  {code} · {STOREFRONTS[code].symbol}
+                </option>
+              ))}
+            </select>
+          </div>
 
-          {/* Lime Zest Pill CTA with white arrow disc */}
+          {/* Selection / Kit Drawer */}
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            className="inline-flex items-center gap-2.5 rounded-full bg-[#E1E53F] pl-4 pr-1.5 py-1.5 text-[14px] font-semibold text-[#204E4A] shadow-pill-halo hover:brightness-95 transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#1C1B19] px-4 py-2 text-[12px] font-semibold text-[#FFFFFF] hover:bg-[#C65D3B] transition-colors cursor-pointer"
           >
-            <span>
-              {locale === "fr" ? "Coffret" : "Box"} ({items.length})
-            </span>
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FFFFFF] text-[#204E4A]">
-              <ArrowRight className="h-3.5 w-3.5" />
+            <Package className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">{locale === "fr" ? "Ma Sélection" : "My Kit"}</span>
+            <span className="rounded-full bg-white/15 px-1.5 py-0.2 text-[10px]">
+              {items.length}
             </span>
           </button>
 
-          {/* Round Mobile Menu Button */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
-            className="lg:hidden flex h-10 w-10 items-center justify-center rounded-full bg-[#F2F3F4] text-[#204E4A]"
+            className="lg:hidden rounded-full border border-[#DDD6C7] bg-[#FFFFFF] p-2 text-[#1C1B19]"
             aria-label="Toggle menu"
           >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Dropdown */}
       {mobileMenuOpen && (
-        <div className="border-t border-[#E4E8E6] bg-[#FFFFFF] px-5 py-5 lg:hidden space-y-4">
-          <div className="flex flex-wrap gap-2 text-[14px] font-semibold uppercase tracking-[1px] text-[#204E4A]">
+        <div className="border-t border-[#E5DFD3] bg-[#F6F3EC] px-5 py-5 lg:hidden space-y-4">
+          <div className="flex flex-wrap gap-2 text-xs font-semibold">
             <Link
-              href={`/${locale}#budget-studio`}
+              href={`/${locale}/guides/dumbphones-slow-tech`}
               onClick={() => setMobileMenuOpen(false)}
-              className="rounded-full bg-[#E1E53F] px-4 py-2"
+              className="rounded-full bg-[#1C1B19] px-3.5 py-1.5 text-white"
             >
-              {locale === "fr" ? "Budget" : "Budget"}
+              📵 Dumbphones & Détox
             </Link>
             <Link
-              href={`/${locale}/deals`}
+              href={`/${locale}/guides/impression-3d-debutant`}
               onClick={() => setMobileMenuOpen(false)}
-              className="rounded-full bg-[#F2F3F4] px-4 py-2"
+              className="rounded-full bg-white border border-[#E5DFD3] px-3.5 py-1.5 text-[#1C1B19]"
             >
-              {dict.nav.deals}
+              🖨️ Impression 3D
+            </Link>
+            <Link
+              href={`/${locale}/guides/setup-ia-productivite`}
+              onClick={() => setMobileMenuOpen(false)}
+              className="rounded-full bg-white border border-[#E5DFD3] px-3.5 py-1.5 text-[#1C1B19]"
+            >
+              🤖 Setup IA
+            </Link>
+            <Link
+              href={`/${locale}/guides/photo-argentique-instantane`}
+              onClick={() => setMobileMenuOpen(false)}
+              className="rounded-full bg-white border border-[#E5DFD3] px-3.5 py-1.5 text-[#1C1B19]"
+            >
+              🎞️ Argentique
             </Link>
             <Link
               href={`/${locale}/guides`}
               onClick={() => setMobileMenuOpen(false)}
-              className="rounded-full bg-[#F2F3F4] px-4 py-2"
+              className="rounded-full bg-white border border-[#E5DFD3] px-3.5 py-1.5 text-[#1C1B19]"
             >
-              {dict.nav.guides}
-            </Link>
-            <Link
-              href={`/${locale}#roulette`}
-              onClick={() => setMobileMenuOpen(false)}
-              className="rounded-full bg-[#F2F3F4] px-4 py-2"
-            >
-              {locale === "fr" ? "Surprise" : "Match"}
+              Tous les dossiers
             </Link>
           </div>
-          <div className="flex flex-wrap gap-2 pt-3 border-t border-[#E4E8E6]">
+          <div className="flex flex-wrap gap-1.5 border-t border-[#E5DFD3] pt-3">
             {BUDGET_TIERS.map((b) => (
               <Link
                 key={b.tier}
                 href={`/${locale}/under/${b.tier}`}
                 onClick={() => setMobileMenuOpen(false)}
-                className="rounded-full bg-[#F4F1EB] px-3.5 py-1.5 text-xs font-semibold text-[#204E4A]"
+                className="rounded-full border border-[#DDD6C7] bg-white px-3 py-1 text-xs font-medium text-[#1C1B19]"
               >
                 ≤ {formatMoney(b.tier, storefront)}
               </Link>

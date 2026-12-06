@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { resolvePublicAsset } from "@/config/site";
 import type { CategoryId } from "@/data/catalog";
 
 export function ProductArtwork({
@@ -20,17 +21,25 @@ export function ProductArtwork({
   const [imgError, setImgError] = useState(false);
 
   if (imageUrl && !imgError) {
+    const resolvedSrc = resolvePublicAsset(imageUrl);
+    const isAmazonPackshot = imageUrl.includes("media-amazon.com");
     return (
       <div
-        className="relative h-full w-full overflow-hidden bg-[#F2F3F4]"
+        className={`relative h-full w-full overflow-hidden ${
+          isAmazonPackshot ? "bg-[#FFFFFF] p-5 flex items-center justify-center" : "bg-[#F4EFE6]"
+        }`}
         data-category={category}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={imageUrl}
+          src={resolvedSrc}
           alt={title}
           onError={() => setImgError(true)}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className={
+            isAmazonPackshot
+              ? "max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
+              : "h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          }
           loading="lazy"
         />
       </div>
@@ -38,15 +47,15 @@ export function ProductArtwork({
   }
 
   const emojiSize =
-    size === "lg" ? "text-8xl" : size === "sm" ? "text-5xl" : "text-6xl";
+    size === "lg" ? "text-6xl" : size === "sm" ? "text-3xl" : "text-4xl";
 
   return (
     <div
-      className="relative h-full w-full overflow-hidden bg-[#F2F3F4] flex items-center justify-center select-none"
+      className="relative h-full w-full overflow-hidden bg-[#EDE8DD] flex items-center justify-center select-none"
       aria-label={title}
       data-category={category}
     >
-      <div className="h-36 w-36 rounded-full bg-[#FFFFFF]/85 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+      <div className="h-24 w-24 rounded-2xl bg-[#FFFFFF] border border-[#E5DFD3] flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
         <span className={emojiSize} role="img" aria-hidden="true">
           {emoji}
         </span>

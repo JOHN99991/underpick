@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" fill="#F4EFE6"/>
+  <rect x="266" y="54" width="68" height="342" rx="8" fill="#2A2927"/>
+  <g stroke="#3D3B38" stroke-width="2">
+    <line x1="274" y1="82" x2="326" y2="82"/><line x1="274" y1="102" x2="326" y2="102"/><line x1="274" y1="122" x2="326" y2="122"/>
+    <line x1="274" y1="328" x2="326" y2="328"/><line x1="274" y1="348" x2="326" y2="348"/><line x1="274" y1="368" x2="326" y2="368"/>
+  </g>
+  <rect x="216" y="146" width="168" height="158" rx="26" fill="#1C1B19" stroke="#4A4843" stroke-width="3"/>
+  <rect x="232" y="162" width="136" height="126" rx="16" fill="#2B2A27" stroke="#C65D3B" stroke-width="2"/>
+  <rect x="248" y="188" width="104" height="68" rx="6" fill="#CBD4C2"/>
+  <text x="300" y="234" text-anchor="middle" font-family="monospace" font-size="34" font-weight="bold" fill="#1C1B19">10:08</text>
+  <text x="300" y="179" text-anchor="middle" font-family="monospace" font-size="10" letter-spacing="2" fill="#E6E0D4">QUARTZ · ALARM</text>
+  <rect x="210" y="184" width="6" height="18" rx="2" fill="#8C8881"/>
+  <rect x="210" y="248" width="6" height="18" rx="2" fill="#8C8881"/>
+  <rect x="384" y="248" width="6" height="18" rx="2" fill="#8C8881"/>
+</svg>

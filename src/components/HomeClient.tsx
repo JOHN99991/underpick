@@ -2,17 +2,20 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Plus, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, SlidersHorizontal } from "lucide-react";
 import {
   buildAmazonAffiliateUrl,
   formatMoney,
   type Locale,
 } from "@/config/affiliates";
+import { resolvePublicAsset } from "@/config/site";
 import {
+  BUDGET_TIERS,
   CATEGORIES,
   GIFT_GUIDES,
   PRODUCTS,
   RECIPIENTS,
+  getProductBySlug,
   type CategoryId,
   type RecipientId,
 } from "@/data/catalog";
@@ -20,38 +23,69 @@ import { DICTIONARIES } from "@/lib/i18n";
 import { useStorefront } from "./StorefrontProvider";
 import { useGiftBox } from "./GiftBoxProvider";
 import { CatalogProductCard, DealProductCard } from "./ProductCard";
-import { ProductArtwork } from "./ProductArtwork";
 import { QuickMatchRoulette } from "./QuickMatchRoulette";
 
-function CarrotSpark() {
-  return (
-    <svg
-      width="28"
-      height="28"
-      viewBox="0 0 28 28"
-      fill="none"
-      className="inline-block ml-2 -mt-2 text-[#EC7357]"
-      aria-hidden="true"
-    >
-      <path
-        d="M14 3V9M14 19V25M3 14H9M19 14H25M6.5 6.5L10.5 10.5M17.5 17.5L21.5 21.5M21.5 6.5L17.5 10.5M10.5 17.5L6.5 21.5"
-        stroke="currentColor"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
+const FEATURED_TRIPTYCH = [
+  {
+    guideSlug: "deconnexion-sans-ecran",
+    image: "/editorial/detox.jpg",
+    index: "N° 01",
+    tag: { fr: "SLOW TECH & CHEVET", en: "SLOW TECH & BEDSIDE" },
+    caption: {
+      fr: "Remplacer le téléphone dans la chambre objet par objet.",
+      en: "Replace the bedroom smartphone function by function.",
+    },
+    sceneProductSlugs: [
+      "wooden-silent-analog-alarm-clock",
+      "rechargeable-clip-book-reading-light",
+      "milk-frother-handheld-usb",
+      "nokia-2660-flip-dumbphone",
+    ],
+  },
+  {
+    guideSlug: "impression-3d-debutant",
+    image: "/editorial/3dprint.jpg",
+    index: "N° 02",
+    tag: { fr: "ATELIER MAKER", en: "MAKER STUDIO" },
+    caption: {
+      fr: "Imprimer ses propres pièces déco mates et réparer la maison.",
+      en: "Print matte ceramic-like objects and household repairs on day one.",
+    },
+    sceneProductSlugs: [
+      "bambu-lab-a1-mini-3d-printer",
+      "pla-matte-filament-pack-3d-print",
+      "digital-caliper-stainless-150mm",
+      "deburring-tool-3d-print-finishing-kit",
+    ],
+  },
+  {
+    guideSlug: "setup-ia-productivite",
+    image: "/editorial/aidesk.jpg",
+    index: "N° 03",
+    tag: { fr: "BUREAU IA 2026", en: "2026 AI WORKSPACE" },
+    caption: {
+      fr: "Dictée vocale, raccourcis physiques et lumière chaude sans reflet.",
+      en: "Voice prompting, tactile macros, and glare-free warm lighting.",
+    },
+    sceneProductSlugs: [
+      "studio-usb-microphone-ai-voice",
+      "programmable-macro-pad-ai-shortcuts",
+      "mechanical-keyboard-wireless-75",
+      "led-monitor-light-bar",
+    ],
+  },
+] as const;
 
 export function HomeClient({ locale }: { locale: Locale }) {
   const dict = DICTIONARIES[locale];
   const { storefront } = useStorefront();
-  const { toggleItem, hasItem, setIsOpen, items } = useGiftBox();
+  const { setIsOpen, items } = useGiftBox();
 
-  const [maxBudget, setMaxBudget] = useState<number>(50);
+  const [maxBudget, setMaxBudget] = useState<number>(300);
   const [selectedCategory, setSelectedCategory] = useState<CategoryId | "all">("all");
   const [selectedRecipient, setSelectedRecipient] = useState<RecipientId | "all">("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const [showAllCatalog, setShowAllCatalog] = useState(false);
 
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -66,16 +100,12 @@ export function HomeClient({ locale }: { locale: Locale }) {
         if (!hay.includes(q)) return false;
       }
       return true;
-    }).sort((a, b) => b.rating - a.rating);
+    });
   }, [maxBudget, selectedCategory, selectedRecipient, searchQuery, storefront.currency, locale]);
 
-  const spotlightProduct = filteredProducts[0] ?? PRODUCTS[0];
-  const spotlightInBox = hasItem(spotlightProduct.slug);
-  const spotlightAmazonUrl = buildAmazonAffiliateUrl({
-    storefront,
-    asins: spotlightProduct.asins,
-    searchQuery: spotlightProduct.searchQuery,
-  });
+  const visibleProducts = showAllCatalog
+    ? filteredProducts
+    : filteredProducts.slice(0, 12);
 
   const topDeals = useMemo(
     () =>
@@ -85,166 +115,186 @@ export function HomeClient({ locale }: { locale: Locale }) {
     []
   );
 
+  const featuredGuides = GIFT_GUIDES.slice(0, 9);
+
   return (
-    <div className="space-y-24">
-      {/* 1. VOLDOG FRAMED HERO PANEL (35px white frame, generous radius, Butcher Green stage + Lime Zest pill) */}
-      <section className="mx-auto max-w-[1440px] px-5 pt-6 sm:px-10">
-        <div className="rounded-[44px] sm:rounded-[64px] bg-[#204E4A] p-8 sm:p-14 text-[#FFFFFF] grid lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-[13px] font-semibold text-[#E1E53F]">
-              <Sparkles className="h-3.5 w-3.5" />
+    <div className="space-y-24 pb-8">
+      {/* 1. EDITORIAL MASTHEAD & STUDIO TRIPTYCH */}
+      <section className="mx-auto max-w-7xl px-5 pt-8 sm:px-8 sm:pt-12 space-y-12">
+        {/* Top Masthead */}
+        <div className="grid lg:grid-cols-12 gap-8 items-end border-b border-[#E5DFD3] pb-10">
+          <div className="lg:col-span-8 space-y-4">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#DDD6C7] bg-[#FFFFFF] px-3.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6E6A63]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#C65D3B]" />
               <span>
-                {locale === "fr"
-                  ? `Sélection Amazon · ${storefront.domain}`
-                  : `Curated Amazon Finds · ${storefront.domain}`}
+                {dict.hero.badge} · {storefront.domain}
               </span>
-            </span>
+            </div>
 
-            <h1 className="text-[36px] sm:text-[52px] leading-[1.15] font-medium">
-              {locale === "fr" ? (
-                <>
-                  Des idées cadeaux <strong className="font-bold text-[#E1E53F]">qui font mouche</strong>, sans dépasser votre budget.
-                </>
-              ) : (
-                <>
-                  Smart Amazon gifts <strong className="font-bold text-[#E1E53F]">people keep</strong>, sorted by your exact budget.
-                </>
-              )}
+            <h1 className="font-editorial text-[36px] sm:text-[54px] leading-[1.08] font-bold tracking-tight text-[#1C1B19]">
+              {dict.hero.titleBefore}{" "}
+              <span className="italic font-normal text-[#C65D3B]">
+                {dict.hero.titleHighlight}
+              </span>{" "}
+              {dict.hero.titleAfter}
             </h1>
+          </div>
 
-            <p className="max-w-xl text-[18px] leading-[28px] text-[#B3C3C1]">
-              {locale === "fr"
-                ? "Tech, café, maison cosy, jeux sans écran et animaux : glissez le curseur de budget et composez votre coffret cadeau en 30 secondes."
-                : "Desk tech, coffee gear, cozy home, screen-free kids & pets: dial in your budget and build a custom gift box in 30 seconds."}
+          <div className="lg:col-span-4 space-y-5">
+            <p className="text-[15px] leading-[1.65] text-[#6E6A63]">
+              {dict.hero.subtitle}
             </p>
-
-            {/* Primary Lime Zest Arrow Pill + Paper Overlay Pill */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-wrap items-center gap-2.5">
               <Link
                 href={`/${locale}#budget-studio`}
-                className="inline-flex h-[58px] items-center gap-4 rounded-full bg-[#E1E53F] pl-7 pr-2 text-[17px] font-semibold text-[#204E4A] shadow-pill-halo hover:brightness-95 transition-all"
+                className="inline-flex h-[44px] items-center gap-2.5 rounded-full bg-[#1C1B19] px-5 text-[13px] font-semibold text-[#FFFFFF] hover:bg-[#C65D3B] transition-colors"
               >
-                <span>
-                  {locale === "fr" ? "Explorer par budget" : "Explore by budget"}
-                </span>
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFFFFF] text-[#204E4A]">
-                  <ArrowRight className="h-5 w-5" />
-                </span>
+                <span>{dict.hero.ctaPrimary}</span>
+                <ArrowRight className="h-4 w-4" />
               </Link>
-
               <button
                 type="button"
                 onClick={() => setIsOpen(true)}
-                className="inline-flex h-[58px] items-center gap-3 rounded-full bg-[#FFFFFF]/95 pl-6 pr-2 text-[16px] font-semibold text-[#204E4A] hover:bg-[#FFFFFF] transition-colors cursor-pointer"
+                className="inline-flex h-[44px] items-center gap-2 rounded-full border border-[#DDD6C7] bg-[#FFFFFF] px-4 text-[13px] font-semibold text-[#1C1B19] hover:border-[#1C1B19] transition-colors cursor-pointer"
               >
                 <span>
-                  {locale === "fr" ? `Mon coffret (${items.length})` : `My Gift Box (${items.length})`}
-                </span>
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E1E53F] text-[#204E4A]">
-                  <ArrowRight className="h-4 w-4" />
+                  {locale === "fr"
+                    ? `Ma Sélection (${items.length})`
+                    : `My Kit (${items.length})`}
                 </span>
               </button>
             </div>
           </div>
+        </div>
 
-          {/* Right: Live Featured Object Card */}
-          <div className="lg:col-span-5 rounded-[34px] bg-[#FFFFFF] p-6 sm:p-7 text-[#204E4A]">
-            <div className="flex items-center justify-between text-[12px] font-semibold uppercase tracking-[1px] text-[#204E4A]/70 mb-3">
-              <span>
-                {locale === "fr"
-                  ? `Pépite #1 ≤ ${formatMoney(maxBudget, storefront)}`
-                  : `#1 Pick ≤ ${formatMoney(maxBudget, storefront)}`}
-              </span>
-              <span className="rounded-full bg-[#E1E53F] px-3 py-0.5 text-[#204E4A]">
-                ★ {spotlightProduct.rating.toFixed(1)}
-              </span>
-            </div>
+        {/* 3-Column Kinfolk Studio Triptych with Direct Amazon Scene Objects */}
+        <div className="grid gap-6 lg:grid-cols-3">
+          {FEATURED_TRIPTYCH.map((panel) => {
+            const sceneItems = panel.sceneProductSlugs
+              .map((slug) => getProductBySlug(slug))
+              .filter((p): p is NonNullable<ReturnType<typeof getProductBySlug>> => Boolean(p));
 
-            <Link
-              href={`/${locale}/product/${spotlightProduct.slug}`}
-              className="block h-52 rounded-[24px] overflow-hidden group"
-            >
-              <ProductArtwork
-                category={spotlightProduct.category}
-                emoji={spotlightProduct.badgeEmoji}
-                title={spotlightProduct.title[locale]}
-                imageUrl={spotlightProduct.imageUrl}
-                size="lg"
-              />
-            </Link>
+            return (
+              <article
+                key={panel.guideSlug}
+                className="group flex flex-col rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] p-4 sm:p-5 transition-all duration-300 hover:border-[#C8BFB0] hover:shadow-[0_16px_40px_rgba(28,27,25,0.07)]"
+              >
+                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-[#6E6A63] mb-3">
+                  <span className="font-semibold text-[#C65D3B]">{panel.index}</span>
+                  <span>{panel.tag[locale]}</span>
+                </div>
 
-            <div className="mt-4 space-y-2">
-              <Link href={`/${locale}/product/${spotlightProduct.slug}`}>
-                <h2 className="text-[20px] leading-[26px] font-semibold text-[#204E4A] hover:opacity-80 line-clamp-1">
-                  {spotlightProduct.title[locale]}
-                </h2>
-              </Link>
-              <p className="text-[17px] font-bold text-[#C1452E]">
-                ~{formatMoney(spotlightProduct.prices[storefront.currency], storefront)}
-              </p>
-
-              <div className="pt-2 flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => toggleItem(spotlightProduct.slug)}
-                  className={`h-[44px] inline-flex items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold cursor-pointer ${
-                    spotlightInBox
-                      ? "bg-[#204E4A] text-[#FFFFFF]"
-                      : "bg-[#F2F3F4] text-[#204E4A] hover:bg-[#204E4A] hover:text-[#FFFFFF]"
-                  }`}
+                {/* Editorial 2:3 Studio Photograph */}
+                <Link
+                  href={`/${locale}/guides/${panel.guideSlug}`}
+                  className="relative block aspect-[3/4] w-full overflow-hidden rounded-xl bg-[#EDE8DD]"
                 >
-                  {spotlightInBox ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-                  <span>{locale === "fr" ? "Coffret" : "Box"}</span>
-                </button>
-                <a
-                  href={spotlightAmazonUrl}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow sponsored"
-                  className="h-[44px] flex-1 inline-flex items-center justify-between rounded-full bg-[#E1E53F] pl-5 pr-1.5 text-[14px] font-semibold text-[#204E4A]"
-                >
-                  <span>Amazon</span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF]">
-                    <ArrowRight className="h-4 w-4 text-[#204E4A]" />
-                  </span>
-                </a>
-              </div>
-            </div>
-          </div>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={resolvePublicAsset(panel.image)}
+                    alt={panel.caption[locale]}
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                </Link>
+
+                {/* Caption + Direct Scene Object Links */}
+                <div className="mt-4 flex flex-1 flex-col justify-between space-y-4">
+                  <div>
+                    <p className="text-[13.5px] leading-relaxed text-[#6E6A63]">
+                      {panel.caption[locale]}
+                    </p>
+
+                    <p className="mt-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#1C1B19]">
+                      {locale === "fr"
+                        ? "Objets correspondants sur Amazon :"
+                        : "Matching objects on Amazon:"}
+                    </p>
+
+                    <ul className="mt-2 divide-y divide-[#EFECE4] border-t border-b border-[#EFECE4]">
+                      {sceneItems.map((item) => {
+                        const amazonUrl = buildAmazonAffiliateUrl({
+                          storefront,
+                          asins: item.asins,
+                          searchQuery: item.searchQuery,
+                        });
+                        return (
+                          <li
+                            key={item.slug}
+                            className="flex items-center justify-between gap-2 py-2 text-[12.5px]"
+                          >
+                            <Link
+                              href={`/${locale}/product/${item.slug}`}
+                              className="font-medium text-[#1C1B19] hover:text-[#C65D3B] truncate"
+                            >
+                              {item.title[locale]}
+                            </Link>
+                            <a
+                              href={amazonUrl}
+                              target="_blank"
+                              rel="noopener noreferrer nofollow sponsored"
+                              className="shrink-0 inline-flex items-center gap-1 font-mono text-[11.5px] font-semibold text-[#C65D3B] hover:text-[#1C1B19]"
+                            >
+                              <span>~{formatMoney(item.prices[storefront.currency], storefront)}</span>
+                              <ArrowUpRight className="h-3 w-3" />
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+
+                  <Link
+                    href={`/${locale}/guides/${panel.guideSlug}`}
+                    className="inline-flex items-center justify-between rounded-xl bg-[#F6F3EC] px-4 py-2.5 text-[12.5px] font-semibold text-[#1C1B19] hover:bg-[#1C1B19] hover:text-[#FFFFFF] transition-colors"
+                  >
+                    <span>
+                      {locale === "fr" ? "Ouvrir le dossier complet" : "Open full dossier"}
+                    </span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 
-      {/* 2. INTERACTIVE FINDER BAR (VOLDOG signature 25px-radius white floating bar + Lime Zest toggle) */}
-      <section id="budget-studio" className="scroll-mt-24 mx-auto max-w-[1440px] px-5 sm:px-10 space-y-10">
-        <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-[32px] sm:text-[38px] leading-[1.3] font-medium text-[#204E4A]">
-            {locale === "fr" ? (
-              <>
-                Trouvez la <strong className="font-bold">bonne pépite</strong> pour votre budget
-              </>
-            ) : (
-              <>
-                Find the <strong className="font-bold">right gift</strong> for your exact budget
-              </>
-            )}
-            <CarrotSpark />
-          </h2>
-          <p className="mt-2 text-[17px] text-[#666666]">
-            {filteredProducts.length}{" "}
-            {locale === "fr" ? "produits sélectionnés sous" : "curated picks under"}{" "}
-            <span className="font-semibold text-[#C1452E]">
+      {/* 2. INTERACTIVE STUDIO CATALOG & BUDGET FILTER */}
+      <section
+        id="budget-studio"
+        className="scroll-mt-24 mx-auto max-w-7xl px-5 sm:px-8 space-y-8"
+      >
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C65D3B]">
+              {locale === "fr" ? "INVENTAIRE COMPLET" : "CURATED ARCHIVE"}
+            </span>
+            <h2 className="mt-1 font-editorial text-[30px] sm:text-[38px] leading-[1.15] font-bold text-[#1C1B19]">
+              {locale === "fr"
+                ? "Explorer les objets par univers et par budget"
+                : "Browse objects by studio world & budget"}
+            </h2>
+          </div>
+          <p className="font-mono text-[12px] text-[#6E6A63]">
+            <strong className="text-[#1C1B19]">{filteredProducts.length}</strong>{" "}
+            {locale === "fr" ? "pièces sélectionnées ≤" : "vetted objects ≤"}{" "}
+            <span className="font-semibold text-[#C65D3B]">
               {formatMoney(maxBudget, storefront)}
             </span>
           </p>
         </div>
 
-        {/* Floating Finder Bar */}
-        <div className="rounded-[25px] bg-[#FFFFFF] p-5 sm:p-6 shadow-finder-glow border border-[#E4E8E6] space-y-5">
+        {/* Tactile Filter Console */}
+        <div className="rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] p-5 sm:p-6 space-y-5">
           <div className="grid gap-5 md:grid-cols-12 items-center">
-            {/* Budget Slider */}
-            <div className="md:col-span-5 space-y-2 md:pr-5 md:border-r md:border-[#E4E8E6]">
-              <div className="flex items-center justify-between text-[14px] font-semibold text-[#204E4A]">
-                <span>{locale === "fr" ? "Budget maximum" : "Max budget"}</span>
-                <span className="text-[20px] font-bold text-[#C1452E]">
+            {/* Budget Slider + Quick Caps */}
+            <div className="md:col-span-5 space-y-2.5 md:pr-5 md:border-r md:border-[#EFECE4]">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#6E6A63]">
+                  <SlidersHorizontal className="h-3.5 w-3.5 text-[#C65D3B]" />
+                  {locale === "fr" ? "Plafond de budget" : "Max budget"}
+                </span>
+                <span className="font-mono text-[18px] font-bold text-[#C65D3B]">
                   {formatMoney(maxBudget, storefront)}
                 </span>
               </div>
@@ -256,21 +306,39 @@ export function HomeClient({ locale }: { locale: Locale }) {
                 value={maxBudget}
                 onChange={(e) => setMaxBudget(Number(e.target.value))}
                 aria-label="Maximum budget slider"
-                className="voldog-slider w-full"
+                className="studio-slider w-full"
               />
+              <div className="flex flex-wrap gap-1 pt-0.5">
+                {BUDGET_TIERS.map((b) => (
+                  <button
+                    key={b.tier}
+                    type="button"
+                    onClick={() => setMaxBudget(b.tier)}
+                    className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold transition-colors cursor-pointer ${
+                      maxBudget === b.tier
+                        ? "bg-[#1C1B19] text-[#FFFFFF]"
+                        : "bg-[#F6F3EC] text-[#6E6A63] hover:text-[#1C1B19]"
+                    }`}
+                  >
+                    ≤{formatMoney(b.tier, storefront)}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            {/* Recipient Select */}
-            <div className="md:col-span-3 md:pr-5 md:border-r md:border-[#E4E8E6]">
-              <label className="block text-[12px] font-semibold uppercase tracking-[1px] text-[#666666] mb-1">
-                {locale === "fr" ? "Pour qui ?" : "Recipient"}
+            {/* Profile Select */}
+            <div className="md:col-span-3 md:pr-5 md:border-r md:border-[#EFECE4]">
+              <label className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#6E6A63] mb-1.5">
+                {dict.filters.forWho}
               </label>
               <select
                 value={selectedRecipient}
                 onChange={(e) => setSelectedRecipient(e.target.value as RecipientId | "all")}
-                className="w-full bg-transparent text-[16px] font-semibold text-[#204E4A] focus:outline-none cursor-pointer"
+                className="w-full rounded-xl border border-[#E5DFD3] bg-[#F6F3EC] px-3 py-2 text-[13px] font-semibold text-[#1C1B19] focus:outline-none cursor-pointer"
               >
-                <option value="all">{locale === "fr" ? "Tout le monde" : "Everyone"}</option>
+                <option value="all">
+                  {locale === "fr" ? "Tous les profils" : "All profiles"}
+                </option>
                 {RECIPIENTS.map((r) => (
                   <option key={r.id} value={r.id}>
                     {r.emoji} {r.label[locale]}
@@ -279,55 +347,61 @@ export function HomeClient({ locale }: { locale: Locale }) {
               </select>
             </div>
 
-            {/* Keyword Input */}
+            {/* Search Input */}
             <div className="md:col-span-4">
-              <label className="block text-[12px] font-semibold uppercase tracking-[1px] text-[#666666] mb-1">
-                {locale === "fr" ? "Mot-clé" : "Keyword"}
+              <label className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#6E6A63] mb-1.5">
+                {locale === "fr" ? "Recherche directe" : "Direct search"}
               </label>
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={locale === "fr" ? "Café, bureau, LEGO..." : "Coffee, desk, LEGO..."}
-                className="w-full rounded-full bg-[#F2F3F4] px-4 py-2 text-[15px] text-[#204E4A] placeholder-[#666666] focus:outline-none focus:ring-2 focus:ring-[#E1E53F]"
+                placeholder={dict.search.placeholder}
+                className="w-full rounded-xl border border-[#E5DFD3] bg-[#F6F3EC] px-3.5 py-2 text-[13px] text-[#1C1B19] placeholder-[#8C867C] focus:border-[#1C1B19] focus:outline-none"
               />
             </div>
           </div>
 
-          {/* VOLDOG Pill Toggle Tray for Categories */}
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-4 border-t border-[#E4E8E6]">
+          {/* 6 Editorial Worlds Pill Bar */}
+          <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-[#EFECE4]">
             <button
               type="button"
               onClick={() => setSelectedCategory("all")}
-              className={`rounded-full px-5 py-2 text-[14px] font-semibold uppercase tracking-[0.5px] transition-all cursor-pointer ${
+              className={`rounded-full px-4 py-2 text-[12.5px] font-semibold transition-colors cursor-pointer ${
                 selectedCategory === "all"
-                  ? "bg-[#E1E53F] text-[#204E4A] shadow-pill-halo"
-                  : "bg-[#F2F3F4] text-[#204E4A] hover:bg-[#E4E8E6]"
+                  ? "bg-[#1C1B19] text-[#FFFFFF]"
+                  : "bg-[#F6F3EC] text-[#1C1B19] border border-[#E5DFD3] hover:border-[#1C1B19]"
               }`}
             >
-              {dict.categories.all}
+              {dict.categories.all} ({PRODUCTS.length})
             </button>
-            {CATEGORIES.map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                onClick={() => setSelectedCategory(c.id)}
-                className={`rounded-full px-5 py-2 text-[14px] font-semibold uppercase tracking-[0.5px] transition-all cursor-pointer ${
-                  selectedCategory === c.id
-                    ? "bg-[#E1E53F] text-[#204E4A] shadow-pill-halo"
-                    : "bg-[#F2F3F4] text-[#204E4A] hover:bg-[#E4E8E6]"
-                }`}
-              >
-                {c.emoji} {c.label[locale]}
-              </button>
-            ))}
+            {CATEGORIES.map((c) => {
+              const count = PRODUCTS.filter((p) => p.category === c.id).length;
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => setSelectedCategory(c.id)}
+                  className={`rounded-full px-4 py-2 text-[12.5px] font-semibold transition-colors cursor-pointer ${
+                    selectedCategory === c.id
+                      ? "bg-[#1C1B19] text-[#FFFFFF]"
+                      : "bg-[#F6F3EC] text-[#1C1B19] border border-[#E5DFD3] hover:border-[#1C1B19]"
+                  }`}
+                >
+                  <span>
+                    {c.emoji} {c.label[locale]}
+                  </span>{" "}
+                  <span className="opacity-65 font-mono text-[11px]">({count})</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* 3-Column Cloud Gray Product Grid */}
+        {/* Product Grid */}
         {filteredProducts.length === 0 ? (
-          <div className="rounded-[30px] bg-[#F4F1EB] p-12 text-center space-y-4">
-            <p className="text-[18px] font-medium text-[#204E4A]">{dict.finder.noResults}</p>
+          <div className="rounded-2xl border border-[#E5DFD3] bg-[#EDE8DD]/60 p-12 text-center space-y-4">
+            <p className="font-editorial text-[20px] text-[#1C1B19]">{dict.finder.noResults}</p>
             <button
               type="button"
               onClick={() => {
@@ -336,186 +410,151 @@ export function HomeClient({ locale }: { locale: Locale }) {
                 setSelectedRecipient("all");
                 setSearchQuery("");
               }}
-              className="rounded-full bg-[#E1E53F] px-6 py-3 text-[14px] font-semibold text-[#204E4A] cursor-pointer"
+              className="rounded-full bg-[#1C1B19] px-6 py-2.5 text-[13px] font-semibold text-[#FFFFFF] hover:bg-[#C65D3B] transition-colors cursor-pointer"
             >
               {dict.finder.reset}
             </button>
           </div>
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredProducts.slice(0, 9).map((product) => (
-              <CatalogProductCard key={product.slug} product={product} locale={locale} />
-            ))}
-          </div>
+          <>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {visibleProducts.map((product, idx) => (
+                <CatalogProductCard
+                  key={product.slug}
+                  product={product}
+                  locale={locale}
+                  indexNumber={`N°${String(idx + 1).padStart(2, "0")}`}
+                />
+              ))}
+            </div>
+
+            {filteredProducts.length > 12 && (
+              <div className="pt-4 text-center">
+                <button
+                  type="button"
+                  onClick={() => setShowAllCatalog((v) => !v)}
+                  className="inline-flex items-center gap-2 rounded-full border border-[#1C1B19] bg-[#FFFFFF] px-7 py-3 text-[13px] font-semibold text-[#1C1B19] hover:bg-[#1C1B19] hover:text-[#FFFFFF] transition-colors cursor-pointer"
+                >
+                  <span>
+                    {showAllCatalog
+                      ? locale === "fr"
+                        ? "Réduire l'affichage"
+                        : "Show fewer objects"
+                      : locale === "fr"
+                      ? `Afficher les ${filteredProducts.length} objets du catalogue`
+                      : `Show all ${filteredProducts.length} objects`}
+                  </span>
+                </button>
+              </div>
+            )}
+          </>
         )}
       </section>
 
-      {/* 3. LIME ZEST SLOGAN RIBBON (VOLDOG signature band) */}
-      <section className="bg-[#E1E53F] py-5 overflow-hidden">
-        <div className="mx-auto max-w-[1440px] px-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-[15px] font-bold uppercase tracking-[1px] text-[#204E4A]">
-          <span>✦ {locale === "fr" ? "CLASSÉ PAR BUDGET" : "SORTED BY BUDGET"}</span>
-          <span>✦ {locale === "fr" ? "LIENS DIRECTS AMAZON" : "DIRECT AMAZON LINKS"}</span>
-          <span>✦ {locale === "fr" ? "COFFRET MULTI-CADEAUX" : "CUSTOM GIFT BOX"}</span>
-          <span>✦ {locale === "fr" ? "ZÉRO SURCOÛT" : "ZERO EXTRA COST"}</span>
+      {/* 3. EDITORIAL RIBBON */}
+      <section className="border-y border-[#E5DFD3] bg-[#EDE8DD] py-4">
+        <div className="mx-auto max-w-7xl px-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1C1B19]">
+          <span>SLOW TECH & DUMBPHONES</span>
+          <span className="text-[#C65D3B]">·</span>
+          <span>IMPRESSION 3D DÉBUTANT</span>
+          <span className="text-[#C65D3B]">·</span>
+          <span>OUTILS IA & BUREAU</span>
+          <span className="text-[#C65D3B]">·</span>
+          <span>ARGENTIQUE & VINYLE</span>
+          <span className="text-[#C65D3B]">·</span>
+          <span>ACHAT DIRECT AMAZON</span>
         </div>
       </section>
 
-      {/* 3B. CONVERSION TRUST & QUICK BUDGET JUMP STRIP */}
-      <section className="mx-auto max-w-[1440px] px-5 sm:px-10">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            {
-              emoji: "🎯",
-              title: locale === "fr" ? "Triés par vrai budget" : "Sorted by real budget",
-              desc:
-                locale === "fr"
-                  ? "Choisissez votre plafond exact (15 €, 25 €, 50 €…) sans perdre 2 heures sur Amazon."
-                  : "Start from your exact cap ($15, $25, $50…) without endless Amazon scrolling.",
-            },
-            {
-              emoji: "⭐",
-              title: locale === "fr" ? "Bestsellers vérifiés" : "Vetted bestsellers",
-              desc:
-                locale === "fr"
-                  ? "Uniquement des produits notés 4,5★+ et plébiscités par des milliers d'acheteurs."
-                  : "Only 4.5★+ top-rated picks backed by thousands of verified reviews.",
-            },
-            {
-              emoji: "🎁",
-              title: locale === "fr" ? "Coffret sur mesure" : "Custom Gift Box",
-              desc:
-                locale === "fr"
-                  ? "Combinez 2 ou 3 petites idées dans le tiroir Coffret en suivant votre total en direct."
-                  : "Combine 2–3 small finds in the Gift Box drawer with a live budget meter.",
-            },
-            {
-              emoji: "🔒",
-              title: locale === "fr" ? "Achat direct Amazon" : "Direct Amazon checkout",
-              desc:
-                locale === "fr"
-                  ? "Livraison Prime, retours faciles et prix identique — sans aucun frais supplémentaire."
-                  : "Prime shipping, easy returns, and the exact same Amazon price.",
-            },
-          ].map((item) => (
-            <div
-              key={item.title}
-              className="rounded-[28px] bg-[#F4F1EB] p-6 space-y-2.5"
+      {/* 4. ALL EDITORIAL DOSSIERS */}
+      <section className="mx-auto max-w-7xl px-5 sm:px-8 space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C65D3B]">
+              {locale === "fr" ? "CAHIERS THÉMATIQUES" : "THEMATIC DOSSIERS"}
+            </span>
+            <h2 className="mt-1 font-editorial text-[30px] sm:text-[38px] leading-[1.15] font-bold text-[#1C1B19]">
+              {dict.guidesPage.title}
+            </h2>
+          </div>
+          <Link
+            href={`/${locale}/guides`}
+            className="inline-flex items-center gap-2 rounded-full border border-[#DDD6C7] bg-[#FFFFFF] px-5 py-2.5 text-[13px] font-semibold text-[#1C1B19] hover:border-[#1C1B19] transition-colors self-start"
+          >
+            <span>{dict.budgets.seeAll}</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredGuides.map((g) => (
+            <Link
+              key={g.slug}
+              href={`/${locale}/guides/${g.slug}`}
+              className="group flex flex-col justify-between rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] overflow-hidden hover:border-[#C8BFB0] hover:-translate-y-0.5 transition-all"
             >
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#FFFFFF] text-xl">
-                {item.emoji}
-              </span>
-              <h3 className="text-[17px] font-semibold text-[#204E4A]">{item.title}</h3>
-              <p className="text-[14px] leading-relaxed text-[#666666]">{item.desc}</p>
-            </div>
+              <div>
+                {g.coverImage && (
+                  <div className="h-48 w-full overflow-hidden bg-[#EDE8DD] border-b border-[#EFECE4]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={resolvePublicAsset(g.coverImage)}
+                      alt={g.title[locale]}
+                      className="h-full w-full object-cover object-bottom transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+                <div className="p-6">
+                  <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.15em] text-[#C65D3B]">
+                    <span>{g.emoji}</span>
+                    <span>{g.eyebrow?.[locale] ?? dict.nav.guides}</span>
+                  </div>
+                  <h3 className="mt-2.5 font-editorial text-[20px] leading-[1.3] font-semibold text-[#1C1B19] group-hover:text-[#C65D3B] transition-colors">
+                    {g.title[locale]}
+                  </h3>
+                  <p className="mt-2 text-[14px] leading-relaxed text-[#6E6A63]">
+                    {g.subtitle[locale]}
+                  </p>
+                </div>
+              </div>
+              <div className="px-6 pb-6 pt-1">
+                <span className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#1C1B19] group-hover:text-[#C65D3B]">
+                  <span>{dict.guidesPage.readGuide}</span>
+                </span>
+              </div>
+            </Link>
           ))}
         </div>
       </section>
 
-      {/* 4. QUICK MATCH ROULETTE */}
+      {/* 5. OBJECT DISCOVERY ARCHIVE */}
       <QuickMatchRoulette locale={locale} />
 
-      {/* 5. OAT CANVAS BAND: DEALS & GUIDES */}
-      <section className="bg-[#F4F1EB] py-20 rounded-[48px] mx-2 sm:mx-6">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-10 space-y-20">
-          {/* Deals */}
-          <div className="space-y-8">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div>
-                <h2 className="text-[32px] sm:text-[38px] leading-[1.25] font-medium text-[#204E4A]">
-                  {locale === "fr" ? (
-                    <>
-                      Les <strong className="font-bold">bons plans</strong> du moment
-                    </>
-                  ) : (
-                    <>
-                      Today&apos;s <strong className="font-bold">top deals</strong>
-                    </>
-                  )}
-                  <CarrotSpark />
-                </h2>
-              </div>
-              <Link
-                href={`/${locale}/deals`}
-                className="inline-flex h-[48px] items-center gap-3 self-start rounded-full bg-[#FFFFFF] pl-5 pr-1.5 text-[14px] font-semibold text-[#204E4A] shadow-pill-halo hover:bg-[#E1E53F] transition-colors"
-              >
-                <span>{dict.dealsStrip.seeAll}</span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E1E53F]">
-                  <ArrowRight className="h-4 w-4 text-[#204E4A]" />
-                </span>
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {topDeals.map((deal) => (
-                <DealProductCard key={deal.slug} product={deal} locale={locale} />
-              ))}
-            </div>
+      {/* 6. CURRENT AMAZON MARKDOWNS */}
+      <section className="mx-auto max-w-7xl px-5 sm:px-8 space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-[#E5DFD3] pt-16">
+          <div>
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C65D3B]">
+              {dict.dealsStrip.eyebrow}
+            </span>
+            <h2 className="mt-1 font-editorial text-[28px] sm:text-[34px] leading-[1.2] font-bold text-[#1C1B19]">
+              {dict.dealsStrip.title}
+            </h2>
           </div>
+          <Link
+            href={`/${locale}/deals`}
+            className="inline-flex items-center gap-2 rounded-full border border-[#DDD6C7] bg-[#FFFFFF] px-5 py-2.5 text-[13px] font-semibold text-[#1C1B19] hover:border-[#1C1B19] transition-colors self-start"
+          >
+            <span>{dict.dealsStrip.seeAll}</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
 
-          {/* Guides */}
-          <div className="space-y-8">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <h2 className="text-[32px] sm:text-[38px] leading-[1.25] font-medium text-[#204E4A]">
-                {locale === "fr" ? (
-                  <>
-                    Nos <strong className="font-bold">guides cadeaux</strong> par occasion
-                  </>
-                ) : (
-                  <>
-                    Curated <strong className="font-bold">gift guides</strong> by occasion
-                  </>
-                )}
-              </h2>
-              <Link
-                href={`/${locale}/guides`}
-                className="inline-flex h-[48px] items-center gap-3 self-start rounded-full bg-[#FFFFFF] pl-5 pr-1.5 text-[14px] font-semibold text-[#204E4A] shadow-pill-halo hover:bg-[#E1E53F] transition-colors"
-              >
-                <span>{dict.budgets.seeAll}</span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E1E53F]">
-                  <ArrowRight className="h-4 w-4 text-[#204E4A]" />
-                </span>
-              </Link>
-            </div>
-
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {[
-                ...GIFT_GUIDES.filter((g) =>
-                  [
-                    "dumbphones-slow-tech",
-                    "impression-3d-debutant",
-                    "setup-ia-productivite",
-                    "photo-argentique-instantane",
-                    "mieux-dormir-sleepmaxxing",
-                    "edc-reparation-diy",
-                  ].includes(g.slug)
-                ),
-                ...GIFT_GUIDES.slice(0, 3),
-              ]
-                .slice(0, 9)
-                .map((g) => (
-                  <Link
-                    key={g.slug}
-                    href={`/${locale}/guides/${g.slug}`}
-                    className="group flex flex-col justify-between rounded-[29px] bg-[#FFFFFF] p-7 border border-[#204E4A]/10 hover:-translate-y-1 transition-transform"
-                  >
-                    <div>
-                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#F4F1EB] text-2xl">
-                        {g.emoji}
-                      </span>
-                      <h3 className="mt-4 text-[20px] leading-[26px] font-semibold text-[#204E4A] group-hover:text-[#C1452E] transition-colors">
-                        {g.title[locale]}
-                      </h3>
-                      <p className="mt-2 text-[15px] leading-relaxed text-[#666666]">
-                        {g.subtitle[locale]}
-                      </p>
-                    </div>
-                    <span className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#204E4A]">
-                      <span>{dict.guidesPage.readGuide}</span>
-                    </span>
-                  </Link>
-                ))}
-            </div>
-          </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {topDeals.map((deal) => (
+            <DealProductCard key={deal.slug} product={deal} locale={locale} />
+          ))}
         </div>
       </section>
     </div>

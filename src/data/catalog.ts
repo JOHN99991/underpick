@@ -2,9 +2,20 @@ import type { Locale, StorefrontCode } from "@/config/affiliates";
 
 export type BudgetTier = 15 | 25 | 50 | 100 | 150 | 300;
 
-export type CategoryId = "tech" | "kitchen" | "kids" | "home" | "pets";
+export type CategoryId =
+  | "slowtech"
+  | "maker3d"
+  | "aidesk"
+  | "analog"
+  | "edc"
+  | "calmhome";
 
-export type RecipientId = "her" | "him" | "kids" | "coworker" | "petlover";
+export type RecipientId =
+  | "minimalist"
+  | "maker"
+  | "creator"
+  | "analoglover"
+  | "gift";
 
 export interface BudgetMeta {
   tier: BudgetTier;
@@ -18,68 +29,68 @@ export interface BudgetMeta {
 export const BUDGET_TIERS: BudgetMeta[] = [
   {
     tier: 15,
-    bgClass: "bg-rose-500",
-    borderClass: "border-rose-600",
-    badgeClass: "bg-rose-100 text-rose-700",
-    textClass: "text-rose-600",
+    bgClass: "bg-[#1C1B19]",
+    borderClass: "border-[#E5DFD3]",
+    badgeClass: "bg-[#EDE8DD] text-[#1C1B19]",
+    textClass: "text-[#C65D3B]",
     subtitle: {
-      fr: "Petites attentions & Secret Santa",
-      en: "Stocking stuffers & Secret Santa",
+      fr: "Petites pièces utiles : pellicule 35 mm, lecture ambrée, finition 3D & câbles",
+      en: "Tactile essentials: 35mm film, amber book light, 3D finishing & cable anchors",
     },
   },
   {
     tier: 25,
-    bgClass: "bg-blue-600",
-    borderClass: "border-blue-700",
-    badgeClass: "bg-blue-100 text-blue-700",
-    textClass: "text-blue-600",
+    bgClass: "bg-[#1C1B19]",
+    borderClass: "border-[#E5DFD3]",
+    badgeClass: "bg-[#EDE8DD] text-[#1C1B19]",
+    textClass: "text-[#C65D3B]",
     subtitle: {
-      fr: "Le budget idéal pour un anniversaire",
-      en: "The sweet spot for birthdays",
+      fr: "Bobines PLA mat, réveil bois silencieux, minuteur visuel & pied à coulisse",
+      en: "Matte PLA spools, silent oak clock, visual timer & precision calipers",
     },
   },
   {
     tier: 50,
-    bgClass: "bg-violet-600",
-    borderClass: "border-violet-700",
-    badgeClass: "bg-violet-100 text-violet-700",
-    textClass: "text-violet-600",
+    bgClass: "bg-[#1C1B19]",
+    borderClass: "border-[#E5DFD3]",
+    badgeClass: "bg-[#EDE8DD] text-[#1C1B19]",
+    textClass: "text-[#C65D3B]",
     subtitle: {
-      fr: "Des cadeaux qui font vraiment effet",
-      en: "Impressive everyday upgrades",
+      fr: "Boîte détox, sécheur de filament, tournevis précision, barre LED & clavier macro",
+      en: "Phone lock box, filament dryer, precision driver, monitor bar & macro pad",
     },
   },
   {
     tier: 100,
-    bgClass: "bg-amber-500",
-    borderClass: "border-amber-600",
-    badgeClass: "bg-amber-100 text-amber-800",
-    textClass: "text-amber-600",
+    bgClass: "bg-[#1C1B19]",
+    borderClass: "border-[#E5DFD3]",
+    badgeClass: "bg-[#EDE8DD] text-[#1C1B19]",
+    textClass: "text-[#C65D3B]",
     subtitle: {
-      fr: "Belles pièces & équipements durables",
-      en: "Standout gear & memorable treats",
+      fr: "Dumbphones 4G, Kodak Ektar demi-format, Instax Mini 12 & micro studio IA",
+      en: "4G dumbphones, Kodak Ektar half-frame, Instax Mini 12 & studio AI mic",
     },
   },
   {
     tier: 150,
-    bgClass: "bg-emerald-600",
-    borderClass: "border-emerald-700",
-    badgeClass: "bg-emerald-100 text-emerald-700",
-    textClass: "text-emerald-600",
+    bgClass: "bg-[#1C1B19]",
+    borderClass: "border-[#E5DFD3]",
+    badgeClass: "bg-[#EDE8DD] text-[#1C1B19]",
+    textClass: "text-[#C65D3B]",
     subtitle: {
-      fr: "Grands cadeaux pour grandes occasions",
-      en: "Flagship picks for big milestones",
+      fr: "Claviers mécaniques 75 % acoustiques & pièces maîtresses de bureau",
+      en: "75% gasket mechanical keyboards & flagship workspace hardware",
     },
   },
   {
     tier: 300,
-    bgClass: "bg-slate-800",
-    borderClass: "border-slate-900",
-    badgeClass: "bg-slate-200 text-slate-800",
-    textClass: "text-slate-800",
+    bgClass: "bg-[#1C1B19]",
+    borderClass: "border-[#E5DFD3]",
+    badgeClass: "bg-[#EDE8DD] text-[#1C1B19]",
+    textClass: "text-[#C65D3B]",
     subtitle: {
-      fr: "Équipements passion : 3D, liseuses, slow tech",
-      en: "Passion gear: 3D printers, e-readers, slow tech",
+      fr: "Imprimantes 3D Bambu Lab / Creality, liseuse Kindle & platine vinyle Audio-Technica",
+      en: "Bambu Lab / Creality 3D printers, Kindle Paperwhite & Audio-Technica turntable",
     },
   },
 ];
@@ -94,39 +105,46 @@ export interface CategoryMeta {
 
 export const CATEGORIES: CategoryMeta[] = [
   {
-    id: "tech",
-    emoji: "💻",
-    label: { fr: "Tech & Bureau", en: "Tech & Desk" },
-    accentBg: "bg-sky-50",
-    accentText: "text-sky-700",
+    id: "slowtech",
+    emoji: "📵",
+    label: { fr: "Slow Tech & Dumbphones", en: "Slow Tech & Dumbphones" },
+    accentBg: "bg-[#EDE8DD]",
+    accentText: "text-[#1C1B19]",
   },
   {
-    id: "kitchen",
+    id: "maker3d",
+    emoji: "🖨️",
+    label: { fr: "Impression 3D & Makers", en: "3D Printing & Makers" },
+    accentBg: "bg-[#EDE8DD]",
+    accentText: "text-[#1C1B19]",
+  },
+  {
+    id: "aidesk",
+    emoji: "🎛️",
+    label: { fr: "Setup IA & Bureau", en: "AI & Desk Setup" },
+    accentBg: "bg-[#EDE8DD]",
+    accentText: "text-[#1C1B19]",
+  },
+  {
+    id: "analog",
+    emoji: "🎞️",
+    label: { fr: "Argentique & Audio Rétro", en: "Film & Retro Audio" },
+    accentBg: "bg-[#EDE8DD]",
+    accentText: "text-[#1C1B19]",
+  },
+  {
+    id: "edc",
+    emoji: "🪛",
+    label: { fr: "EDC & Réparation DIY", en: "EDC & DIY Repair" },
+    accentBg: "bg-[#EDE8DD]",
+    accentText: "text-[#1C1B19]",
+  },
+  {
+    id: "calmhome",
     emoji: "☕",
-    label: { fr: "Cuisine & Café", en: "Kitchen & Coffee" },
-    accentBg: "bg-orange-50",
-    accentText: "text-orange-700",
-  },
-  {
-    id: "kids",
-    emoji: "🧸",
-    label: { fr: "Enfants & Jeux", en: "Kids & Games" },
-    accentBg: "bg-rose-50",
-    accentText: "text-rose-700",
-  },
-  {
-    id: "home",
-    emoji: "🕯️",
-    label: { fr: "Maison Cosy", en: "Cozy Home" },
-    accentBg: "bg-violet-50",
-    accentText: "text-violet-700",
-  },
-  {
-    id: "pets",
-    emoji: "🐾",
-    label: { fr: "Animaux", en: "Pets" },
-    accentBg: "bg-emerald-50",
-    accentText: "text-emerald-700",
+    label: { fr: "Sommeil, Café & Calme", en: "Sleep, Coffee & Calm" },
+    accentBg: "bg-[#EDE8DD]",
+    accentText: "text-[#1C1B19]",
   },
 ];
 
@@ -137,11 +155,31 @@ export interface RecipientMeta {
 }
 
 export const RECIPIENTS: RecipientMeta[] = [
-  { id: "her", emoji: "👩", label: { fr: "Pour Elle", en: "For Her" } },
-  { id: "him", emoji: "👨", label: { fr: "Pour Lui", en: "For Him" } },
-  { id: "kids", emoji: "🧒", label: { fr: "Enfants & Ados", en: "Kids & Teens" } },
-  { id: "coworker", emoji: "🤝", label: { fr: "Collègue & Hôte", en: "Coworker & Host" } },
-  { id: "petlover", emoji: "🐶", label: { fr: "Amis des animaux", en: "Pet Lovers" } },
+  {
+    id: "minimalist",
+    emoji: "🌿",
+    label: { fr: "Déconnexion & Calme", en: "Digital Minimalist" },
+  },
+  {
+    id: "maker",
+    emoji: "🛠️",
+    label: { fr: "Maker, 3D & Atelier", en: "Maker & 3D Tinkerer" },
+  },
+  {
+    id: "creator",
+    emoji: "💻",
+    label: { fr: "Bureau IA & Créatif", en: "AI & Desk Creator" },
+  },
+  {
+    id: "analoglover",
+    emoji: "💿",
+    label: { fr: "Argentique, Vinyle & Café", en: "Film, Vinyl & Coffee" },
+  },
+  {
+    id: "gift",
+    emoji: "🎁",
+    label: { fr: "Idée Cadeau Universelle", en: "Universal Gift" },
+  },
 ];
 
 export interface Product {
@@ -153,7 +191,6 @@ export interface Product {
   category: CategoryId;
   recipients: RecipientId[];
   budgetTier: BudgetTier;
-  /** Indicative price in EUR / USD / GBP / CAD (display matches active storefront) */
   prices: {
     EUR: number;
     USD: number;
@@ -174,44 +211,925 @@ export interface Product {
   rating: number;
   reviewsLabel: string;
   badgeEmoji: string;
-  /** Optional real image URL (Amazon PA-API / custom asset). Falls back to crisp built-in studio artwork. */
   imageUrl?: string;
-  /** Optional per-country ASINs; falls back to tagged Amazon search when omitted. */
   asins?: Partial<Record<StorefrontCode, string>>;
   searchQuery: Record<Locale, string>;
   bundleSlugs?: string[];
 }
 
 export const PRODUCTS: Product[] = [
-  // ================= UNDER 15 =================
+  // ================= 1. SLOW TECH & DUMBPHONES =================
   {
-    slug: "magnetic-cable-organizer-clips",
+    slug: "nokia-2660-flip-dumbphone",
     title: {
-      fr: "Clips Magnétiques Range-Câbles Bureau",
-      en: "Magnetic Desk Cable Organizer Set",
+      fr: "Nokia 2660 Flip — Téléphone à Clapet 4G (Dumbphone)",
+      en: "Nokia 2660 Flip 4G Feature Phone (Dumbphone)",
     },
     tagline: {
-      fr: "Fini les câbles qui tombent derrière le bureau",
-      en: "Stop charging cords from slipping behind your desk",
+      fr: "Appels, SMS, réveil. Et rien d'autre — volontairement.",
+      en: "Calls, texts, alarm. Nothing else — by design.",
     },
     pitch: {
-      fr: "Un pack de 6 attaches aimantées discrètes qui tiennent USB-C, Lightning et câbles de souris exactement à portée de main.",
-      en: "A sleek 6-pack of magnetic desk anchors that snap USB-C, Lightning, and mouse cables neatly in place.",
+      fr: "Le téléphone à clapet emblématique du minimalisme numérique : vraies touches tactiles, autonomie de plusieurs jours et 4G claire pour couper avec le scroll infini le soir et le week-end.",
+      en: "The flagship flip phone of digital minimalism: tactile physical buttons, multi-day battery life, and crisp 4G voice calls without social feeds.",
     },
     whyWePicked: {
       fr: [
-        "Cadeau Secret Santa utile que tout le monde garde vraiment",
-        "Adhésif acrylique sans trace sur bois, verre ou métal",
-        "Note moyenne supérieure à 4,6/5 sur Amazon",
+        "Pièce phare du mouvement dumbphone & week-ends déconnectés",
+        "Fermer le clapet met physiquement fin à la conversation",
+        "Batterie longue durée et recharge simple",
       ],
       en: [
-        "Practical Secret Santa gift people actually use daily",
-        "Residue-free adhesive works on wood, glass, or metal",
-        "Consistently top-rated desk upgrade under $15",
+        "Poster child of the modern dumbphone movement",
+        "Tactile flip-shut gesture ends calls decisively",
+        "Days of standby without notification anxiety",
       ],
     },
-    category: "tech",
-    recipients: ["him", "her", "coworker"],
+    category: "slowtech",
+    recipients: ["minimalist", "gift"],
+    budgetTier: 100,
+    prices: { EUR: 69.99, USD: 79.99, GBP: 64.99, CAD: 99.99 },
+    listPrices: { EUR: 79.99, USD: 89.99, GBP: 74.99, CAD: 114.99 },
+    dealPercent: 13,
+    isDeal: true,
+    isNew: true,
+    isFavorite: true,
+    rating: 4.5,
+    reviewsLabel: "4.5 ★ (3,800+)",
+    badgeEmoji: "📱",
+    imageUrl: "https://api.openverse.org/v1/images/db215eb9-a1b3-4b7d-a4f4-5c2a41e7aa2b/thumb/",
+    searchQuery: { fr: "nokia 2660 flip 4g telephone clapet", en: "nokia 2660 flip 4g unlocked" },
+    bundleSlugs: ["wooden-silent-analog-alarm-clock", "offline-hifi-mp3-music-player"],
+  },
+  {
+    slug: "nokia-3210-4g-dumbphone",
+    title: {
+      fr: "Nokia 3210 4G (Réédition) — Le Classique Déconnecté USB-C",
+      en: "Nokia 3210 4G Reissue — Classic USB-C Dumbphone",
+    },
+    tagline: {
+      fr: "L'icône de 1999 rééditée en 4G et USB-C, zéro réseau social",
+      en: "The 1999 icon rebuilt with 4G & USB-C, zero social apps",
+    },
+    pitch: {
+      fr: "Format monobloc ultra compact qui tient au creux de la main, port USB-C universel, Bluetooth pour écouteurs et autonomie de plusieurs jours loin des algorithmes.",
+      en: "Pocket-sized candybar silhouette updated with USB-C charging, Bluetooth audio, and multi-day battery life free from algorithmic feeds.",
+    },
+    whyWePicked: {
+      fr: [
+        "Port USB-C : utilise le même câble que votre ordinateur",
+        "Format indestructible idéal pour concerts, randonnées et vacances",
+        "Design rétro sobre plébiscité par les 18–35 ans",
+      ],
+      en: [
+        "Modern USB-C port shares your standard laptop cable",
+        "Ideal companion for travel, hikes, and offline weekends",
+        "Timeless industrial design without app clutter",
+      ],
+    },
+    category: "slowtech",
+    recipients: ["minimalist", "analoglover", "gift"],
+    budgetTier: 100,
+    prices: { EUR: 74.99, USD: 84.99, GBP: 69.99, CAD: 109.99 },
+    isNew: true,
+    rating: 4.4,
+    reviewsLabel: "4.4 ★ (1,900+)",
+    badgeEmoji: "📟",
+    imageUrl: "https://api.openverse.org/v1/images/103f08f9-6f0e-44b2-968d-2f2962169df6/thumb/",
+    searchQuery: { fr: "nokia 3210 4g usb c", en: "nokia 3210 4g phone" },
+    bundleSlugs: ["casio-retro-minimalist-watch", "offline-hifi-mp3-music-player"],
+  },
+  {
+    slug: "kindle-paperwhite-e-reader",
+    title: {
+      fr: "Kindle Paperwhite — Liseuse E-Ink 300 ppp Lumière Chaude",
+      en: "Kindle Paperwhite — 300 ppi Warm-Light E-Ink Reader",
+    },
+    tagline: {
+      fr: "Le confort du papier mat, sans reflets ni notifications",
+      en: "Matte paper-like ink with warm light and zero notifications",
+    },
+    pitch: {
+      fr: "Écran E-Ink haute définition 300 ppp à température ambrée réglable, étanchéité IPX8 et jusqu'à 10 semaines d'autonomie : l'outil ultime pour remplacer le scroll du soir par la lecture.",
+      en: "Crisp 300 ppi glare-free E-Ink display with adjustable warm amber tone, IPX8 waterproofing, and up to 10 weeks of battery life.",
+    },
+    whyWePicked: {
+      fr: [
+        "Zéro notification, zéro navigateur distrayant : pure lecture",
+        "Éclairage chaud ambré respectueux de la mélatonine le soir",
+        "Se lit en plein soleil comme sur une vraie feuille de papier",
+      ],
+      en: [
+        "Single-purpose device built strictly for deep reading",
+        "Warm amber front-light protects evening sleep quality",
+        "Reads effortlessly in direct sunlight like real paper",
+      ],
+    },
+    category: "slowtech",
+    recipients: ["minimalist", "gift"],
+    budgetTier: 300,
+    prices: { EUR: 169.99, USD: 159.99, GBP: 159.99, CAD: 209.99 },
+    isFavorite: true,
+    rating: 4.7,
+    reviewsLabel: "4.7 ★ (42,000+)",
+    badgeEmoji: "📖",
+    imageUrl: "https://api.openverse.org/v1/images/46695ad2-7387-4e10-b811-dec4140ea2b1/thumb/",
+    searchQuery: { fr: "kindle paperwhite liseuse", en: "kindle paperwhite e-reader" },
+    bundleSlugs: ["wooden-silent-analog-alarm-clock", "wax-sealed-soy-candle-amber-jar"],
+  },
+  {
+    slug: "wooden-silent-analog-alarm-clock",
+    title: {
+      fr: "Réveil Analogique Rond en Bois Massif (Silencieux Sans Tic-Tac)",
+      en: "Solid Oak Silent Sweep Analog Bedside Alarm Clock",
+    },
+    tagline: {
+      fr: "L'objet de chevet qui permet de bannir le téléphone de la chambre",
+      en: "The warm wooden bedside piece that banishes phones from the bedroom",
+    },
+    pitch: {
+      fr: "Taillé dans du bois naturel de hêtre/chêne avec mouvement à balayage continu 100 % silencieux et rétroéclairage chaud par simple pression sur le dessus.",
+      en: "Carved natural beech & oak casing with a completely silent non-ticking sweep movement and soft warm backlight button on top.",
+    },
+    whyWePicked: {
+      fr: [
+        "Pièce maîtresse de notre dossier visuel « L'Art de la Déconnexion »",
+        "Aucun tic-tac mécanique : silence absolu toute la nuit",
+        "Esthétique scandinave intemporelle à moins de 25 €",
+      ],
+      en: [
+        "Signature bedside object featured in our Digital Detox visual dossier",
+        "Zero audible ticking for light sleepers",
+        "Warm Scandinavian wood aesthetic under $25",
+      ],
+    },
+    category: "slowtech",
+    recipients: ["minimalist", "analoglover", "gift"],
+    budgetTier: 25,
+    prices: { EUR: 22.99, USD: 24.99, GBP: 19.99, CAD: 31.99 },
+    isNew: true,
+    isFavorite: true,
+    rating: 4.6,
+    reviewsLabel: "4.6 ★ (5,200+)",
+    badgeEmoji: "🕰️",
+    imageUrl: "/editorial/clock-oak.svg",
+    searchQuery: {
+      fr: "reveil analogique bois massif silencieux sans tic tac",
+      en: "solid wood analog alarm clock silent non ticking",
+    },
+    bundleSlugs: ["rechargeable-clip-book-reading-light", "phone-lock-box-digital-detox"],
+  },
+  {
+    slug: "rechargeable-clip-book-reading-light",
+    title: {
+      fr: "Lampe de Lecture Pince Ambrée Anti-Lumière Bleue USB-C",
+      en: "Amber Blue-Light-Free Clip-On Reading Lamp (USB-C)",
+    },
+    tagline: {
+      fr: "Éclairage ambré 1800K doux pour lire sur papier le soir",
+      en: "Warm 1800K amber beam for late-night paperback rituals",
+    },
+    pitch: {
+      fr: "Trois températures chaudes dont un mode ambre 1800K sans spectre bleu, col orientable souple, autonomie de 80 h en USB-C et pince plume qui marque la page sans la froisser.",
+      en: "Three warm tones including a sleep-safe 1800K amber filter, 80-hour USB-C battery, and a featherweight clip for hardcover and paperback books.",
+    },
+    whyWePicked: {
+      fr: [
+        "Indispensable du rituel lecture du soir (présent dans notre scène Déconnexion)",
+        "Mode ambre 1800K qui préserve l'endormissement naturel",
+        "44 000+ avis positifs pour moins de 15 €",
+      ],
+      en: [
+        "Essential evening reading companion featured in our Detox studio scene",
+        "True 1800K amber spectrum avoids sleep-disrupting blue light",
+        "44,000+ five-star reviews under $15",
+      ],
+    },
+    category: "slowtech",
+    recipients: ["minimalist", "gift"],
+    budgetTier: 15,
+    prices: { EUR: 12.99, USD: 13.99, GBP: 11.99, CAD: 17.99 },
+    isFavorite: true,
+    rating: 4.8,
+    reviewsLabel: "4.8 ★ (44,000+)",
+    badgeEmoji: "🕯️",
+    imageUrl: "https://api.openverse.org/v1/images/0415e2ee-aab0-4b8d-9707-55f5544f897c/thumb/",
+    asins: { FR: "B0FW4G86L7" },
+    searchQuery: {
+      fr: "lampe de lecture pince livre rechargeable ambre",
+      en: "amber clip on book reading light usb c rechargeable",
+    },
+    bundleSlugs: ["wooden-silent-analog-alarm-clock", "milk-frother-handheld-usb"],
+  },
+  {
+    slug: "phone-lock-box-digital-detox",
+    title: {
+      fr: "Boîte Verrouillable à Minuteur Anti-Smartphone (Digital Detox)",
+      en: "Timed Smartphone Lock Box for Deep Work & Evenings",
+    },
+    tagline: {
+      fr: "Verrouillez votre téléphone de 30 min à 12 h pour retrouver votre calme",
+      en: "Physically lock away scroll habits from 30 minutes to 12 hours",
+    },
+    pitch: {
+      fr: "Boîtier opaque épuré à minuterie électronique USB-C : laisse passer les appels urgents mais rend physiquement impossible l'ouverture compulsive d'Instagram ou TikTok.",
+      en: "Opaque minimalist lock box with USB-C timer: allows emergency calls through a small slot while physically preventing mindless app checking.",
+    },
+    whyWePicked: {
+      fr: [
+        "Remplace la volonté épuisée du soir par une barrière physique simple",
+        "Autonomie de plusieurs semaines sur une charge USB-C",
+        "Redonne instantanément 2 heures de lecture ou de création par jour",
+      ],
+      en: [
+        "Replaces willpower fatigue with a clean physical boundary",
+        "Weeks of battery life from a single USB-C charge",
+        "Reclaims 2+ hours of evening reading or maker time daily",
+      ],
+    },
+    category: "slowtech",
+    recipients: ["minimalist", "creator", "gift"],
+    budgetTier: 50,
+    prices: { EUR: 34.99, USD: 36.99, GBP: 29.99, CAD: 48.99 },
+    isNew: true,
+    isFavorite: true,
+    rating: 4.6,
+    reviewsLabel: "4.6 ★ (4,100+)",
+    badgeEmoji: "📵",
+    imageUrl: "https://api.openverse.org/v1/images/9ed1e59b-2370-42da-bd3b-209bc542079b/thumb/",
+    searchQuery: {
+      fr: "boite verrouillable telephone minuteur digital detox",
+      en: "timed phone lock box digital detox",
+    },
+    bundleSlugs: ["visual-pomodoro-desk-timer", "wooden-silent-analog-alarm-clock"],
+  },
+  {
+    slug: "visual-pomodoro-desk-timer",
+    title: {
+      fr: "Minuteur Visuel Silencieux Pomodoro de Bureau",
+      en: "Silent Visual Analog Pomodoro Focus Timer",
+    },
+    tagline: {
+      fr: "Mesurez vos sessions de concentration sans allumer un écran",
+      en: "Track 25-minute deep work sprints without touching a phone",
+    },
+    pitch: {
+      fr: "Cadran mécanique/quartz silencieux à disque coloré qui diminue visuellement au fil des minutes : l'outil d'atelier et de bureau inspiré du design industriel allemand.",
+      en: "Zero-tick visual countdown dial that shows remaining focus time at a glance—inspired by classic Braun studio timers.",
+    },
+    whyWePicked: {
+      fr: [
+        "Évite le piège classique de regarder l'heure sur son smartphone",
+        "Fonctionnement silencieux sans tic-tac en bureau calme",
+        "Idéal pour blocs d'écriture, code ou étude de 45 minutes",
+      ],
+      en: [
+        "Eliminates the trap of picking up your phone to set a timer",
+        "Silent operation suited for quiet studios and libraries",
+        "Tactile dial twist starts a focus block in one second",
+      ],
+    },
+    category: "slowtech",
+    recipients: ["minimalist", "creator", "gift"],
+    budgetTier: 25,
+    prices: { EUR: 16.99, USD: 17.99, GBP: 15.99, CAD: 22.99 },
+    rating: 4.7,
+    reviewsLabel: "4.7 ★ (12,800+)",
+    badgeEmoji: "⏱️",
+    imageUrl: "https://api.openverse.org/v1/images/1f497711-c2dc-452b-be60-adcd4ada8ab1/thumb/",
+    searchQuery: {
+      fr: "minuteur visuel silencieux pomodoro bureau",
+      en: "silent visual countdown timer pomodoro desk",
+    },
+    bundleSlugs: ["phone-lock-box-digital-detox", "wool-felt-desk-mat"],
+  },
+  {
+    slug: "casio-retro-minimalist-watch",
+    title: {
+      fr: "Montre Digitale Rétro Ultra-Plate Casio F-91W / Acier",
+      en: "Casio Ultra-Thin Retro Digital Minimalist Watch",
+    },
+    tagline: {
+      fr: "21 grammes au poignet pour ne plus sortir son téléphone 80 fois par jour",
+      en: "21 grams on your wrist so you stop checking your phone for the time",
+    },
+    pitch: {
+      fr: "Icône absolue du design fonctionnel depuis 1989 : heure, chronomètre, alarme quotidienne et pile de 7 ans dans un boîtier ultra fin qu'on oublie au poignet.",
+      en: "Functional industrial design icon since 1989: time, stopwatch, daily alarm, and a 7-year battery in a featherweight case.",
+    },
+    whyWePicked: {
+      fr: [
+        "Premier réflexe slow tech : regarder son poignet plutôt qu'un écran verrouillé",
+        "Pile de 7 ans — aucune recharge quotidienne comme une smartwatch",
+        "Classique intemporel à moins de 20 €",
+      ],
+      en: [
+        "Rule #1 of slow tech: check your wrist, not a lock screen",
+        "7-year battery means zero nightly charging cables",
+        "Undisputed design classic under $20",
+      ],
+    },
+    category: "slowtech",
+    recipients: ["minimalist", "analoglover", "gift"],
+    budgetTier: 25,
+    prices: { EUR: 19.9, USD: 19.95, GBP: 16.99, CAD: 26.99 },
+    isFavorite: true,
+    rating: 4.8,
+    reviewsLabel: "4.8 ★ (68,000+)",
+    badgeEmoji: "⌚",
+    imageUrl: "/editorial/watch-retro.svg",
+    searchQuery: {
+      fr: "montre casio f91w digitale retro",
+      en: "casio f91w classic digital watch",
+    },
+    bundleSlugs: ["nokia-3210-4g-dumbphone", "wooden-silent-analog-alarm-clock"],
+  },
+
+  // ================= 2. IMPRESSION 3D & MAKERS =================
+  {
+    slug: "bambu-lab-a1-mini-3d-printer",
+    title: {
+      fr: "Bambu Lab A1 Mini — Imprimante 3D Compacte Auto-Calibrée",
+      en: "Bambu Lab A1 Mini — Auto-Calibrating Compact 3D Printer",
+    },
+    tagline: {
+      fr: "Déballez, branchez et imprimez votre premier objet design en 20 minutes",
+      en: "Unbox, plug in, and print studio-grade objects within 20 minutes",
+    },
+    pitch: {
+      fr: "L'imprimante 3D qui a démocratisé la création domestique : nivellement Z automatique, compensation active des vibrations, silence remarquable (< 48 dB) et catalogue MakerWorld gratuit.",
+      en: "The compact printer that made home fabrication effortless: full auto-calibration, active motor noise cancelling (<48 dB), and one-tap printing.",
+    },
+    whyWePicked: {
+      fr: [
+        "Star de notre dossier visuel « Impression 3D Débutant »",
+        "Zéro réglage manuel du plateau : idéale même sans bagage technique",
+        "Parfaite pour imprimer vases en PLA mat, rangements bureau et pièces sur mesure",
+      ],
+      en: [
+        "Centerpiece of our Beginner 3D Printing visual dossier",
+        "Zero manual bed-leveling—works reliably out of the box",
+        "Prints architectural matte vases, desk organizers, and custom parts",
+      ],
+    },
+    category: "maker3d",
+    recipients: ["maker", "creator", "gift"],
+    budgetTier: 300,
+    prices: { EUR: 199.0, USD: 219.0, GBP: 189.0, CAD: 279.0 },
+    isDailyPick: true,
+    isNew: true,
+    isFavorite: true,
+    rating: 4.8,
+    reviewsLabel: "4.8 ★ (3,100+)",
+    badgeEmoji: "🖨️",
+    imageUrl: "https://api.openverse.org/v1/images/b110a181-6d0a-43d0-9df1-61b9691bfa6b/thumb/",
+    searchQuery: { fr: "bambu lab a1 mini imprimante 3d", en: "bambu lab a1 mini 3d printer" },
+    bundleSlugs: [
+      "pla-matte-filament-pack-3d-print",
+      "digital-caliper-stainless-150mm",
+      "deburring-tool-3d-print-finishing-kit",
+    ],
+  },
+  {
+    slug: "creality-ender-3-v3-se-3d-printer",
+    title: {
+      fr: "Creality Ender 3 V3 SE — Imprimante 3D Grand Plateau Accessible",
+      en: "Creality Ender 3 V3 SE — Auto-Leveling Starter 3D Printer",
+    },
+    tagline: {
+      fr: "Volume 220×220×250 mm, extrudeur direct et nivellement CR-Touch",
+      en: "220×220×250mm build volume with Sprite direct extruder & CR-Touch",
+    },
+    pitch: {
+      fr: "Assemblage en 3 étapes rapides, double axe Z stable et extrudeur direct Sprite capable d'imprimer PLA, PETG et TPU souple pour tous les projets d'atelier à petit budget.",
+      en: "20-minute assembly, dual Z-axis stability, and a Sprite direct-drive extruder ready for PLA, PETG, and flexible TPU.",
+    },
+    whyWePicked: {
+      fr: [
+        "Grand volume d'impression sous la barre des 185 €",
+        "Extrudeur Direct Drive compatible avec les filaments souples TPU",
+        "Immense communauté open-source de tutoriels et pièces",
+      ],
+      en: [
+        "Generous 220mm build plate under $200",
+        "Direct-drive extruder handles flexible TPU cleanly",
+        "Backed by the largest maker community worldwide",
+      ],
+    },
+    category: "maker3d",
+    recipients: ["maker", "gift"],
+    budgetTier: 300,
+    prices: { EUR: 179.0, USD: 199.0, GBP: 169.0, CAD: 259.0 },
+    listPrices: { EUR: 219.0, USD: 229.0, GBP: 199.0, CAD: 299.0 },
+    dealPercent: 18,
+    isDeal: true,
+    rating: 4.5,
+    reviewsLabel: "4.5 ★ (4,600+)",
+    badgeEmoji: "🛠️",
+    imageUrl: "https://api.openverse.org/v1/images/b4bc61a2-9150-4de3-8356-b588facd9cdf/thumb/",
+    searchQuery: { fr: "creality ender 3 v3 se imprimante 3d", en: "creality ender 3 v3 se" },
+    bundleSlugs: ["pla-matte-filament-pack-3d-print", "filament-dryer-box-3d-printing"],
+  },
+  {
+    slug: "pla-matte-filament-pack-3d-print",
+    title: {
+      fr: "Bobine Filament PLA Mat 1,75 mm (Terracotta, Sauge ou Crème)",
+      en: "Architectural Matte PLA 1.75mm Filament (Terracotta, Sage & Sand)",
+    },
+    tagline: {
+      fr: "Texture minérale mate qui masque les stries d'impression 3D",
+      en: "Velvety ceramic-like matte finish that hides layer lines",
+    },
+    pitch: {
+      fr: "Formulation PLA mat sur bobine carton recyclable (±0,02 mm) : donne aux vases, pots, lampes et boîtes imprimés en 3D l'aspect d'objets en grès ou céramique d'atelier.",
+      en: "Precision-wound matte PLA (±0.02mm) on eco cardboard spools—gives 3D-printed vases, lamps, and trays a stoneware ceramic feel.",
+    },
+    whyWePicked: {
+      fr: [
+        "Exactement les bobines terracotta, sauge et ivoire de notre scène 3D",
+        "Fini le rendu « plastique brillant » : aspect mat architectural",
+        "Compatible Bambu Lab (AMS Lite), Creality, Prusa et Elegoo",
+      ],
+      en: [
+        "Exact terracotta, olive sage & cream tones from our 3D studio visual",
+        "Eliminates shiny toy-plastic glare in favor of matte texture",
+        "Works seamlessly across Bambu Lab, Creality, Prusa & Elegoo",
+      ],
+    },
+    category: "maker3d",
+    recipients: ["maker", "creator", "gift"],
+    budgetTier: 25,
+    prices: { EUR: 21.99, USD: 22.99, GBP: 19.99, CAD: 29.99 },
+    isNew: true,
+    isFavorite: true,
+    rating: 4.7,
+    reviewsLabel: "4.7 ★ (14,500+)",
+    badgeEmoji: "🧵",
+    imageUrl: "https://api.openverse.org/v1/images/537bece1-f5fc-4f3c-a68d-669e1178c780/thumb/",
+    searchQuery: {
+      fr: "filament pla mat terracotta beige sauge 1.75mm",
+      en: "matte pla filament 1.75mm terracotta muted earth tones",
+    },
+    bundleSlugs: ["filament-dryer-box-3d-printing", "deburring-tool-3d-print-finishing-kit"],
+  },
+  {
+    slug: "filament-dryer-box-3d-printing",
+    title: {
+      fr: "Sécheur de Filament 3D Régulé avec Hygromètre Numérique",
+      en: "Active 3D Filament Dryer Box with Live Hygrometer",
+    },
+    tagline: {
+      fr: "Supprime l'humidité des bobines pour des états de surface nets",
+      en: "Eliminates moisture stringing for crisp, repeatable 3D prints",
+    },
+    pitch: {
+      fr: "Chambre chauffante 360° réglable de 40 °C à 70 °C avec rouleaux fluides permettant d'alimenter directement l'imprimante pendant que la bobine reste au sec.",
+      en: "360-degree regulated chamber (40°C–70°C) with internal rollers so you can print directly from a dry spool.",
+    },
+    whyWePicked: {
+      fr: [
+        "Résout 80 % des défauts de surface (fils d'ange, bulles, sous-extrusion)",
+        "Indispensable pour le PETG, le TPU et le PLA mat stocké à l'air libre",
+        "Excellent cadeau technique sous 50 € pour tout possesseur d'imprimante 3D",
+      ],
+      en: [
+        "Fixes the #1 hidden culprit behind stringy, brittle 3D prints",
+        "Essential for PETG, TPU, and open-air matte PLA spools",
+        "High-impact workshop upgrade under $50",
+      ],
+    },
+    category: "maker3d",
+    recipients: ["maker"],
+    budgetTier: 50,
+    prices: { EUR: 44.99, USD: 46.99, GBP: 39.99, CAD: 59.99 },
+    listPrices: { EUR: 54.99, USD: 56.99, GBP: 49.99, CAD: 72.99 },
+    dealPercent: 18,
+    isDeal: true,
+    rating: 4.6,
+    reviewsLabel: "4.6 ★ (5,400+)",
+    badgeEmoji: "🔥",
+    imageUrl: "https://api.openverse.org/v1/images/3adb2651-3ce1-4ff1-8302-208ebc413910/thumb/",
+    searchQuery: {
+      fr: "secheur filament imprimante 3d sunlu s2",
+      en: "3d printer filament dryer box sunlu",
+    },
+    bundleSlugs: ["pla-matte-filament-pack-3d-print", "digital-caliper-stainless-150mm"],
+  },
+  {
+    slug: "digital-caliper-stainless-150mm",
+    title: {
+      fr: "Pied à Coulisse Numérique Acier Inox 150 mm (Précision 0,01 mm)",
+      en: "150mm Stainless Steel Digital Vernier Caliper (0.01mm)",
+    },
+    tagline: {
+      fr: "Mesurez n'importe quelle pièce cassée et modélisez son remplacement en 3D",
+      en: "Measure real-world objects to 0.01mm for functional 3D CAD parts",
+    },
+    pitch: {
+      fr: "Corps en acier inoxydable trempé à glissement fluide, mesures internes/externes/profondeur instantanées en millimètres : l'outil qui transforme une imprimante 3D en machine à réparer la maison.",
+      en: "Hardened stainless steel slide with instant mm/inch readout for inside, outside, and depth measurements.",
+    },
+    whyWePicked: {
+      fr: [
+        "Posé au premier plan de notre scène d'atelier « Impression 3D Débutant »",
+        "Permet de concevoir supports sur mesure, caches et pièces de réparation",
+        "Acier inoxydable durable livré dans son coffret rigide",
+      ],
+      en: [
+        "Featured right on the oak workbench in our 3D Printing visual",
+        "Unlocks functional household repairs and custom-fit desk mounts",
+        "Solid stainless build vs flimsy plastic calipers",
+      ],
+    },
+    category: "maker3d",
+    recipients: ["maker", "creator"],
+    budgetTier: 25,
+    prices: { EUR: 23.99, USD: 24.99, GBP: 21.99, CAD: 32.99 },
+    isNew: true,
+    isFavorite: true,
+    rating: 4.7,
+    reviewsLabel: "4.7 ★ (16,200+)",
+    badgeEmoji: "📐",
+    imageUrl: "/editorial/caliper-3d.svg",
+    searchQuery: {
+      fr: "pied a coulisse numerique acier inoxydable 150mm",
+      en: "stainless steel digital caliper 150mm 6 inch",
+    },
+    bundleSlugs: ["deburring-tool-3d-print-finishing-kit", "pla-matte-filament-pack-3d-print"],
+  },
+  {
+    slug: "deburring-tool-3d-print-finishing-kit",
+    title: {
+      fr: "Kit Finition Impression 3D : Ébavureur Rotatif, Spatule & Pinces",
+      en: "3D Print Finishing Tool Kit: Rotary Deburrer, Scraper & Tweezers",
+    },
+    tagline: {
+      fr: "Des bords nets d'atelier en un passage après décollement du plateau",
+      en: "Clean brims, supports, and sharp edges in one smooth pass",
+    },
+    pitch: {
+      fr: "Manche aluminium avec lames rotatives en acier rapide HSS, pince coupante affleurante et brucelles de précision pour retirer jupes (brims) et supports sans marquer le PLA.",
+      en: "Anodized handle with swivel HSS steel blades, flush cutters, and precision tweezers for clean support and brim removal.",
+    },
+    whyWePicked: {
+      fr: [
+        "Le pot d'outils de finition visible à droite de notre visuel 3D",
+        "Indispensable dès la première bobine pour des finitions propres",
+        "Petit prix sous 15 € idéal pour compléter un kit débutant",
+      ],
+      en: [
+        "The exact finishing tool set seen on our 3D studio desk",
+        "Essential from day one for clean brims and support interfaces",
+        "Affordable under-$15 add-on for any maker",
+      ],
+    },
+    category: "maker3d",
+    recipients: ["maker", "gift"],
+    budgetTier: 15,
+    prices: { EUR: 13.99, USD: 14.99, GBP: 12.99, CAD: 18.99 },
+    isNew: true,
+    rating: 4.7,
+    reviewsLabel: "4.7 ★ (7,800+)",
+    badgeEmoji: "✂️",
+    imageUrl: "/editorial/tools-3d.svg",
+    searchQuery: {
+      fr: "kit outils finition impression 3d ebavureur pince spatule",
+      en: "3d printer tool kit deburring tool flush cutters",
+    },
+    bundleSlugs: ["pla-matte-filament-pack-3d-print", "digital-caliper-stainless-150mm"],
+  },
+  {
+    slug: "lego-creator-3in1-space-astronaut",
+    title: {
+      fr: "Maquette Modulaire Espace 3-en-1 LEGO Creator (647 pièces)",
+      en: "LEGO Creator 3-in-1 Space Astronaut Modular Set (647 pcs)",
+    },
+    tagline: {
+      fr: "Construction manuelle méditative + pièce sculpturale d'étagère",
+      en: "Screen-free meditative build that doubles as studio shelf sculpture",
+    },
+    pitch: {
+      fr: "647 pièces à assembler un dimanche après-midi sans écran pour former un astronaute articulé à visière dorée (ou un jet spatial) sur socle d'exposition noir.",
+      en: "647 tactile bricks that build into a display-grade golden-visor astronaut, space dog, or sleek viper jet.",
+    },
+    whyWePicked: {
+      fr: [
+        "Pause créative 100 % manuelle appréciée autant des adultes que des ados",
+        "Trois modèles officiels reconstructibles dans une seule boîte",
+        "Superbe présence visuelle sur une bibliothèque d'atelier",
+      ],
+      en: [
+        "Calming hands-on Sunday build away from screens",
+        "Three distinct display models in a single box",
+        "Clean sculptural presence on studio shelves",
+      ],
+    },
+    category: "maker3d",
+    recipients: ["maker", "minimalist", "gift"],
+    budgetTier: 50,
+    prices: { EUR: 44.99, USD: 47.99, GBP: 39.99, CAD: 59.99 },
+    listPrices: { EUR: 49.99, USD: 54.99, GBP: 44.99, CAD: 69.99 },
+    dealPercent: 10,
+    isFavorite: true,
+    rating: 4.9,
+    reviewsLabel: "4.9 ★ (5,800+)",
+    badgeEmoji: "🚀",
+    imageUrl: "https://api.openverse.org/v1/images/1463548f-09ae-4648-b68f-70ce06969c65/thumb/",
+    asins: { FR: "B0CFW2SH2H" },
+    searchQuery: {
+      fr: "lego creator 3 en 1 astronaute espace 31152",
+      en: "lego creator 3 in 1 space astronaut 31152",
+    },
+  },
+
+  // ================= 3. SETUP IA & BUREAU =================
+  {
+    slug: "studio-usb-microphone-ai-voice",
+    title: {
+      fr: "Micro Dynamique USB-C Studio (Dictée IA, Visio & Voix Off)",
+      en: "Dynamic USB-C Studio Microphone for AI Voice & Calls",
+    },
+    tagline: {
+      fr: "Dictez vos prompts complexes 3× plus vite qu'au clavier",
+      en: "Speak detailed AI prompts & specs 3× faster than typing",
+    },
+    pitch: {
+      fr: "Capsule cardioïde mate qui isole la voix du bruit ambiant, connexion directe USB-C (et XLR évolutif), bouton mute silencieux : l'outil central des workflows vocaux IA en 2026.",
+      en: "Matte-black dynamic capsule rejects room echo, plugs straight in via USB-C, and makes voice-first AI workflows effortless.",
+    },
+    whyWePicked: {
+      fr: [
+        "Pièce gauche emblématique de notre scène « Setup IA & Productivité »",
+        "Parler à Wispr/ChatGPT/Claude/Gemini double la vitesse de rédaction",
+        "Rendu vocal radiophonique en réunion sans interface audio complexe",
+      ],
+      en: [
+        "Featured on the left boom in our AI Productivity Desk studio visual",
+        "Voice-prompting AI agents dramatically speeds up drafting & specs",
+        "Broadcast-warm voice on calls with plug-and-play USB-C",
+      ],
+    },
+    category: "aidesk",
+    recipients: ["creator", "gift"],
+    budgetTier: 100,
+    prices: { EUR: 59.99, USD: 64.99, GBP: 54.99, CAD: 84.99 },
+    isNew: true,
+    isFavorite: true,
+    rating: 4.8,
+    reviewsLabel: "4.8 ★ (24,000+)",
+    badgeEmoji: "🎙️",
+    imageUrl: "https://api.openverse.org/v1/images/5710b169-67b9-41da-b9c8-e7eb8b1ec863/thumb/",
+    searchQuery: {
+      fr: "micro dynamique usb c noir mat podcast fifine",
+      en: "matte black dynamic usb c studio microphone fifine",
+    },
+    bundleSlugs: ["programmable-macro-pad-ai-shortcuts", "led-monitor-light-bar"],
+  },
+  {
+    slug: "programmable-macro-pad-ai-shortcuts",
+    title: {
+      fr: "Pavé Macro Mécanique Programmable + Molette (Raccourcis IA)",
+      en: "Programmable Mechanical Macro Pad + Rotary Knob",
+    },
+    tagline: {
+      fr: "Déclenchez dictée vocale, captures, prompts et automations en 1 touche",
+      en: "Fire voice dictation, screenshots & AI workflows with one physical key",
+    },
+    pitch: {
+      fr: "Pavé compact à switchs mécaniques hot-swap et molette aluminium crantée : assignez une touche physique dédiée au push-to-talk IA, au résumé d'écran, à Figma ou au montage.",
+      en: "Tactile hot-swap macro pad with aluminum rotary encoder—map dedicated physical keys to push-to-talk dictation, Raycast, Notion, or timeline cuts.",
+    },
+    whyWePicked: {
+      fr: [
+        "Posé à droite du MacBook dans notre scène « Setup IA & Productivité »",
+        "Ancre les raccourcis logiciels dans une mémoire musculaire physique",
+        "Superbe objet mécanique compact sous 50 €",
+      ],
+      en: [
+        "Positioned right beside the laptop stand in our AI Desk visual",
+        "Turns multi-key shortcuts into instant physical muscle memory",
+        "Tactile desk companion under $50",
+      ],
+    },
+    category: "aidesk",
+    recipients: ["creator", "maker"],
+    budgetTier: 50,
+    prices: { EUR: 34.99, USD: 36.99, GBP: 31.99, CAD: 47.99 },
+    isNew: true,
+    isFavorite: true,
+    rating: 4.6,
+    reviewsLabel: "4.6 ★ (3,200+)",
+    badgeEmoji: "🎛️",
+    imageUrl: "https://api.openverse.org/v1/images/e1246fe4-27aa-435f-a0b5-aa08481c3b38/thumb/",
+    searchQuery: {
+      fr: "mini clavier macro programmable molette mecanique usb c",
+      en: "programmable mechanical macro pad knob usb c",
+    },
+    bundleSlugs: ["mechanical-keyboard-wireless-75", "studio-usb-microphone-ai-voice"],
+  },
+  {
+    slug: "mechanical-keyboard-wireless-75",
+    title: {
+      fr: "Clavier Mécanique Compact 75 % Sans Fil (Touches PBT Anthracite)",
+      en: "75% Wireless Gasket Mechanical Keyboard (Charcoal & Terracotta PBT)",
+    },
+    tagline: {
+      fr: "Acoustique feutrée de studio, Bluetooth multi-appareils Mac & PC",
+      en: "Muted studio acoustics with tri-mode wireless for Mac & Windows",
+    },
+    pitch: {
+      fr: "Montage « gasket » amorti par mousse acoustique multicouche, touches PBT mates antireflet avec accents terracotta/orange et bascule instantanée entre 3 appareils.",
+      en: "Gasket-mounted plate with layered sound-dampening foam, matte charcoal & terracotta PBT keycaps, and 3-device wireless switching.",
+    },
+    whyWePicked: {
+      fr: [
+        "Le clavier 75 % anthracite & terracotta au centre de notre visuel IA",
+        "Frappe sourde et douce (« thocky ») non fatigante sur 8 heures",
+        "Format 75 % qui garde les flèches tout en libérant l'espace souris",
+      ],
+      en: [
+        "Matches the exact charcoal & terracotta 75% board in our AI Desk scene",
+        "Warm muted typing sound without metallic ping",
+        "Compact 75% footprint keeps arrow keys while freeing desk space",
+      ],
+    },
+    category: "aidesk",
+    recipients: ["creator", "maker", "gift"],
+    budgetTier: 150,
+    prices: { EUR: 109.99, USD: 114.99, GBP: 99.99, CAD: 149.99 },
+    listPrices: { EUR: 139.99, USD: 149.99, GBP: 124.99, CAD: 179.99 },
+    dealPercent: 21,
+    isDeal: true,
+    isFavorite: true,
+    rating: 4.8,
+    reviewsLabel: "4.8 ★ (3,400+)",
+    badgeEmoji: "⌨️",
+    imageUrl: "https://api.openverse.org/v1/images/544eccf4-565a-4937-9a6c-dd3bb48ef027/thumb/",
+    searchQuery: {
+      fr: "clavier mecanique 75 sans fil keychron k2 pro noir orange",
+      en: "75 percent wireless mechanical keyboard charcoal orange pbt",
+    },
+    bundleSlugs: ["wool-felt-desk-mat", "led-monitor-light-bar"],
+  },
+  {
+    slug: "led-monitor-light-bar",
+    title: {
+      fr: "Barre Lumineuse Écran LED Asymétrique Sans Reflet",
+      en: "Asymmetric Glare-Free LED Monitor Light Bar",
+    },
+    tagline: {
+      fr: "Baigne le bureau d'une lumière chaude 3000K sans reflet sur la dalle",
+      en: "Baths your desk in warm 3000K light with zero screen reflection",
+    },
+    pitch: {
+      fr: "Corps en aluminium anodisé noir mat posé au sommet de l'écran : optique asymétrique à IRC élevé qui éclaire carnet et clavier sans éblouir les yeux ni encombrer le plateau.",
+      en: "Matte anodized aluminum bar clips atop any monitor or laptop setup, casting high-CRI asymmetric light strictly onto your desk surface.",
+    },
+    whyWePicked: {
+      fr: [
+        "Exactement le halo chaud au-dessus de l'écran de notre scène Setup IA",
+        "Zéro emprise sur le bureau, alimentation directe en USB-C",
+        "Réduit nettement la fatigue oculaire en fin d'après-midi",
+      ],
+      en: [
+        "Creates the exact warm overhead glow seen in our AI Desk photograph",
+        "Zero desk footprint and clean USB power",
+        "Dramatically reduces evening eye strain",
+      ],
+    },
+    category: "aidesk",
+    recipients: ["creator", "minimalist", "gift"],
+    budgetTier: 50,
+    prices: { EUR: 39.99, USD: 42.99, GBP: 36.99, CAD: 54.99 },
+    listPrices: { EUR: 54.99, USD: 59.99, GBP: 49.99, CAD: 69.99 },
+    dealPercent: 27,
+    isDeal: true,
+    isFavorite: true,
+    rating: 4.8,
+    reviewsLabel: "4.8 ★ (7,600+)",
+    badgeEmoji: "💡",
+    imageUrl: "https://api.openverse.org/v1/images/0aaeb9b2-ef19-49dd-8fc2-17ac73e37538/thumb/",
+    asins: { FR: "B0D99ZNDMK" },
+    searchQuery: {
+      fr: "barre lumineuse ecran led sans reflet",
+      en: "led monitor light bar asymmetric glare free",
+    },
+    bundleSlugs: ["foldable-aluminum-laptop-stand", "wool-felt-desk-mat"],
+  },
+  {
+    slug: "foldable-aluminum-laptop-stand",
+    title: {
+      fr: "Support PC Portable Aluminium Anodisé Ergonomique",
+      en: "Anodized Brushed Aluminum Ergonomic Laptop Stand",
+    },
+    tagline: {
+      fr: "Rehausse l'écran à hauteur du regard et refroidit le châssis",
+      en: "Elevates your laptop to eye level while cooling the chassis",
+    },
+    pitch: {
+      fr: "Aluminium usiné rigide avec patins silicone antidérapants : aligne le haut de l'écran avec vos yeux lorsqu'il est associé à un clavier mécanique externe.",
+      en: "Rigid CNC-machined aluminum stand with non-slip silicone pads—aligns your laptop screen at ergonomic eye height.",
+    },
+    whyWePicked: {
+      fr: [
+        "Socle aluminium visible sous l'ordinateur de notre scène Setup IA",
+        "Soulage immédiatement les cervicales au quotidien",
+        "Rapport qualité de fabrication / prix imbattable sous 25 €",
+      ],
+      en: [
+        "The brushed aluminum riser anchoring our AI Productivity Desk scene",
+        "Immediate posture and neck relief for daily laptop users",
+        "Rock-solid aluminum build under $25",
+      ],
+    },
+    category: "aidesk",
+    recipients: ["creator", "gift"],
+    budgetTier: 25,
+    prices: { EUR: 21.99, USD: 22.99, GBP: 19.99, CAD: 29.99 },
+    listPrices: { EUR: 29.99, USD: 32.99, GBP: 26.99, CAD: 39.99 },
+    dealPercent: 27,
+    isDeal: true,
+    isFavorite: true,
+    rating: 4.8,
+    reviewsLabel: "4.8 ★ (18,900+)",
+    badgeEmoji: "💻",
+    imageUrl: "https://api.openverse.org/v1/images/40c5cb30-7108-42c8-8e52-26ff08e5ad6b/thumb/",
+    asins: { FR: "B0D69T4MGW" },
+    searchQuery: {
+      fr: "support pc portable aluminium ergonomique bureau",
+      en: "aluminum ergonomic laptop stand desk",
+    },
+    bundleSlugs: ["mechanical-keyboard-wireless-75", "wool-felt-desk-mat"],
+  },
+  {
+    slug: "wool-felt-desk-mat",
+    title: {
+      fr: "Sous-Main de Bureau XXL en Feutrine de Laine / Cuir Végétal",
+      en: "Large Minimalist Wool Felt & Vegan Leather Desk Mat",
+    },
+    tagline: {
+      fr: "Délimite un espace de travail chaleureux, feutré et ordonné",
+      en: "Frames a warm, acoustically soft workspace on any wood table",
+    },
+    pitch: {
+      fr: "Format généreux 90 × 40 cm qui protège le chêne ou le noyer du bureau, adoucit l'acoustique du clavier mécanique et unifie visuellement tous vos outils.",
+      en: "Generous 90 × 40 cm mat protects natural wood surfaces, softens keyboard acoustics, and visually anchors your setup.",
+    },
+    whyWePicked: {
+      fr: [
+        "La base chaleureuse sous le clavier de notre visuel Setup IA",
+        "Supprime la résonance sèche entre clavier et plateau bois",
+        "Transforme instantanément une table brute en bureau d'architecte",
+      ],
+      en: [
+        "Grounds the keyboard and mug in our AI Productivity Desk visual",
+        "Dampens desk resonance for cleaner typing sound",
+        "Turns any plain tabletop into an intentional studio",
+      ],
+    },
+    category: "aidesk",
+    recipients: ["creator", "minimalist", "gift"],
+    budgetTier: 25,
+    prices: { EUR: 22.9, USD: 23.99, GBP: 19.99, CAD: 31.99 },
+    rating: 4.7,
+    reviewsLabel: "4.7 ★ (4,900+)",
+    badgeEmoji: "🖥️",
+    imageUrl: "https://api.openverse.org/v1/images/d390c832-728e-4c8b-afe7-24ad9797829b/thumb/",
+    asins: { FR: "B09V2PL6G5" },
+    searchQuery: {
+      fr: "sous main bureau feutrine laine cuir xxl",
+      en: "large wool felt leather desk pad mat",
+    },
+    bundleSlugs: ["magnetic-cable-organizer-clips", "foldable-aluminum-laptop-stand"],
+  },
+  {
+    slug: "magnetic-cable-organizer-clips",
+    title: {
+      fr: "Ancres Magnétiques Range-Câbles de Bureau (Pack de 6)",
+      en: "Minimalist Magnetic Desk Cable Anchors (6-Pack)",
+    },
+    tagline: {
+      fr: "Chaque câble USB-C reste aligné et ne glisse plus jamais derrière la table",
+      en: "Keeps every USB-C cord cleanly docked along the desk edge",
+    },
+    pitch: {
+      fr: "Six plots aimantés discrets à adhésif acrylique sans résidu : ouvrez d'une main, posez le câble, refermez d'un clic magnétique net.",
+      en: "Six low-profile magnetic anchors with residue-free acrylic adhesive—snap charging and mic cables neatly into place.",
+    },
+    whyWePicked: {
+      fr: [
+        "Détail discret qui fait toute la propreté d'un bureau minimaliste",
+        "Se retire sans trace sur bois verni, métal ou béton ciré",
+        "Moins de 10 € pour éliminer le fouillis visuel quotidien",
+      ],
+      en: [
+        "Small invisible detail behind every clean studio desk",
+        "Peels off cleanly from wood, metal, or glass",
+        "Under $10 fix for daily cable clutter",
+      ],
+    },
+    category: "aidesk",
+    recipients: ["creator", "maker", "gift"],
     budgetTier: 15,
     prices: { EUR: 9.99, USD: 9.99, GBP: 8.99, CAD: 13.99 },
     listPrices: { EUR: 14.99, USD: 14.99, GBP: 12.99, CAD: 19.99 },
@@ -227,165 +1145,36 @@ export const PRODUCTS: Product[] = [
       fr: "clips magnetiques range cables bureau",
       en: "magnetic cable organizer clips desk",
     },
-    bundleSlugs: ["screen-cleaning-mist-brush", "led-monitor-light-bar"],
-  },
-  {
-    slug: "milk-frother-handheld-usb",
-    title: {
-      fr: "Mousseur à Lait Électrique USB-C",
-      en: "USB-C Rechargeable Milk Frother",
-    },
-    tagline: {
-      fr: "Mousse de barista pour cappuccino et matcha en 15 secondes",
-      en: "Barista-grade cappuccino & matcha foam in 15 seconds",
-    },
-    pitch: {
-      fr: "Compact, puissant et rechargeable en USB-C (plus besoin de piles), idéal pour latte, chocolat chaud et matcha.",
-      en: "Compact, quiet, and USB-C rechargeable with stainless whisk—turns morning coffee or matcha into a café treat.",
-    },
-    whyWePicked: {
-      fr: [
-        "Recharge USB-C beaucoup plus pratique que les modèles à piles",
-        "Livré avec un support fin pour le plan de travail",
-        "Coup de cœur cuisine à moins de 15 €",
-      ],
-      en: [
-        "USB-C charging beats disposable-battery frothers",
-        "Includes slim countertop stand for easy storage",
-        "Viral kitchen favorite with huge repeat gifting appeal",
-      ],
-    },
-    category: "kitchen",
-    recipients: ["her", "coworker", "him"],
-    budgetTier: 15,
-    prices: { EUR: 12.9, USD: 13.99, GBP: 11.99, CAD: 17.99 },
-    listPrices: { EUR: 19.99, USD: 19.99, GBP: 16.99, CAD: 24.99 },
-    dealPercent: 35,
-    isDeal: true,
-    isNew: true,
-    rating: 4.7,
-    reviewsLabel: "4.7 ★ (5,100+)",
-    badgeEmoji: "🥛",
-    imageUrl: "https://api.openverse.org/v1/images/e9ef3a9e-a0b5-4d82-a1ef-cbc8f90db90f/thumb/",
-    asins: { FR: "B0F328Y3ZG" },
-    searchQuery: {
-      fr: "mousseur a lait electrique usb c",
-      en: "usb c rechargeable milk frother",
-    },
-    bundleSlugs: ["double-wall-espresso-glasses", "digital-coffee-scale-timer"],
-  },
-  {
-    slug: "dobble-classic-card-game",
-    title: {
-      fr: "Jeu d'Ambiance Rapide Format Boîte Métal",
-      en: "Fast-Paced Spot-It Family Card Game",
-    },
-    tagline: {
-      fr: "5 minutes pour comprendre, 15 minutes de fous rires",
-      en: "Learn in 60 seconds, laugh for 20 minutes",
-    },
-    pitch: {
-      fr: "Le classique d'observation et de rapidité dans sa boîte métallique increvable, parfait pour enfants dès 6 ans et soirées entre amis.",
-      en: "Pocket-sized observation card game in a travel tin—loved by 6-year-olds, teens, and adults alike.",
-    },
-    whyWePicked: {
-      fr: [
-        "Zéro écran, zéro mise en place compliquée",
-        "Format voyage solide qui tient dans une poche",
-        "Fonctionne aussi bien en famille qu'à l'apéro",
-      ],
-      en: [
-        "Screen-free fun with zero setup time",
-        "Sturdy travel tin survives backpacks and vacations",
-        "Plays great with kids or adult party groups",
-      ],
-    },
-    category: "kids",
-    recipients: ["kids", "coworker"],
-    budgetTier: 15,
-    prices: { EUR: 13.5, USD: 12.99, GBP: 11.49, CAD: 16.99 },
-    isFavorite: true,
-    rating: 4.8,
-    reviewsLabel: "4.8 ★ (21,000+)",
-    badgeEmoji: "🃏",
-    imageUrl: "https://api.openverse.org/v1/images/5371d379-40d8-4e76-95c1-c3a8cadd0322/thumb/",
-    asins: { FR: "B08R7VCH9X" },
-    searchQuery: {
-      fr: "dobble jeu de societe boite metal",
-      en: "spot it classic card game tin",
-    },
-    bundleSlugs: ["lcd-drawing-tablet-kids"],
-  },
-  {
-    slug: "silicone-lick-mat-dog-slow-feeder",
-    title: {
-      fr: "Tapis de Léchage Anti-Stress Chien & Chat",
-      en: "Silicone Slow-Feeder Lick Mat with Suction",
-    },
-    tagline: {
-      fr: "Occupe et apaise pendant le bain ou les visites",
-      en: "Calms pets during baths, grooming, or rainy days",
-    },
-    pitch: {
-      fr: "En silicone alimentaire sans BPA avec ventouses puissantes et spatule incluse—parfait avec du yaourt nature ou de la pâtée.",
-      en: "BPA-free textured silicone mat with strong suction cups—keeps dogs or cats happily busy with peanut butter or yogurt.",
-    },
-    whyWePicked: {
-      fr: [
-        "Passe au lave-vaisselle et au congélateur",
-        "Réduit le stress et ralentit les repas trop rapides",
-        "Petit prix imbattable pour gâter un propriétaire de chien",
-      ],
-      en: [
-        "Dishwasher and freezer safe for longer enrichment",
-        "Reduces anxiety during nail trims and baths",
-        "Easy under-$15 gift for any dog or cat parent",
-      ],
-    },
-    category: "pets",
-    recipients: ["petlover"],
-    budgetTier: 15,
-    prices: { EUR: 10.99, USD: 11.99, GBP: 9.99, CAD: 14.99 },
-    isNew: true,
-    rating: 4.6,
-    reviewsLabel: "4.6 ★ (4,300+)",
-    badgeEmoji: "🐕",
-    imageUrl: "https://api.openverse.org/v1/images/966002e6-41b2-441a-88d2-a12cb1820781/thumb/",
-    asins: { FR: "B0C376JPL4" },
-    searchQuery: {
-      fr: "tapis de lechage chien ventouse silicone",
-      en: "dog lick mat suction cup silicone",
-    },
-    bundleSlugs: ["interactive-treat-puzzle-dog"],
+    bundleSlugs: ["screen-cleaning-mist-brush", "gan-65w-3port-fast-charger-kit"],
   },
   {
     slug: "screen-cleaning-mist-brush",
     title: {
-      fr: "Kit Nettoyant Écran 2-en-1 + Microfibre",
-      en: "All-in-One Screen Mist & Microfiber Cube",
+      fr: "Bloc Nettoyant Écran 2-en-1 Spray + Microfibre Lavable",
+      en: "Monolith 2-in-1 Screen Mist & Microfiber Block",
     },
     tagline: {
-      fr: "Des écrans impeccables sur smartphone, tablette et laptop",
-      en: "Pocket spray + wrap-around microfiber for spotless screens",
+      fr: "Un monolithe mat rechargeable pour dalles MacBook, liseuse et objectifs",
+      en: "Refillable matte microfiber monolith for spotless laptops & e-readers",
     },
     pitch: {
-      fr: "Un cube compact avec spray sans alcool intégré et enveloppe microfibre lavable pour effacer les traces de doigts en un geste.",
-      en: "Refillable mist bottle wrapped in washable microfiber—wipes smudges off phones, laptops, and car displays in seconds.",
+      fr: "Vaporisateur sans alcool intégré dans un prisme habillé de microfibre dense : un spray, un passage, zéro trace sur les écrans antireflet délicats.",
+      en: "Alcohol-free mist atomizer wrapped in dense washable microfiber—cleans matte displays and e-readers in seconds.",
     },
     whyWePicked: {
       fr: [
-        "Format poche malin pour sac d'ordinateur",
-        "Sans alcool ni trace sur les écrans traités",
-        "Excellent petit cadeau de bureau à moins de 12 €",
+        "Bel objet monolithique qu'on peut laisser posé sur le bureau",
+        "Formule douce sans ammoniaque ni alcool",
+        "Petite attention utile à moins de 12 €",
       ],
       en: [
-        "Compact travel block fits any tech pouch",
-        "Streak-free formula safe for MacBooks & car screens",
-        "Universally appreciated desk stocking stuffer",
+        "Clean geometric block looks intentional on a desk",
+        "Safe for delicate MacBook coatings and Kindle screens",
+        "Practical everyday essential under $12",
       ],
     },
-    category: "tech",
-    recipients: ["coworker", "him", "her"],
+    category: "aidesk",
+    recipients: ["creator", "gift"],
     budgetTier: 15,
     prices: { EUR: 11.9, USD: 11.95, GBP: 9.95, CAD: 15.95 },
     rating: 4.6,
@@ -397,76 +1186,721 @@ export const PRODUCTS: Product[] = [
       en: "all in one screen cleaner spray microfiber cube",
     },
   },
+
+  // ================= 4. ARGENTIQUE & AUDIO RÉTRO =================
   {
-    slug: "wax-sealed-soy-candle-amber-jar",
+    slug: "kodak-ektar-h35-half-frame-camera",
     title: {
-      fr: "Bougie Cire de Soja Naturelle Pot Ambré",
-      en: "Amber Jar Natural Soy Aromatherapy Candle",
+      fr: "Kodak Ektar H35 — Appareil Argentique Demi-Format Réutilisable",
+      en: "Kodak Ektar H35 Half-Frame 35mm Film Camera",
     },
     tagline: {
-      fr: "45 heures de combustion douce aux huiles essentielles",
-      en: "45-hour clean burn with cedar & vanilla notes",
+      fr: "72 photos par pellicule 36 poses : l'argentique doux et accessible",
+      en: "72 exposures per 36-shot roll in a pocketable retro body",
     },
     pitch: {
-      fr: "Coulée en cire de soja sans paraffine dans un élégant bocal ambré réutilisable, livrée dans sa boîte cadeau minimaliste.",
-      en: "Clean-burning soy wax in an apothecary amber jar with gift-ready minimalist packaging.",
+      fr: "Boîtier texturé rétro de 100 g avec flash optique intégré : son capteur demi-format capture des diptyques naturels et divise par deux le coût de développement.",
+      en: "Featherweight 100g textured retro camera with built-in flash—shoots charming diptych pairs and doubles every roll of 35mm film.",
     },
     whyWePicked: {
       fr: [
-        "Packaging soigné prêt à offrir sans papier cadeau",
-        "Parfum subtil non entêtant",
-        "Valeur sûre pour remercier un hôte ou une collègue",
+        "L'appareil argentique préféré de la nouvelle génération créative",
+        "72 clichés par rouleau au lieu de 36 : économique à l'usage",
+        "Aucun menu ni écran : visez dans l'œilleton et déclenchez",
       ],
       en: [
-        "Arrives gift-boxed for effortless gifting",
-        "Balanced scent throw without synthetic headache",
-        "Classic host or coworker thank-you under $15",
+        "Cult favorite entry into tactile 35mm film photography",
+        "72 frames per standard roll cuts film costs in half",
+        "Zero menus or LCD screens—just point, wind, and click",
       ],
     },
-    category: "home",
-    recipients: ["her", "coworker"],
+    category: "analog",
+    recipients: ["analoglover", "minimalist", "gift"],
+    budgetTier: 100,
+    prices: { EUR: 54.99, USD: 54.99, GBP: 49.99, CAD: 69.99 },
+    isNew: true,
+    isFavorite: true,
+    rating: 4.4,
+    reviewsLabel: "4.4 ★ (4,900+)",
+    badgeEmoji: "🎞️",
+    imageUrl: "https://api.openverse.org/v1/images/a9d5bf41-2c5a-4c7f-b895-d27f4cae284a/thumb/",
+    searchQuery: { fr: "kodak ektar h35 appareil photo argentique", en: "kodak ektar h35 film camera" },
+    bundleSlugs: ["kodak-gold-200-film-roll"],
+  },
+  {
+    slug: "kodak-gold-200-film-roll",
+    title: {
+      fr: "Pellicule Couleur Kodak Gold 200 (35 mm · 36 Poses)",
+      en: "Kodak Gold 200 Color Negative 35mm Film (36 Exposures)",
+    },
+    tagline: {
+      fr: "Le grain doré et chaleureux que nul filtre numérique n'imite vraiment",
+      en: "Warm golden-hour grain no smartphone filter truly replicates",
+    },
+    pitch: {
+      fr: "Émulsion négative couleur ISO 200 polyvalente aux tons ambrés caractéristiques : idéale pour les vacances, portraits naturels et architectures ensoleillées.",
+      en: "Iconic ISO 200 color negative stock renowned for warm skin tones, forgiving exposure latitude, and nostalgic daylight grain.",
+    },
+    whyWePicked: {
+      fr: [
+        "Complément naturel du Kodak Ektar H35 (donne 72 photos en demi-format)",
+        "Rendu chaud intemporel dès le scan laboratoire",
+        "Petite attention analogique parfaite à moins de 15 €",
+      ],
+      en: [
+        "Essential companion to the Kodak Ektar H35 (yields 72 half-frame shots)",
+        "Signature warm palette straight from the lab scan",
+        "Thoughtful under-$15 gift for any film shooter",
+      ],
+    },
+    category: "analog",
+    recipients: ["analoglover", "gift"],
     budgetTier: 15,
-    prices: { EUR: 13.9, USD: 13.99, GBP: 12.5, CAD: 18.99 },
+    prices: { EUR: 13.99, USD: 12.99, GBP: 11.99, CAD: 17.99 },
+    rating: 4.8,
+    reviewsLabel: "4.8 ★ (9,200+)",
+    badgeEmoji: "🎞️",
+    imageUrl: "https://api.openverse.org/v1/images/90fd62a2-4c0f-4bdd-b046-ac354eaa5a45/thumb/",
+    searchQuery: { fr: "pellicule kodak gold 200 35mm 36 poses", en: "kodak gold 200 35mm 36 exp" },
+    bundleSlugs: ["kodak-ektar-h35-half-frame-camera"],
+  },
+  {
+    slug: "instax-mini-12-instant-camera",
+    title: {
+      fr: "Fujifilm Instax Mini 12 — Appareil Photo Instantané Argentique",
+      en: "Fujifilm Instax Mini 12 Analog Instant Camera",
+    },
+    tagline: {
+      fr: "Une seule prise, un tirage papier unique qui se révèle en 90 secondes",
+      en: "One deliberate shot, one physical print developing in 90 seconds",
+    },
+    pitch: {
+      fr: "Exposition automatique intelligente, rotation d'objectif pour le mode gros plan et tirages argentiques physiques à glisser dans un carnet ou sur le frigo.",
+      en: "Automatic exposure control, twist-lens close-up mode, and real analog credit-card prints you can pass around the table.",
+    },
+    whyWePicked: {
+      fr: [
+        "Redonne de la valeur à chaque photo au lieu de 400 clichés oubliés dans le cloud",
+        "Prise en main immédiate en 5 secondes à tous les âges",
+        "Teintes pastel/craie douces très réussies",
+      ],
+      en: [
+        "Makes photos scarce, tangible, and meaningful again",
+        "Zero settings to fiddle with at dinners or trips",
+        "Clean matte clay & chalk colorways",
+      ],
+    },
+    category: "analog",
+    recipients: ["analoglover", "gift"],
+    budgetTier: 100,
+    prices: { EUR: 79.99, USD: 79.95, GBP: 69.99, CAD: 99.99 },
+    isFavorite: true,
     rating: 4.7,
-    reviewsLabel: "4.7 ★ (3,800+)",
-    badgeEmoji: "🕯️",
-    imageUrl: "https://api.openverse.org/v1/images/aa66ddcb-a00f-4ae2-821f-7efb4fe4d3ee/thumb/",
-    asins: { FR: "B0HN4WGVBH" },
+    reviewsLabel: "4.7 ★ (19,500+)",
+    badgeEmoji: "📸",
+    imageUrl: "https://api.openverse.org/v1/images/6a704ae8-d974-4e43-8099-8aacae30af23/thumb/",
+    searchQuery: { fr: "fujifilm instax mini 12 blanc craie", en: "fujifilm instax mini 12 clay white" },
+  },
+  {
+    slug: "portable-photo-printer-pocket",
+    title: {
+      fr: "Imprimante Photo de Poche Thermique ZINK Sans Encre",
+      en: "Pocket Inkless ZINK Instant Smartphone Photo Printer",
+    },
+    tagline: {
+      fr: "Sortez vos meilleures photos du téléphone vers un carnet papier",
+      en: "Turn digital camera-roll memories into tangible journal prints",
+    },
+    pitch: {
+      fr: "Impression thermique couleur ZINK sans cartouche sur papier 5×7,6 cm autocollant : idéale pour tenir un carnet de voyage analogique ou illustrer un journal.",
+      en: "Zero-ink thermal technology prints 2×3\" peel-and-stick photos in 45 seconds—built for travel journals and studio moodboards.",
+    },
+    whyWePicked: {
+      fr: [
+        "Pont idéal entre photo mobile et carnet papier physique",
+        "Zéro cartouche d'encre qui sèche",
+        "Format de poche qui tient dans une trousse EDC",
+      ],
+      en: [
+        "Bridges phone photography with physical paper journaling",
+        "Zero ink cartridges to replace",
+        "Slips into any jacket pocket or travel pouch",
+      ],
+    },
+    category: "analog",
+    recipients: ["analoglover", "creator", "gift"],
+    budgetTier: 100,
+    prices: { EUR: 89.99, USD: 89.99, GBP: 79.99, CAD: 119.99 },
+    rating: 4.6,
+    reviewsLabel: "4.6 ★ (7,900+)",
+    badgeEmoji: "🖼️",
+    imageUrl: "https://api.openverse.org/v1/images/132b5369-8c0f-4333-9f1b-8e3b5f5844df/thumb/",
     searchQuery: {
-      fr: "bougie cire de soja pot ambre cadeau",
-      en: "amber jar soy candle gift box",
+      fr: "mini imprimante photo poche bluetooth zink canon zoemini",
+      en: "pocket bluetooth photo printer zink",
+    },
+  },
+  {
+    slug: "audio-technica-lp60x-turntable",
+    title: {
+      fr: "Audio-Technica AT-LP60X — Platine Vinyle Courroie Automatique",
+      en: "Audio-Technica AT-LP60X Automatic Belt-Drive Turntable",
+    },
+    tagline: {
+      fr: "Le rituel d'écouter un album du début à la fin, pochette en main",
+      en: "The slow ritual of listening to a full record from track one to end",
+    },
+    pitch: {
+      fr: "Plateau aluminium moulé anti-résonance, cellule Dual Magnet à diamant remplaçable et préampli phono commutable intégré pour la brancher directement sur n'importe quelle enceinte active.",
+      en: "Die-cast aluminum platter, Dual Magnet cartridge with replaceable diamond stylus, and built-in phono preamp for direct speaker connection.",
+    },
+    whyWePicked: {
+      fr: [
+        "La référence audiophile d'entrée de gamme qui préserve vos disques (contrairement aux platines valises)",
+        "Préampli intégré : aucun amplificateur séparé obligatoire pour démarrer",
+        "Transforme l'écoute musicale en vrai moment intentionnel sans écran",
+      ],
+      en: [
+        "True hi-fi starter deck that won't wear down vinyl grooves like suitcase players",
+        "Built-in preamp plugs straight into powered bookshelf speakers",
+        "Anchors screen-free evening listening rituals",
+      ],
+    },
+    category: "analog",
+    recipients: ["analoglover", "minimalist", "gift"],
+    budgetTier: 300,
+    prices: { EUR: 169.0, USD: 149.0, GBP: 139.0, CAD: 199.0 },
+    isFavorite: true,
+    rating: 4.7,
+    reviewsLabel: "4.7 ★ (18,400+)",
+    badgeEmoji: "💿",
+    imageUrl: "https://api.openverse.org/v1/images/2638f7de-377d-4c9c-8b10-c30f45344316/thumb/",
+    searchQuery: { fr: "audio technica at lp60x platine vinyle", en: "audio technica at lp60x turntable" },
+    bundleSlugs: ["retro-wood-bluetooth-fm-radio"],
+  },
+  {
+    slug: "offline-hifi-mp3-music-player",
+    title: {
+      fr: "Baladeur Audio Hi-Fi Déconnecté DAC (FLAC / MP3 · Sans Applis)",
+      en: "Dedicated Offline Hi-Fi Digital Audio Player (FLAC / MP3)",
+    },
+    tagline: {
+      fr: "Votre bibliothèque musicale pure en poche, zéro notification",
+      en: "Your entire lossless album library in pocket, zero apps or pings",
+    },
+    pitch: {
+      fr: "Châssis métallique compact avec puce DAC haute fidélité, port microSD 128 Go, prise jack 3,5 mm + Bluetooth 5.3 et 50 heures d'écoute continue loin du smartphone.",
+      en: "Machined metal chassis with dedicated DAC chip, microSD expansion, 3.5mm headphone jack + Bluetooth 5.3, and 50-hour battery life.",
+    },
+    whyWePicked: {
+      fr: [
+        "Résout la seule limite d'un dumbphone : emporter musique et podcasts partout",
+        "Redonne le goût de posséder ses albums en FLAC/MP3 sans abonnement",
+        "Vraie sortie casque filaire 3,5 mm sans adaptateur",
+      ],
+      en: [
+        "Solves the main gap when switching to a dumbphone: offline music & audiobooks",
+        "Own your FLAC/MP3 collection with zero streaming distractions",
+        "Includes a real 3.5mm wired jack plus modern Bluetooth",
+      ],
+    },
+    category: "analog",
+    recipients: ["minimalist", "analoglover"],
+    budgetTier: 100,
+    prices: { EUR: 58.99, USD: 59.99, GBP: 52.99, CAD: 79.99 },
+    isNew: true,
+    rating: 4.5,
+    reviewsLabel: "4.5 ★ (2,900+)",
+    badgeEmoji: "🎧",
+    imageUrl: "https://api.openverse.org/v1/images/a91af2ba-b6d3-4a3a-8973-79f2ae9b79b3/thumb/",
+    searchQuery: { fr: "baladeur mp3 hifi flac bluetooth metal", en: "hifi lossless mp3 player bluetooth metal" },
+    bundleSlugs: ["nokia-2660-flip-dumbphone"],
+  },
+  {
+    slug: "retro-wood-bluetooth-fm-radio",
+    title: {
+      fr: "Radio FM Analogique & Enceinte en Bois de Noyer Véritable",
+      en: "Tactile Walnut Wood Analog FM Radio & Speaker",
+    },
+    tagline: {
+      fr: "Une vraie molette de fréquence mécanique pour le café du matin",
+      en: "Warm backlit analog tuning dial for calm kitchen mornings",
+    },
+    pitch: {
+      fr: "Ébénisterie acoustique en noyer naturel et molette analogique démultipliée : allumez la radio culturelle du matin d'un geste franc, sans micro d'assistant vocal dans la pièce.",
+      en: "Hand-finished walnut wood cabinet with weighted analog tuning dial—enjoy morning radio with zero smart-speaker microphones listening in.",
+    },
+    whyWePicked: {
+      fr: [
+        "Alternative chaleureuse et privée aux enceintes connectées",
+        "Acoustique boisée douce idéale pour jazz, radio et voix",
+        "Bel objet intemporel sous 50 €",
+      ],
+      en: [
+        "Warm privacy-respecting alternative to smart speakers",
+        "Natural wood resonance flattering for acoustic music and radio",
+        "Handsome countertop object under $50",
+      ],
+    },
+    category: "analog",
+    recipients: ["analoglover", "minimalist", "gift"],
+    budgetTier: 50,
+    prices: { EUR: 39.99, USD: 42.99, GBP: 36.99, CAD: 54.99 },
+    rating: 4.6,
+    reviewsLabel: "4.6 ★ (3,400+)",
+    badgeEmoji: "📻",
+    imageUrl: "https://api.openverse.org/v1/images/50489012-1105-481e-963f-8fcf9269405f/thumb/",
+    searchQuery: {
+      fr: "radio fm enceinte bluetooth bois noyer retro",
+      en: "retro walnut wood fm radio bluetooth speaker",
     },
   },
 
-  // ================= UNDER 25 =================
+  // ================= 5. EDC & RÉPARATION DIY =================
   {
-    slug: "double-wall-espresso-glasses",
+    slug: "electric-precision-screwdriver-kit",
     title: {
-      fr: "Lot de 4 Verres Espresso Double Paroi",
-      en: "Set of 4 Double-Wall Insulated Espresso Glasses",
+      fr: "Tournevis Électrique de Précision 48 Embouts Acier S2 (Étui Alu USB-C)",
+      en: "48-in-1 Anodized Aluminum Electric Precision Screwdriver (USB-C)",
     },
     tagline: {
-      fr: "Effet café en suspension + garde la boisson chaude",
-      en: "Floating coffee look that keeps drinks hot longer",
+      fr: "Réparez ordinateurs, appareils photo, manettes et montages 3D",
+      en: "Repair laptops, cameras, consoles & 3D assemblies effortlessly",
     },
     pitch: {
-      fr: "En verre borosilicate soufflé à la main : l'extérieur reste tempéré en main tandis que le café reste chaud plus longtemps.",
-      en: "Hand-blown borosilicate glass keeps fingers cool while keeping espresso or cortados piping hot.",
+      fr: "Châssis monobloc en aluminium gris sidéral à éjection magnétique pop-up, 48 embouts acier S2 haute dureté, couronne LED sans ombre et couple maîtrisé.",
+      en: "Pop-up magnetic anodized aluminum case housing 48 S2 hardened steel bits, shadowless LED ring light, and USB-C charging.",
     },
     whyWePicked: {
       fr: [
-        "Rendu visuel digne d'un coffee shop",
-        "Compatibles lave-vaisselle et légers",
-        "Cadeau idéal pour tout amateur de café",
+        "Chef-d'œuvre de design industriel façon Dieter Rams sur l'établi",
+        "Indispensable pour assembler des pièces imprimées en 3D et réparer au lieu de jeter",
+        "Un outil que l'on garde dix ans pour moins de 40 €",
       ],
       en: [
-        "Instant café aesthetic on any morning counter",
-        "Dishwasher safe and surprisingly lightweight",
-        "Pairs seamlessly with any coffee maker or frother",
+        "Dieter Rams-worthy industrial design that elevates any workbench",
+        "Essential for 3D print hardware assembly and right-to-repair projects",
+        "Heirloom-utility tool under $45",
       ],
     },
-    category: "kitchen",
-    recipients: ["her", "him", "coworker"],
+    category: "edc",
+    recipients: ["maker", "creator", "gift"],
+    budgetTier: 50,
+    prices: { EUR: 39.99, USD: 42.99, GBP: 36.99, CAD: 54.99 },
+    isNew: true,
+    isFavorite: true,
+    rating: 4.8,
+    reviewsLabel: "4.8 ★ (6,700+)",
+    badgeEmoji: "🪛",
+    imageUrl: "https://api.openverse.org/v1/images/13c55ed3-c1d9-4474-8b31-27541935e653/thumb/",
+    searchQuery: {
+      fr: "tournevis electrique precision 48 embouts aluminium usb c hoto",
+      en: "electric precision screwdriver kit aluminum usb c",
+    },
+    bundleSlugs: ["compact-usbc-soldering-iron", "gan-65w-3port-fast-charger-kit"],
+  },
+  {
+    slug: "compact-usbc-soldering-iron",
+    title: {
+      fr: "Fer à Souder Intelligent Format Stylo USB-C PD 65W (Écran OLED)",
+      en: "Smart Pen-Sized USB-C PD 65W Soldering Iron with OLED",
+    },
+    tagline: {
+      fr: "Atteint 350 °C en 8 secondes branché sur un simple chargeur GaN",
+      en: "Reaches 350°C in 8 seconds powered by any 65W USB-C charger",
+    },
+    pitch: {
+      fr: "Régulation PID au degré près sur écran OLED, mise en veille par accéléromètre dès qu'on le pose : idéal pour l'électronique DIY et la pose d'inserts filetés en laiton dans vos impressions 3D.",
+      en: "PID temperature control on a crisp OLED screen with motion auto-sleep—loved for electronics repair and 3D-printed brass heat-set inserts.",
+    },
+    whyWePicked: {
+      fr: [
+        "Remplace une lourde station de soudage par un stylo métal de 30 g",
+        "Outil n°1 pour poser des inserts filetés M3 dans les pièces 3D",
+        "S'alimente directement sur votre chargeur USB-C 65W",
+      ],
+      en: [
+        "Replaces bulky benchtop stations with a sleek metal pen",
+        "The gold standard for pressing brass M3 inserts into 3D prints",
+        "Runs off your standard 65W GaN laptop charger",
+      ],
+    },
+    category: "edc",
+    recipients: ["maker"],
+    budgetTier: 50,
+    prices: { EUR: 38.99, USD: 39.99, GBP: 34.99, CAD: 52.99 },
+    isNew: true,
+    rating: 4.8,
+    reviewsLabel: "4.8 ★ (4,100+)",
+    badgeEmoji: "⚡",
+    imageUrl: "https://api.openverse.org/v1/images/4f938e64-80cf-4499-8f2e-1256661f5ae2/thumb/",
+    searchQuery: {
+      fr: "fer a souder usb c 65w pinecil ts101 ecran oled",
+      en: "smart usb c pd 65w soldering iron oled",
+    },
+    bundleSlugs: ["gan-65w-3port-fast-charger-kit", "electric-precision-screwdriver-kit"],
+  },
+  {
+    slug: "bluetooth-thermal-label-maker",
+    title: {
+      fr: "Étiqueteuse Thermique Minimaliste Sans Encre",
+      en: "Compact Inkless Thermal Workshop & Cable Label Maker",
+    },
+    tagline: {
+      fr: "Identifiez bobines 3D, boîtes de visserie, câbles et bocaux proprement",
+      en: "Label 3D spools, hardware drawers, cables & jars with zero ink",
+    },
+    pitch: {
+      fr: "Impression thermique nette sur étiquettes mates résistantes à l'eau et à l'huile sans jamais racheter de cartouche ni de ruban encreur.",
+      en: "Prints crisp, tear-proof matte labels via direct thermal transfer—never needs ink cartridges or ribbons.",
+    },
+    whyWePicked: {
+      fr: [
+        "Parfaite pour noter la température et la matière sur chaque boîte de filament 3D",
+        "Élimine les câbles mystères derrière le bureau",
+        "Compacte, autonome en USB-C et moins de 25 €",
+      ],
+      en: [
+        "Ideal for tagging nozzle temps & materials on 3D filament bins",
+        "Ends mystery power bricks and cords forever",
+        "Pocket-sized USB-C tool under $25",
+      ],
+    },
+    category: "edc",
+    recipients: ["maker", "minimalist", "gift"],
+    budgetTier: 25,
+    prices: { EUR: 21.99, USD: 22.99, GBP: 19.99, CAD: 29.99 },
+    rating: 4.7,
+    reviewsLabel: "4.7 ★ (19,300+)",
+    badgeEmoji: "🏷️",
+    imageUrl: "https://api.openverse.org/v1/images/87e5a866-a9fd-4e68-8925-2908e0aae386/thumb/",
+    searchQuery: {
+      fr: "etiqueteuse thermique bluetooth niimbot d110 blanc",
+      en: "niimbot d110 white bluetooth thermal label maker",
+    },
+    bundleSlugs: ["pla-matte-filament-pack-3d-print", "tech-cable-travel-organizer-pouch"],
+  },
+  {
+    slug: "gan-65w-3port-fast-charger-kit",
+    title: {
+      fr: "Chargeur Compact GaN 65W 3 Ports + Câble Tressé 100W",
+      en: "65W GaN 3-Port Pocket Charger + 100W Braided USB-C Cable",
+    },
+    tagline: {
+      fr: "Un seul bloc froid de 65W pour ordinateur, fer USB-C et liseuse",
+      en: "One pocket brick powers your laptop, USB-C soldering iron & reader",
+    },
+    pitch: {
+      fr: "Semi-conducteurs au nitrure de gallium (GaN) haute densité : remplace trois transformateurs encombrants par un cube mat compact dans votre trousse EDC.",
+      en: "High-efficiency Gallium Nitride circuitry replaces three bulky adapters with one cool-running matte cube.",
+    },
+    whyWePicked: {
+      fr: [
+        "Alimente aussi bien un MacBook Pro qu'un fer à souder USB-C PD 65W",
+        "Allège immédiatement le sac quotidien",
+        "Valeur sûre UGREEN / Anker à tarif remisé",
+      ],
+      en: [
+        "Powers both laptops and 65W USB-C PD maker tools",
+        "Cuts travel pouch weight in half",
+        "Proven daily carry workhorse under $40",
+      ],
+    },
+    category: "edc",
+    recipients: ["creator", "maker", "gift"],
+    budgetTier: 50,
+    prices: { EUR: 35.99, USD: 37.99, GBP: 32.99, CAD: 49.99 },
+    listPrices: { EUR: 49.99, USD: 54.99, GBP: 44.99, CAD: 64.99 },
+    dealPercent: 28,
+    isDeal: true,
+    rating: 4.8,
+    reviewsLabel: "4.8 ★ (11,300+)",
+    badgeEmoji: "🔌",
+    imageUrl: "https://api.openverse.org/v1/images/5c1aa326-c277-4958-8f08-1891f548f4fd/thumb/",
+    asins: { FR: "B091BRJSRN" },
+    searchQuery: {
+      fr: "chargeur gan 65w 3 ports usb c ugreen",
+      en: "65w gan 3 port usb c charger",
+    },
+    bundleSlugs: ["tech-cable-travel-organizer-pouch", "compact-usbc-soldering-iron"],
+  },
+  {
+    slug: "magsafe-slim-powerbank-10000",
+    title: {
+      fr: "Batterie Externe Magnétique 10 000 mAh avec Béquille Pliable",
+      en: "Slim 10,000mAh Magnetic Wireless Power Bank with Kickstand",
+    },
+    tagline: {
+      fr: "Énergie de secours sans câble ballant dans le train ou sur le terrain",
+      en: "Cable-free backup power with fold-out stand for train & field days",
+    },
+    pitch: {
+      fr: "Finition mate douce au toucher, alignement magnétique franc, port USB-C bidirectionnel 20W et pied repliable discret.",
+      en: "Soft-touch matte shell, strong magnetic lock, 20W bidirectional USB-C port, and a flush fold-out stand.",
+    },
+    whyWePicked: {
+      fr: [
+        "Zéro câble qui dépasse de la poche en déplacement",
+        "Capacité réelle de 10 000 mAh dans un format plat",
+        "Excellente idée cadeau universelle sous 50 €",
+      ],
+      en: [
+        "Zero dangling cords in transit",
+        "True 10,000mAh capacity in a slim profile",
+        "Reliable everyday carry staple under $50",
+      ],
+    },
+    category: "edc",
+    recipients: ["creator", "gift"],
+    budgetTier: 50,
+    prices: { EUR: 39.99, USD: 42.99, GBP: 35.99, CAD: 54.99 },
+    listPrices: { EUR: 49.99, USD: 54.99, GBP: 44.99, CAD: 69.99 },
+    dealPercent: 20,
+    isDeal: true,
+    isFavorite: true,
+    rating: 4.7,
+    reviewsLabel: "4.7 ★ (13,800+)",
+    badgeEmoji: "🔋",
+    imageUrl: "https://api.openverse.org/v1/images/4f4fd492-2eac-4bf7-b204-c804e42feda5/thumb/",
+    asins: { FR: "B0CFDPQXN4" },
+    searchQuery: {
+      fr: "batterie externe magnetique magsafe 10000mah bequille anker",
+      en: "magnetic magsafe power bank 10000mah kickstand",
+    },
+  },
+  {
+    slug: "tech-cable-travel-organizer-pouch",
+    title: {
+      fr: "Pochette EDC Structurée Organisateur d'Outils & Câbles",
+      en: "Structured Water-Repellent EDC Tech & Tool Pouch",
+    },
+    tagline: {
+      fr: "Tient debout ouverte sur l'établi comme dans un café",
+      en: "Stands upright wide-open on workbenches, trains & café tables",
+    },
+    pitch: {
+      fr: "Ouverture accordéon à soufflets, passants élastiques pour tournevis ou stylo, poches dédiées SSD/chargeur GaN et toile déperlante sobre.",
+      en: "Origami gusseted opening keeps precision drivers, GaN chargers, SD cards, and cables visible at a glance.",
+    },
+    whyWePicked: {
+      fr: [
+        "Fini de fouiller au fond du sac à dos",
+        "Accueille aussi bien un kit photo argentique qu'un kit câble/GaN",
+        "Toile sobre sans logo tape-à-l'œil sous 25 €",
+      ],
+      en: [
+        "Ends backpack cord digging instantly",
+        "Works equally well as a 35mm film pouch or GaN tech kit",
+        "Clean Minimalist canvas aesthetic under $25",
+      ],
+    },
+    category: "edc",
+    recipients: ["creator", "maker", "gift"],
+    budgetTier: 25,
+    prices: { EUR: 19.9, USD: 21.99, GBP: 18.99, CAD: 27.99 },
+    rating: 4.8,
+    reviewsLabel: "4.8 ★ (15,100+)",
+    badgeEmoji: "🎒",
+    imageUrl: "https://api.openverse.org/v1/images/170d0daf-e149-49d9-b016-2369959b2cda/thumb/",
+    searchQuery: {
+      fr: "trousse organisateur cables edc voyage sobre",
+      en: "minimalist tech organizer pouch edc travel",
+    },
+    bundleSlugs: ["gan-65w-3port-fast-charger-kit", "electric-precision-screwdriver-kit"],
+  },
+
+  // ================= 6. SOMMEIL, CAFÉ & CALME =================
+  {
+    slug: "smart-sunrise-wake-up-alarm-clock",
+    title: {
+      fr: "Réveil Simulateur d'Aube Progressive & Sons Naturels",
+      en: "Gradual Sunrise Simulation Wake-Up Light Alarm",
+    },
+    tagline: {
+      fr: "Une aube ambrée de 30 minutes au lieu d'une alarme stridente",
+      en: "A gentle 30-minute golden dawn instead of a jarring phone alarm",
+    },
+    pitch: {
+      fr: "Passe graduellement du rouge d'aube à la lumière dorée du matin pour abaisser le cortisol au réveil et laisser définitivement votre téléphone hors de la chambre.",
+      en: "Transitions smoothly from warm ember red to natural morning daylight—waking your circadian rhythm naturally without a phone nearby.",
+    },
+    whyWePicked: {
+      fr: [
+        "Transforme les réveils d'automne et d'hiver dans le noir",
+        "Fait aussi office de veilleuse chaude pour la lecture du soir",
+        "L'allié n°1 du sommeil réparateur sous 40 €",
+      ],
+      en: [
+        "Game-changer for dark winter mornings",
+        "Doubles as a warm dimmable bedside reading lamp",
+        "Top sleep-hygiene upgrade under $45",
+      ],
+    },
+    category: "calmhome",
+    recipients: ["minimalist", "gift"],
+    budgetTier: 50,
+    prices: { EUR: 38.99, USD: 39.99, GBP: 34.99, CAD: 52.99 },
+    listPrices: { EUR: 49.99, USD: 52.99, GBP: 44.99, CAD: 64.99 },
+    dealPercent: 22,
+    isDeal: true,
+    isFavorite: true,
+    rating: 4.6,
+    reviewsLabel: "4.6 ★ (11,400+)",
+    badgeEmoji: "🌅",
+    imageUrl: "https://api.openverse.org/v1/images/fcfebe50-0af4-45ad-970f-87ad14bfdbfb/thumb/",
+    asins: { FR: "B0FJFM5YKN" },
+    searchQuery: {
+      fr: "reveil simulateur d aube lumiere naturelle",
+      en: "sunrise alarm clock wake up light",
+    },
+    bundleSlugs: ["contoured-3d-sleep-mask", "white-noise-sound-machine"],
+  },
+  {
+    slug: "white-noise-sound-machine",
+    title: {
+      fr: "Générateur Acoustique de Bruit Blanc & Pluie Douce",
+      en: "Minimalist Acoustic White Noise & Rain Sound Machine",
+    },
+    tagline: {
+      fr: "Masque la rumeur urbaine sans lancer d'application sur téléphone",
+      en: "Masks city noise without keeping a phone beside your pillow",
+    },
+    pitch: {
+      fr: "Enceinte dédiée en tissu chiné diffusant bruit brun, pluie continue ou souffle analogique régulier avec minuterie d'extinction douce.",
+      en: "Dedicated fabric-wrapped acoustic unit delivering seamless brown noise, steady rain, and fan hum with fade-out timer.",
+    },
+    whyWePicked: {
+      fr: [
+        "Évite de dormir avec Spotify/YouTube ouvert à 30 cm de la tête",
+        "Aucune boucle sonore artificielle audible",
+        "Compact pour la table de nuit comme la valise",
+      ],
+      en: [
+        "Replaces sleeping next to an active smartphone stream",
+        "Seamless non-looping brown and white noise profiles",
+        "Compact enough for both nightstands and travel",
+      ],
+    },
+    category: "calmhome",
+    recipients: ["minimalist", "gift"],
+    budgetTier: 50,
+    prices: { EUR: 29.99, USD: 29.99, GBP: 26.99, CAD: 39.99 },
+    rating: 4.6,
+    reviewsLabel: "4.6 ★ (8,100+)",
+    badgeEmoji: "🌙",
+    imageUrl: "https://api.openverse.org/v1/images/1eb7e571-5d6e-4dc8-9228-4db21a953128/thumb/",
+    searchQuery: { fr: "machine bruit blanc sommeil adulte", en: "minimalist white noise machine sleep" },
+    bundleSlugs: ["contoured-3d-sleep-mask", "smart-sunrise-wake-up-alarm-clock"],
+  },
+  {
+    slug: "contoured-3d-sleep-mask",
+    title: {
+      fr: "Masque de Sommeil Ergonomique 3D 100 % Occultant",
+      en: "Zero-Pressure Contoured 3D Blackout Sleep Mask",
+    },
+    tagline: {
+      fr: "Obscurité complète sans aucune pression sur les cils",
+      en: "Complete darkness with zero pressure on eyes or lashes",
+    },
+    pitch: {
+      fr: "Cavités moulées respirantes à mémoire de forme et pont nasal étanche à la lumière : approfondit le sommeil paradoxal à la maison comme en train.",
+      en: "Breathable memory-foam eye cups and a light-sealing nose baffle deliver pitch-black rest for side and back sleepers.",
+    },
+    whyWePicked: {
+      fr: [
+        "Accessoire numéro 1 du protocole « sleepmaxxing »",
+        "Confortable même pour ceux qui dorment sur le côté",
+        "Moins de 20 € pour une amélioration immédiate du repos",
+      ],
+      en: [
+        "Cornerstone tool of modern sleep hygiene",
+        "Low-profile side straps stay comfortable on pillows",
+        "High-ROI wellness upgrade under $20",
+      ],
+    },
+    category: "calmhome",
+    recipients: ["minimalist", "gift"],
+    budgetTier: 25,
+    prices: { EUR: 19.99, USD: 19.99, GBP: 16.99, CAD: 26.99 },
+    rating: 4.6,
+    reviewsLabel: "4.6 ★ (21,000+)",
+    badgeEmoji: "😴",
+    imageUrl: "https://api.openverse.org/v1/images/6e266559-7c2b-4048-99c5-c4d5ac0b63a6/thumb/",
+    searchQuery: { fr: "masque de sommeil 3d occultant memoire de forme", en: "contoured 3d blackout sleep mask" },
+  },
+  {
+    slug: "digital-coffee-scale-timer",
+    title: {
+      fr: "Balance Café Filtre & Espresso 0,1 g Noir Mat avec Chronomètre",
+      en: "Matte-Black 0.1g Pour-Over & Espresso Scale with Timer",
+    },
+    tagline: {
+      fr: "La précision du rituel V60, Chemex et espresso chaque matin",
+      en: "Precision morning ritual for V60 pour-overs, Chemex & espresso",
+    },
+    pitch: {
+      fr: "Dalle monolithique noire mate à affichage LED caché au repos, précision au dixième de gramme, chronomètre d'infusion intégré et recharge USB-C.",
+      en: "Monolithic matte-black slab with hidden LED digits, 0.1g sensitivity, auto-brew timer, and USB-C rechargeable battery.",
+    },
+    whyWePicked: {
+      fr: [
+        "Esthétique japonaise minimale façon café de spécialité",
+        "Transforme la préparation du café en vrai rituel calme de 4 minutes",
+        "4,8 ★ sur plus de 6 000 avis",
+      ],
+      en: [
+        "Clean Japanese coffee-bar aesthetic on the counter",
+        "Turns morning brewing into a calm 4-minute tactile ritual",
+        "4.8★ rating across 6,000+ home baristas",
+      ],
+    },
+    category: "calmhome",
+    recipients: ["analoglover", "minimalist", "gift"],
+    budgetTier: 50,
+    prices: { EUR: 32.99, USD: 34.99, GBP: 29.99, CAD: 44.99 },
+    listPrices: { EUR: 44.99, USD: 46.99, GBP: 39.99, CAD: 59.99 },
+    dealPercent: 27,
+    isDeal: true,
+    isFavorite: true,
+    rating: 4.8,
+    reviewsLabel: "4.8 ★ (6,100+)",
+    badgeEmoji: "⚖️",
+    imageUrl: "https://api.openverse.org/v1/images/6b019b32-e1e5-40d0-9fe9-e6c22ca964a4/thumb/",
+    asins: { FR: "B0BNL5JCVR" },
+    searchQuery: {
+      fr: "balance cafe precision 0.1g minuteur noir mat usb c",
+      en: "matte black digital coffee scale 0.1g timer usb c",
+    },
+    bundleSlugs: ["double-wall-espresso-glasses", "milk-frother-handheld-usb"],
+  },
+  {
+    slug: "double-wall-espresso-glasses",
+    title: {
+      fr: "Coffret de 4 Verres Espresso & Cortado Borosilicate Double Paroi",
+      en: "Set of 4 Hand-Blown Double-Wall Borosilicate Espresso Glasses",
+    },
+    tagline: {
+      fr: "Isolation thermique aérienne qui met en valeur la crema",
+      en: "Suspended thermal insulation that showcases rich espresso crema",
+    },
+    pitch: {
+      fr: "Verre borosilicate soufflé léger et résistant aux chocs thermiques : garde le café brûlant à cœur tout en restant tiède entre les doigts.",
+      en: "Lightweight thermal-shock-resistant borosilicate keeps espresso hot inside while staying cool to hold.",
+    },
+    whyWePicked: {
+      fr: [
+        "Design pur sans logo criard, s'accorde avec le bois et le grès",
+        "Passe au lave-vaisselle sans ternir",
+        "Cadeau d'hôte irréprochable à moins de 20 €",
+      ],
+      en: [
+        "Clean unbranded geometry pairs with oak and stoneware",
+        "Dishwasher-safe borosilicate clarity",
+        "Effortless under-$25 gift for coffee lovers",
+      ],
+    },
+    category: "calmhome",
+    recipients: ["analoglover", "gift"],
     budgetTier: 25,
     prices: { EUR: 19.99, USD: 21.99, GBP: 18.99, CAD: 27.99 },
     listPrices: { EUR: 27.99, USD: 29.99, GBP: 24.99, CAD: 34.99 },
@@ -482,640 +1916,122 @@ export const PRODUCTS: Product[] = [
       fr: "verres espresso double paroi borosilicate lot de 4",
       en: "double wall insulated espresso glasses set of 4",
     },
-    bundleSlugs: ["milk-frother-handheld-usb", "digital-coffee-scale-timer"],
+    bundleSlugs: ["digital-coffee-scale-timer", "milk-frother-handheld-usb"],
   },
   {
-    slug: "led-sunset-ambient-lamp",
+    slug: "milk-frother-handheld-usb",
     title: {
-      fr: "Lampe Projecteur Couchant / Ambiance USB",
-      en: "Rotatable Sunset & Warm Ambient LED Lamp",
+      fr: "Fouet Émulsionneur Matcha & Latte Rechargeable USB-C",
+      en: "USB-C Rechargeable Matcha & Microfoam Whisk",
     },
     tagline: {
-      fr: "Transforme un coin lecture ou un bureau en studio chaleureux",
-      en: "Turns any bedroom or desk corner into warm golden hour",
+      fr: "Mousse veloutée pour matcha du soir ou flat white en 15 secondes",
+      en: "Silky ceremonial matcha & oat-latte microfoam in 15 seconds",
     },
     pitch: {
-      fr: "Tête pivotante à 180°, variateur d'intensité et modes de couleurs chaudes pour adoucir l'ambiance du soir sans lumière agressive.",
-      en: "180-degree rotating optical lens with dimmable warm glow—instant cozy atmosphere for bedrooms, video calls, and reading nooks.",
+      fr: "Fouet en acier inoxydable sur batterie lithium USB-C avec support vertical minimaliste : prépare matcha, hojicha et lait d'avoine moussé sans encombrer le plan de travail.",
+      en: "Stainless double-ring whisk with USB-C battery and slim stand—whips lump-free matcha and oat microfoam.",
     },
     whyWePicked: {
       fr: [
-        "Très populaire chez les ados, créateurs et amateurs de déco",
-        "Alimentation USB simple avec télécommande incluse",
-        "Excellent rapport effet waouh / prix sous 25 €",
+        "Pour préparer le matcha en tasse grès visible dans notre scène Déconnexion",
+        "Rechargeable en USB-C (zéro pile jetable)",
+        "Moins de 13 € et utilisé chaque matin",
       ],
       en: [
-        "Massive visual impact for teens, creators, and cozy setups",
-        "USB powered with stepless dimmer & remote",
-        "High perceived value under $25",
+        "Whips the exact stoneware cup of matcha seen in our Detox visual",
+        "USB-C rechargeable—no AA batteries to swap",
+        "Under $15 daily ritual favorite",
       ],
     },
-    category: "home",
-    recipients: ["her", "kids", "him"],
-    budgetTier: 25,
-    prices: { EUR: 18.99, USD: 19.99, GBP: 16.99, CAD: 25.99 },
-    listPrices: { EUR: 26.99, USD: 28.99, GBP: 23.99, CAD: 35.99 },
-    dealPercent: 30,
+    category: "calmhome",
+    recipients: ["minimalist", "analoglover", "gift"],
+    budgetTier: 15,
+    prices: { EUR: 12.9, USD: 13.99, GBP: 11.99, CAD: 17.99 },
+    listPrices: { EUR: 19.99, USD: 19.99, GBP: 16.99, CAD: 24.99 },
+    dealPercent: 35,
     isDeal: true,
-    isNew: true,
-    rating: 4.6,
-    reviewsLabel: "4.6 ★ (5,400+)",
-    badgeEmoji: "🌅",
-    imageUrl: "https://api.openverse.org/v1/images/31fa1e10-0bbc-43ea-97f8-f19f598fcb49/thumb/",
-    asins: { FR: "B09P8HS8CK" },
-    searchQuery: {
-      fr: "lampe projecteur coucher de soleil ambiance led",
-      en: "sunset projection lamp led dimmable",
-    },
-  },
-  {
-    slug: "lcd-drawing-tablet-kids",
-    title: {
-      fr: "Tablette Ardoise Magique LCD Couleur 12\"",
-      en: "12-Inch Color LCD Doodle Drawing Tablet",
-    },
-    tagline: {
-      fr: "Zéro papier gaspillé, zéro lumière bleue, parfaite en voyage",
-      en: "Zero paper mess, eye-safe screen for road trips & flights",
-    },
-    pitch: {
-      fr: "Ultra fine et légère avec bouton d'effacement instantané et verrouillage anti-effacement pour garder les chefs-d'œuvre intacts.",
-      en: "Featherweight screen with pressure-sensitive rainbow lines, one-click erase, and lock switch for car rides and restaurants.",
-    },
-    whyWePicked: {
-      fr: [
-        "Sauve les trajets en train, voiture et restaurant",
-        "Sans batterie à recharger tous les jours (pile bouton longue durée)",
-        "Cadeau d'anniversaire n°1 entre 3 et 9 ans",
-      ],
-      en: [
-        "Lifesaver for restaurants, flights, and long car rides",
-        "No Wi-Fi or harsh backlight—true screen-free creative play",
-        "Reliable crowd-pleaser for ages 3–9",
-      ],
-    },
-    category: "kids",
-    recipients: ["kids"],
-    budgetTier: 25,
-    prices: { EUR: 16.99, USD: 17.99, GBP: 15.99, CAD: 22.99 },
-    isFavorite: true,
     rating: 4.7,
-    reviewsLabel: "4.7 ★ (14,200+)",
-    badgeEmoji: "🎨",
-    imageUrl: "https://api.openverse.org/v1/images/9d0f7057-d94b-4386-b08a-05cf0cd4d762/thumb/",
-    asins: { FR: "B09MM1WRBC" },
+    reviewsLabel: "4.7 ★ (5,100+)",
+    badgeEmoji: "🍵",
+    imageUrl: "https://api.openverse.org/v1/images/e9ef3a9e-a0b5-4d82-a1ef-cbc8f90db90f/thumb/",
+    asins: { FR: "B0F328Y3ZG" },
     searchQuery: {
-      fr: "tablette ecriture lcd couleur enfant 12 pouces",
-      en: "12 inch lcd writing drawing tablet kids",
+      fr: "mousseur a lait matcha electrique usb c",
+      en: "usb c rechargeable matcha milk frother",
     },
-    bundleSlugs: ["dobble-classic-card-game"],
-  },
-  {
-    slug: "foldable-aluminum-laptop-stand",
-    title: {
-      fr: "Support PC Portable Aluminium Pliable",
-      en: "Foldable Aluminum Ergonomic Laptop Stand",
-    },
-    tagline: {
-      fr: "Soulage la nuque au bureau comme en télétravail",
-      en: "Raises your screen to eye level anywhere you work",
-    },
-    pitch: {
-      fr: "Aluminium anodisé solide, 6 hauteurs réglables, patins silicone antidérapants et pochette de transport incluse.",
-      en: "Solid CNC aluminum with 6 height angles, silicone grip pads, and a slim travel sleeve—supports MacBooks & 16-inch laptops.",
-    },
-    whyWePicked: {
-      fr: [
-        "Améliore immédiatement la posture devant l'écran",
-        "Se glisse à plat dans n'importe quel sac à dos",
-        "Meilleure vente télétravail à moins de 25 €",
-      ],
-      en: [
-        "Immediate neck & posture relief for remote workers",
-        "Folds flat into the included felt pouch",
-        "Bestselling WFH upgrade under $25",
-      ],
-    },
-    category: "tech",
-    recipients: ["him", "her", "coworker"],
-    budgetTier: 25,
-    prices: { EUR: 21.99, USD: 22.99, GBP: 19.99, CAD: 29.99 },
-    listPrices: { EUR: 29.99, USD: 32.99, GBP: 26.99, CAD: 39.99 },
-    dealPercent: 27,
-    isDeal: true,
-    isFavorite: true,
-    rating: 4.8,
-    reviewsLabel: "4.8 ★ (18,900+)",
-    badgeEmoji: "💻",
-    imageUrl: "https://api.openverse.org/v1/images/40c5cb30-7108-42c8-8e52-26ff08e5ad6b/thumb/",
-    asins: { FR: "B0D69T4MGW" },
-    searchQuery: {
-      fr: "support pc portable aluminium pliable ergonomique",
-      en: "foldable aluminum laptop stand portable",
-    },
-    bundleSlugs: ["magnetic-cable-organizer-clips", "wool-felt-desk-mat"],
-  },
-  {
-    slug: "interactive-treat-puzzle-dog",
-    title: {
-      fr: "Jeu d'Intelligence & Distributeur Friandises Chien",
-      en: "Interactive Treat Puzzle Toy for Dogs",
-    },
-    tagline: {
-      fr: "15 minutes de jeu mental équivalent à une balade",
-      en: "Mental stimulation that beats boredom in 15 minutes",
-    },
-    pitch: {
-      fr: "Plateaux coulissants et cachettes à soulever pour stimuler l'odorat et ralentir les chiens gloutons.",
-      en: "Multi-stage sliding compartments that challenge your dog's nose and keep high-energy pups happily occupied.",
-    },
-    whyWePicked: {
-      fr: [
-        "Solide et sans petites pièces détachables",
-        "Recommandé par les éducateurs canins contre l'ennui",
-        "Succès garanti auprès des jeunes chiens",
-      ],
-      en: [
-        "Durable food-safe plastic with no loose choking parts",
-        "Great indoor enrichment when weather keeps you inside",
-        "Huge hit for puppies and smart breeds",
-      ],
-    },
-    category: "pets",
-    recipients: ["petlover"],
-    budgetTier: 25,
-    prices: { EUR: 19.49, USD: 19.99, GBP: 17.99, CAD: 26.99 },
-    isFavorite: true,
-    rating: 4.6,
-    reviewsLabel: "4.6 ★ (31,000+)",
-    badgeEmoji: "🧩",
-    imageUrl: "https://api.openverse.org/v1/images/8984907b-4267-46dd-8ce2-012f044d2837/thumb/",
-    asins: { FR: "B087DNTV2V" },
-    searchQuery: {
-      fr: "jeu intelligence chien distributeur friandises",
-      en: "nina ottosson interactive dog treat puzzle",
-    },
-    bundleSlugs: ["silicone-lick-mat-dog-slow-feeder"],
-  },
-  {
-    slug: "wool-felt-desk-mat",
-    title: {
-      fr: "Tapis de Bureau Feutrine Laine XXL",
-      en: "Large Wool Felt Desk Pad Mat (90 × 40 cm)",
-    },
-    tagline: {
-      fr: "Donne instantanément un look studio épuré à votre bureau",
-      en: "Warm minimalist anchor for your keyboard, mouse & notebook",
-    },
-    pitch: {
-      fr: "Surface douce antidérapante qui protège le bois du bureau, amortit le bruit du clavier et réchauffe les poignets.",
-      en: "Soft textured felt protects wood tabletops, dampens keyboard acoustics, and keeps wrists cozy during winter workdays.",
-    },
-    whyWePicked: {
-      fr: [
-        "Change l'esthétique d'un setup en 10 secondes",
-        "Ne gondole pas grâce aux bords cousus/denses",
-        "Parfait avec un clavier mécanique ou un laptop",
-      ],
-      en: [
-        "Instantly elevates a cluttered desk into a clean setup",
-        "Lays flat and softens mechanical keyboard sound",
-        "Pairs cleanly with laptop stands and monitor bars",
-      ],
-    },
-    category: "tech",
-    recipients: ["him", "her", "coworker"],
-    budgetTier: 25,
-    prices: { EUR: 22.9, USD: 23.99, GBP: 19.99, CAD: 31.99 },
-    isNew: true,
-    rating: 4.7,
-    reviewsLabel: "4.7 ★ (4,900+)",
-    badgeEmoji: "🖥️",
-    imageUrl: "https://api.openverse.org/v1/images/d390c832-728e-4c8b-afe7-24ad9797829b/thumb/",
-    asins: { FR: "B09V2PL6G5" },
-    searchQuery: {
-      fr: "tapis de bureau feutrine laine xxl",
-      en: "large wool felt desk pad mat",
-    },
-    bundleSlugs: ["foldable-aluminum-laptop-stand", "magnetic-cable-organizer-clips"],
-  },
-
-  // ================= UNDER 50 =================
-  {
-    slug: "led-monitor-light-bar",
-    title: {
-      fr: "Barre Lumineuse Écran LED Sans Reflet",
-      en: "Asymmetric LED Monitor Light Bar with Wireless Dial",
-    },
-    tagline: {
-      fr: "Éclaire le bureau sans jamais éblouir l'écran",
-      en: "Illuminates your workspace with zero screen glare",
-    },
-    pitch: {
-      fr: "Se clipse sur le haut de l'écran, libère la place d'une lampe classique et permet de régler chaleur et intensité facilement.",
-      en: "Clamps effortlessly onto any monitor, frees up desk space, and offers stepless color temperature from crisp focus to warm evening light.",
-    },
-    whyWePicked: {
-      fr: [
-        "La mise à niveau télétravail préférée des développeurs et designers",
-        "Optique asymétrique : zéro reflet sur dalle brillante ou mate",
-        "Alimentation directe sur port USB de l'écran ou du PC",
-      ],
-      en: [
-        "Top WFH productivity upgrade for engineers and creators",
-        "Asymmetric optics eliminate monitor reflection",
-        "USB-powered with zero desk footprint",
-      ],
-    },
-    category: "tech",
-    recipients: ["him", "her", "coworker"],
-    budgetTier: 50,
-    prices: { EUR: 39.99, USD: 42.99, GBP: 36.99, CAD: 54.99 },
-    listPrices: { EUR: 54.99, USD: 59.99, GBP: 49.99, CAD: 69.99 },
-    dealPercent: 27,
-    isDailyPick: true,
-    isDeal: true,
-    isFavorite: true,
-    rating: 4.8,
-    reviewsLabel: "4.8 ★ (7,600+)",
-    badgeEmoji: "💡",
-    imageUrl: "https://api.openverse.org/v1/images/0aaeb9b2-ef19-49dd-8fc2-17ac73e37538/thumb/",
-    asins: { FR: "B0D99ZNDMK" },
-    searchQuery: {
-      fr: "barre lumineuse ecran led sans reflet",
-      en: "led monitor light bar asymmetric glare free",
-    },
-    bundleSlugs: ["wool-felt-desk-mat", "magnetic-cable-organizer-clips"],
-  },
-  {
-    slug: "digital-coffee-scale-timer",
-    title: {
-      fr: "Balance Café Précision 0,1g avec Minuteur",
-      en: "0.1g Precision Digital Coffee Scale with Timer",
-    },
-    tagline: {
-      fr: "Réussissez vos extractions espresso et V60 à chaque tasse",
-      en: "Dial in consistent espresso shots and pour-overs every morning",
-    },
-    pitch: {
-      fr: "Affichage LED invisible au repos, tapis silicone étanche, charge USB-C et chronomètre intégré au dixième de gramme.",
-      en: "Sleek matte-black hidden LED display, waterproof silicone pad, USB-C rechargeable battery, and built-in brew timer.",
-    },
-    whyWePicked: {
-      fr: [
-        "Précision 0,1 g indispensable pour le café de spécialité",
-        "Look minimaliste qui s'intègre devant n'importe quelle machine",
-        "Cadeau bluffant sous 50 € pour un passionné de café",
-      ],
-      en: [
-        "0.1g accuracy elevates any espresso or pour-over setup",
-        "Minimalist hidden LED looks twice its price",
-        "One of the highest-rated gifts for coffee lovers under $50",
-      ],
-    },
-    category: "kitchen",
-    recipients: ["him", "her"],
-    budgetTier: 50,
-    prices: { EUR: 32.99, USD: 34.99, GBP: 29.99, CAD: 44.99 },
-    listPrices: { EUR: 44.99, USD: 46.99, GBP: 39.99, CAD: 59.99 },
-    dealPercent: 27,
-    isDeal: true,
-    isFavorite: true,
-    rating: 4.8,
-    reviewsLabel: "4.8 ★ (6,100+)",
-    badgeEmoji: "⚖️",
-    imageUrl: "https://api.openverse.org/v1/images/6b019b32-e1e5-40d0-9fe9-e6c22ca964a4/thumb/",
-    asins: { FR: "B0BNL5JCVR" },
-    searchQuery: {
-      fr: "balance cafe precision 0.1g minuteur usb c",
-      en: "digital coffee scale 0.1g timer usb c",
-    },
-    bundleSlugs: ["double-wall-espresso-glasses", "milk-frother-handheld-usb"],
-  },
-  {
-    slug: "lego-creator-3in1-space-astronaut",
-    title: {
-      fr: "Coffret Construction Espace 3-en-1 (647 pièces)",
-      en: "3-in-1 Space Astronaut Building Set (647 Pieces)",
-    },
-    tagline: {
-      fr: "3 modèles à construire : astronaute, chien spatial ou jet",
-      en: "Rebuilds into an astronaut, space dog, or sleek viper jet",
-    },
-    pitch: {
-      fr: "Un set articulé avec visière dorée et réacteur dorsal qui se reconstruit de trois façons différentes pour tripler la durée de jeu.",
-      en: "Poseable astronaut with golden visor and jetpack that rebuilds into two extra models—hours of screen-free creativity for ages 9+.",
-    },
-    whyWePicked: {
-      fr: [
-        "3 constructions distinctes dans une seule boîte",
-        "Superbe objet déco sur une étagère une fois monté",
-        "Très forte note parents & collectionneurs",
-      ],
-      en: [
-        "Triple replay value with 3 official builds in one box",
-        "Display-worthy shelf piece when finished",
-        "Loved by both kids 9+ and adult builders",
-      ],
-    },
-    category: "kids",
-    recipients: ["kids", "him"],
-    budgetTier: 50,
-    prices: { EUR: 44.99, USD: 47.99, GBP: 39.99, CAD: 59.99 },
-    listPrices: { EUR: 49.99, USD: 54.99, GBP: 44.99, CAD: 69.99 },
-    dealPercent: 13,
-    isFavorite: true,
-    rating: 4.9,
-    reviewsLabel: "4.9 ★ (5,800+)",
-    badgeEmoji: "🚀",
-    imageUrl: "https://api.openverse.org/v1/images/1463548f-09ae-4648-b68f-70ce06969c65/thumb/",
-    asins: { FR: "B0CFW2SH2H" },
-    searchQuery: {
-      fr: "lego creator 3 en 1 astronaute espace 31152",
-      en: "lego creator 3 in 1 space astronaut 31152",
-    },
-  },
-  {
-    slug: "sherpa-weighted-throw-blanket",
-    title: {
-      fr: "Plaid Sherpa Réversible Ultra Doux 150×200 cm",
-      en: "Ultra-Plush Reversible Sherpa Fleece Throw Blanket",
-    },
-    tagline: {
-      fr: "Le confort absolu pour les soirées film d'hiver",
-      en: "Instant couch comfort for movie nights & cold mornings",
-    },
-    pitch: {
-      fr: "Flanelle velours d'un côté, laine sherpa moelleuse de l'autre—lavable en machine sans boulocher.",
-      en: "Velvety micro-fleece on one side, cloud-soft sherpa on the other—machine washable and anti-pilling.",
-    },
-    whyWePicked: {
-      fr: [
-        "Cadeau cocooning sans prise de risque sur la taille",
-        "Reste doux même après de nombreux lavages",
-        "Très populaire pour Noël et les crémaillères",
-      ],
-      en: [
-        "Zero sizing guesswork—every household loves an extra throw",
-        "Stays fluffy without shedding after washing",
-        "Holiday & housewarming bestseller under $50",
-      ],
-    },
-    category: "home",
-    recipients: ["her", "him", "coworker"],
-    budgetTier: 50,
-    prices: { EUR: 34.9, USD: 36.99, GBP: 29.99, CAD: 46.99 },
-    isNew: true,
-    rating: 4.8,
-    reviewsLabel: "4.8 ★ (12,400+)",
-    badgeEmoji: "🛋️",
-    imageUrl: "https://api.openverse.org/v1/images/60cbcaf0-7fa8-4ffd-8417-ae3cc7d79c22/thumb/",
-    asins: { FR: "B0FK58HJQH" },
-    searchQuery: {
-      fr: "plaid sherpa reversible grand format canape",
-      en: "reversible sherpa fleece throw blanket large",
-    },
-    bundleSlugs: ["wax-sealed-soy-candle-amber-jar"],
-  },
-  {
-    slug: "automatic-cat-laser-motion-toy",
-    title: {
-      fr: "Jouet Chat Interactif Détecteur de Mouvement",
-      en: "Rechargeable Motion-Activated Cat Laser & Feather Toy",
-    },
-    tagline: {
-      fr: "Se déclenche tout seul quand votre chat passe devant",
-      en: "Auto-activates when your cat walks by while you work",
-    },
-    pitch: {
-      fr: "Trajectoires aléatoires silencieuses, arrêt automatique après 15 minutes pour préserver l'intérêt et batterie USB rechargeable.",
-      en: "Whisper-quiet randomized motion patterns with smart auto-shutoff and USB-C charging so indoor cats stay active.",
-    },
-    whyWePicked: {
-      fr: [
-        "Sauve vos visioconférences quand votre chat réclame à jouer",
-        "S'éteint seul pour ne pas épuiser l'animal",
-        "Batterie rechargeable : zéro pile à racheter",
-      ],
-      en: [
-        "Keeps indoor cats entertained during Zoom calls",
-        "Smart 15-minute cycle prevents overstimulation",
-        "USB rechargeable convenience",
-      ],
-    },
-    category: "pets",
-    recipients: ["petlover"],
-    budgetTier: 50,
-    prices: { EUR: 29.99, USD: 31.99, GBP: 26.99, CAD: 39.99 },
-    listPrices: { EUR: 39.99, USD: 42.99, GBP: 34.99, CAD: 49.99 },
-    dealPercent: 25,
-    isDeal: true,
-    rating: 4.5,
-    reviewsLabel: "4.5 ★ (3,900+)",
-    badgeEmoji: "🐈",
-    imageUrl: "https://api.openverse.org/v1/images/765b8def-d611-4394-9a52-945cdd080f9a/thumb/",
-    searchQuery: {
-      fr: "jouet interactif chat rechargeable automatique",
-      en: "rechargeable motion activated cat toy interactive",
-    },
-  },
-  {
-    slug: "magnetic-tiles-60-piece-starter",
-    title: {
-      fr: "Tuiles Magnétiques de Construction (60 pièces)",
-      en: "Translucent Magnetic Building Tiles (60-Piece Set)",
-    },
-    tagline: {
-      fr: "Le jouet STEM que les enfants utilisent de 3 à 9 ans",
-      en: "The open-ended STEM toy kids keep playing with for years",
-    },
-    pitch: {
-      fr: "Pièces translucides colorées aux aimants rivetés sécurisés pour bâtir châteaux, fusées et pistes à billes devant la fenêtre.",
-      en: "Rivet-secured translucent magnetic tiles that catch sunlight—builds castles, garages, and geometric towers for years.",
-    },
-    whyWePicked: {
-      fr: [
-        "Plastique ABS renforcé et aimants scellés par ultrasons",
-        "Encourage la géométrie et l'imagination sans écran",
-        "Compatible avec les grandes marques de tuiles magnétiques",
-      ],
-      en: [
-        "Ultrasonically sealed ABS tiles for safety",
-        "Sparks spatial thinking and creative play",
-        "Expands easily with other standard tile sets",
-      ],
-    },
-    category: "kids",
-    recipients: ["kids"],
-    budgetTier: 50,
-    prices: { EUR: 36.99, USD: 39.99, GBP: 33.99, CAD: 49.99 },
-    isFavorite: true,
-    rating: 4.8,
-    reviewsLabel: "4.8 ★ (16,500+)",
-    badgeEmoji: "🔷",
-    imageUrl: "https://api.openverse.org/v1/images/57112c3d-0bb2-437c-9f4f-5a6981d4f431/thumb/",
-    asins: { FR: "B0F2N9752K" },
-    searchQuery: {
-      fr: "tuiles magnetiques construction enfant 60 pieces",
-      en: "magnetic building tiles 60 pieces kids stem",
-    },
-  },
-
-  // ================= UNDER 100 =================
-  {
-    slug: "gan-65w-3port-fast-charger-kit",
-    title: {
-      fr: "Chargeur GaN 65W 3 Ports + Câble Tressé 100W",
-      en: "65W GaN 3-Port Compact Charger + 100W Cable",
-    },
-    tagline: {
-      fr: "Un seul mini bloc pour charger MacBook, iPhone et écouteurs",
-      en: "One pocket charger powers your laptop, phone & earbuds",
-    },
-    pitch: {
-      fr: "Technologie GaN haute efficacité qui chauffe peu et remplace trois chargeurs encombrants dans votre sac de voyage.",
-      en: "Cool-running GaN tech replaces three bulky bricks with one pocket-sized 3-port powerhouse.",
-    },
-    whyWePicked: {
-      fr: [
-        "Indispensable pour voyageurs et télétravailleurs",
-        "Délivre 65W réels en USB-C Power Delivery",
-        "Cadeau tech ultra pratique que personne n'oublie dans un tiroir",
-      ],
-      en: [
-        "Travel essential for laptops, tablets, and phones",
-        "True 65W USB-C Power Delivery output",
-        "Practical tech gift that gets daily use",
-      ],
-    },
-    category: "tech",
-    recipients: ["him", "her", "coworker"],
-    budgetTier: 50,
-    prices: { EUR: 35.99, USD: 37.99, GBP: 32.99, CAD: 49.99 },
-    listPrices: { EUR: 49.99, USD: 54.99, GBP: 44.99, CAD: 64.99 },
-    dealPercent: 28,
-    isDeal: true,
-    rating: 4.8,
-    reviewsLabel: "4.8 ★ (11,300+)",
-    badgeEmoji: "⚡",
-    imageUrl: "https://api.openverse.org/v1/images/5c1aa326-c277-4958-8f08-1891f548f4fd/thumb/",
-    asins: { FR: "B091BRJSRN" },
-    searchQuery: {
-      fr: "chargeur gan 65w 3 ports usb c",
-      en: "65w gan 3 port usb c charger",
-    },
+    bundleSlugs: ["double-wall-espresso-glasses", "digital-coffee-scale-timer"],
   },
   {
     slug: "smart-temperature-control-mug",
     title: {
-      fr: "Mug Chauffant Intelligent avec Base Sans Fil",
-      en: "Smart Temperature-Controlled Mug with Coaster",
+      fr: "Tasse Céramique Mate à Température Régulée + Sous-Tasse",
+      en: "Matte Ceramic Temperature-Control Desk Mug & Coaster",
     },
     tagline: {
-      fr: "Votre café reste à la température idéale jusqu'à la dernière gorgée",
-      en: "Keeps coffee at your exact preferred temperature for hours",
+      fr: "Maintient filtre ou thé à 57 °C exacts pendant vos sessions d'écriture",
+      en: "Holds pour-over coffee or tea at 57°C throughout deep work",
     },
     pitch: {
-      fr: "En acier inoxydable mat avec base chauffante discrète qui maintient votre thé ou café à 55°C–65°C pendant toute la matinée.",
-      en: "Matte ceramic-coated stainless mug + wireless coaster keeps coffee or tea at your ideal drinking temperature all morning.",
+      fr: "Revêtement céramique noir mat au toucher minéral (exactement dans l'esprit de notre bureau Setup IA) posé sur sa base chauffante discrète.",
+      en: "Mineral-matte black ceramic mug paired with a low-profile warming coaster—keeps your cup hot through two-hour focus blocks.",
     },
     whyWePicked: {
       fr: [
-        "Met fin au café froid oublié entre deux réunions",
-        "Design premium sur un bureau",
-        "Cadeau haut de gamme très apprécié sous 100 €",
+        "Rappelle la tasse noire mate posée sur sous-verre bois de notre scène IA",
+        "Fini le café refroidi oublié en pleine session de code ou lecture",
+        "Superbe cadeau haut de gamme sous 100 €",
       ],
       en: [
-        "Solves the cold-coffee-during-meetings problem forever",
-        "Looks sleek on any modern desk",
-        "Memorable luxury-feel gift under $100",
+        "Echoes the matte-black espresso cup in our AI Productivity Desk visual",
+        "Ends lukewarm forgotten coffee during deep work",
+        "Elevated studio gift under $100",
       ],
     },
-    category: "kitchen",
-    recipients: ["her", "him", "coworker"],
+    category: "calmhome",
+    recipients: ["creator", "analoglover", "gift"],
     budgetTier: 100,
     prices: { EUR: 79.99, USD: 84.99, GBP: 74.99, CAD: 109.99 },
     listPrices: { EUR: 99.99, USD: 109.99, GBP: 89.99, CAD: 129.99 },
     dealPercent: 20,
     isDeal: true,
-    isFavorite: true,
     rating: 4.6,
     reviewsLabel: "4.6 ★ (4,200+)",
     badgeEmoji: "♨️",
     imageUrl: "https://api.openverse.org/v1/images/982b40d2-906a-4cfa-8591-6a5e5bd303d5/thumb/",
     searchQuery: {
-      fr: "mug chauffant intelligent tasse cafe bureau",
-      en: "smart temperature control coffee mug warmer",
-    },
-  },
-  {
-    slug: "portable-photo-printer-pocket",
-    title: {
-      fr: "Mini Imprimante Photo Poche Bluetooth",
-      en: "Pocket Bluetooth Instant Photo Printer",
-    },
-    tagline: {
-      fr: "Imprimez vos souvenirs smartphone en autocollants sans encre",
-      en: "Print peel-and-stick smartphone memories anywhere, ink-free",
-    },
-    pitch: {
-      fr: "Utilise la technologie thermique ZINK sans cartouche d'encre pour imprimer des photos résistantes en 45 secondes depuis iOS ou Android.",
-      en: "Zero-ink ZINK thermal printing turns phone snapshots into smudge-proof 2×3\" sticker prints in seconds.",
-    },
-    whyWePicked: {
-      fr: [
-        "Carton plein auprès des ados, couples et voyageurs",
-        "Pas d'encre à gérer, papier autocollant simple",
-        "Très photogénique à offrir avec un paquet de papier photo",
-      ],
-      en: [
-        "Huge favorite for teens, couples, and scrapbookers",
-        "No messy ink cartridges required",
-        "Easy bundle opportunity with extra ZINK photo paper",
-      ],
-    },
-    category: "tech",
-    recipients: ["her", "kids"],
-    budgetTier: 100,
-    prices: { EUR: 89.99, USD: 89.99, GBP: 79.99, CAD: 119.99 },
-    isNew: true,
-    rating: 4.6,
-    reviewsLabel: "4.6 ★ (7,900+)",
-    badgeEmoji: "📸",
-    imageUrl: "https://api.openverse.org/v1/images/132b5369-8c0f-4333-9f1b-8e3b5f5844df/thumb/",
-    searchQuery: {
-      fr: "mini imprimante photo poche bluetooth zink",
-      en: "pocket bluetooth photo printer zink",
+      fr: "mug chauffant intelligent ceramique noir mat",
+      en: "matte black smart temperature control coffee mug",
     },
   },
   {
     slug: "essential-oil-stone-diffuser",
     title: {
-      fr: "Diffuseur Huiles Essentielles Céramique Mate",
-      en: "Handcrafted Matte Ceramic Ultrasonic Diffuser",
+      fr: "Diffuseur Ultrasonique en Grès Céramique Mat Artisanal",
+      en: "Handcrafted Matte Stoneware Ultrasonic Aroma Diffuser",
     },
     tagline: {
-      fr: "Objet déco apaisant avec brume ultra-fine et minuterie",
-      en: "Sculptural home accent with whisper-quiet mist & timer",
+      fr: "Sculpture minérale silencieuse pour parfumer bureau ou chambre",
+      en: "Sculptural stoneware vessel with whisper-quiet botanical mist",
     },
     pitch: {
-      fr: "Coque en céramique artisanale, lumière d'ambiance optionnelle et arrêt automatique quand le réservoir est vide.",
-      en: "Matte stoneware cover with subtle warm glow, continuous or intermittent misting, and automatic shutoff.",
+      fr: "Dôme en céramique poreuse couleur craie/sable posé sur base discrète : diffuse cèdre, hinoki ou lavande sans ressembler à un appareil électronique.",
+      en: "Chalk-matte stoneware cover diffuses cedarwood, hinoki, or lavender mist while looking like handmade pottery.",
     },
     whyWePicked: {
       fr: [
-        "Ressemble à une pièce de créateur, pas à un gadget en plastique",
-        "Silencieux pour chambre ou salon",
-        "Cadeau bien-être élégant sous 100 €",
+        "Texture céramique mate identique aux ateliers scandinaves",
+        "Silencieux (< 24 dB) avec arrêt automatique",
+        "Objet déco apaisant et durable",
       ],
       en: [
-        "Looks like artisanal ceramic decor rather than plastic tech",
-        "Whisper-quiet for bedrooms and yoga corners",
-        "Elevated wellness gift under $100",
+        "Tactile stoneware texture blends seamlessly with oak & linen",
+        "Sub-24dB operation with automatic waterless shutoff",
+        "Feels like boutique ceramic design rather than plastic",
       ],
     },
-    category: "home",
-    recipients: ["her", "coworker"],
+    category: "calmhome",
+    recipients: ["minimalist", "gift"],
     budgetTier: 100,
     prices: { EUR: 64.9, USD: 69.99, GBP: 59.99, CAD: 89.99 },
     rating: 4.7,
@@ -1123,1257 +2039,134 @@ export const PRODUCTS: Product[] = [
     badgeEmoji: "🌿",
     imageUrl: "https://api.openverse.org/v1/images/02f2c4c5-a936-4673-8dd2-c0497f60a34b/thumb/",
     searchQuery: {
-      fr: "diffuseur huiles essentielles ceramique mate",
-      en: "matte ceramic ultrasonic essential oil diffuser",
+      fr: "diffuseur huiles essentielles ceramique mate gres",
+      en: "matte ceramic stoneware essential oil diffuser",
     },
+    bundleSlugs: ["wax-sealed-soy-candle-amber-jar"],
   },
   {
-    slug: "pet-camera-treat-tosser-wifi",
+    slug: "wax-sealed-soy-candle-amber-jar",
     title: {
-      fr: "Caméra Wi-Fi Animaux Full HD Audio Bidirectionnel",
-      en: "Full HD Wi-Fi Pet Camera with Night Vision & Audio",
+      fr: "Bougie Apothicaire Cire de Soja Naturelle en Verre Ambré",
+      en: "Apothecary Amber Glass Natural Soy Candle (Cedar & Fig)",
     },
     tagline: {
-      fr: "Vérifiez que votre compagnon va bien et parlez-lui à distance",
-      en: "Check in on your dog or cat and talk to them from anywhere",
+      fr: "45 heures de flamme propre aux notes boisées d'atelier",
+      en: "45-hour clean cotton-wick burn with warm woody notes",
     },
     pitch: {
-      fr: "Grand angle 360°, vision nocturne nette, détection d'aboiement et audio clair sur smartphone sans abonnement obligatoire.",
-      en: "360-degree pan-tilt view, crisp night vision, motion/bark alerts, and two-way audio with local microSD support.",
+      fr: "Coulée en cire végétale sans paraffine dans un flacon d'apothicaire ambré réutilisable, mèche coton non blanchie et coffret kraft épuré.",
+      en: "Hand-poured plant soy wax in a reusable amber apothecary jar with unbleached cotton wick and kraft box.",
     },
     whyWePicked: {
       fr: [
-        "Rassure immédiatement les propriétaires qui partent au bureau",
-        "Fonctionne avec carte microSD sans abonnement mensuel forcé",
-        "Cadeau mémorable pour amoureux des animaux",
+        "Signal olfactif idéal pour marquer la fin de la journée de travail",
+        "Flacon ambré sobre qui s'intègre sur tout bureau ou étagère",
+        "Valeur sûre prête à offrir à moins de 15 €",
       ],
       en: [
-        "Peace of mind for pet parents returning to the office",
-        "Works with microSD storage—no mandatory monthly fee",
-        "Standout practical gift under $100",
+        "Evening ritual cue to close the laptop and unwind",
+        "Minimalist apothecary jar suits every room",
+        "Effortless gift under $15",
       ],
     },
-    category: "pets",
-    recipients: ["petlover", "her", "him"],
-    budgetTier: 100,
-    prices: { EUR: 59.99, USD: 64.99, GBP: 54.99, CAD: 79.99 },
-    listPrices: { EUR: 79.99, USD: 84.99, GBP: 69.99, CAD: 99.99 },
-    dealPercent: 25,
-    isDeal: true,
-    rating: 4.7,
-    reviewsLabel: "4.7 ★ (19,400+)",
-    badgeEmoji: "📷",
-    imageUrl: "https://api.openverse.org/v1/images/d43ff38d-657e-4db4-afac-11fa87ff3aa4/thumb/",
-    searchQuery: {
-      fr: "camera surveillance animaux wifi 360 interieur",
-      en: "360 wifi pet camera indoor two way audio",
-    },
-  },
-
-  // ================= UNDER 150 =================
-  {
-    slug: "mechanical-keyboard-wireless-75",
-    title: {
-      fr: "Clavier Mécanique Compact 75% Sans Fil Hot-Swap",
-      en: "75% Wireless Gasket-Mount Mechanical Keyboard",
-    },
-    tagline: {
-      fr: "Frappe feutrée de studio, Bluetooth + 2,4 GHz, Mac & Windows",
-      en: "Creamy acoustic typing with tri-mode wireless for Mac & PC",
-    },
-    pitch: {
-      fr: "Format compact 75% avec molette de volume métal, mousses acoustiques et switchs lubrifiés remplaçables à chaud.",
-      en: "Compact 75% layout with aluminum volume knob, layered sound-dampening foam, and hot-swappable pre-lubed switches.",
-    },
-    whyWePicked: {
-      fr: [
-        "Qualité de frappe digne des claviers custom à 250 €",
-        "Compatible nativement macOS et Windows",
-        "Le cadeau ultime pour développeur, rédacteur ou gamer",
-      ],
-      en: [
-        "Custom-keyboard acoustics at half the boutique price",
-        "Seamless Mac/Windows layout switch",
-        "Dream gift for developers, writers, and gamers",
-      ],
-    },
-    category: "tech",
-    recipients: ["him", "her"],
-    budgetTier: 150,
-    prices: { EUR: 109.99, USD: 114.99, GBP: 99.99, CAD: 149.99 },
-    listPrices: { EUR: 139.99, USD: 149.99, GBP: 124.99, CAD: 179.99 },
-    dealPercent: 21,
-    isDeal: true,
-    isFavorite: true,
-    rating: 4.8,
-    reviewsLabel: "4.8 ★ (3,400+)",
-    badgeEmoji: "⌨️",
-    imageUrl: "https://api.openverse.org/v1/images/544eccf4-565a-4937-9a6c-dd3bb48ef027/thumb/",
-    searchQuery: {
-      fr: "clavier mecanique 75 sans fil gasket hot swap",
-      en: "75 percent wireless gasket mechanical keyboard",
-    },
-    bundleSlugs: ["wool-felt-desk-mat", "led-monitor-light-bar"],
-  },
-  {
-    slug: "compact-digital-air-fryer-5l",
-    title: {
-      fr: "Friteuse Sans Huile Compacte 5,5L avec Fenêtre",
-      en: "5.5L Compact Air Fryer with Viewing Window",
-    },
-    tagline: {
-      fr: "Croustillant express en 15 min avec fenêtre de contrôle",
-      en: "Crispy weeknight meals in half the time with clear window",
-    },
-    pitch: {
-      fr: "Panier antiadhésif sans PFOA compatible lave-vaisselle, 8 programmes prédéfinis et fenêtre éclairée pour surveiller la cuisson.",
-      en: "Dishwasher-safe PFOA-free basket, 8 one-touch presets, and an illuminated window so you never over-crisp dinner.",
-    },
-    whyWePicked: {
-      fr: [
-        "La fenêtre évite d'ouvrir le tiroir toutes les 3 minutes",
-        "Format familial parfait sans encombrer le plan de travail",
-        "Meilleur cadeau maison pratique pour couple ou étudiant",
-      ],
-      en: [
-        "Viewing window eliminates guesswork mid-cook",
-        "Generous 5.5L basket with compact countertop footprint",
-        "Most-gifted kitchen upgrade for couples and grads",
-      ],
-    },
-    category: "kitchen",
-    recipients: ["her", "him", "coworker"],
-    budgetTier: 150,
-    prices: { EUR: 119.99, USD: 119.99, GBP: 104.99, CAD: 149.99 },
-    listPrices: { EUR: 149.99, USD: 149.99, GBP: 129.99, CAD: 189.99 },
-    dealPercent: 20,
-    isDeal: true,
-    isFavorite: true,
-    rating: 4.8,
-    reviewsLabel: "4.8 ★ (22,100+)",
-    badgeEmoji: "🍟",
-    imageUrl: "https://api.openverse.org/v1/images/8fe657f4-ea3d-4bfc-b819-3605b5720eb9/thumb/",
-    searchQuery: {
-      fr: "air fryer friteuse sans huile 5l fenetre",
-      en: "5.5 qt air fryer viewing window",
-    },
-  },
-  {
-    slug: "wooden-balance-board-kids-family",
-    title: {
-      fr: "Planche d'Équilibre Courbée Bois Hêtre + Feutrine",
-      en: "Curved Beechwood Balance Board with Felt Base",
-    },
-    tagline: {
-      fr: "Pont, toboggan, bascule ou planche de fitness jusqu'à 200 kg",
-      en: "Open-ended rocker, bridge & balance trainer up to 440 lbs",
-    },
-    pitch: {
-      fr: "Fabriquée en hêtre laminé avec feutrine antidérapante silencieuse dessous pour protéger le parquet et encourager le mouvement.",
-      en: "Curved natural beechwood with acoustic floor-protecting felt underside—used for creative play by kids and mobility by adults.",
-    },
-    whyWePicked: {
-      fr: [
-        "Inspirée Montessori : sert autant aux enfants qu'aux parents",
-        "Feutrine intégrée qui préserve le parquet et réduit le bruit",
-        "Objet intemporel qui ne prend pas la poussière",
-      ],
-      en: [
-        "Montessori classic loved by toddlers, tweens, and parents",
-        "Protective felt bottom saves hardwood floors",
-        "Heirloom-grade wood build for big birthdays",
-      ],
-    },
-    category: "kids",
-    recipients: ["kids"],
-    budgetTier: 150,
-    prices: { EUR: 104.9, USD: 109.99, GBP: 94.99, CAD: 139.99 },
-    rating: 4.9,
-    reviewsLabel: "4.9 ★ (2,700+)",
-    badgeEmoji: "🪵",
-    imageUrl: "https://api.openverse.org/v1/images/6ec6b535-f266-4d7d-8151-c21f9787fd1d/thumb/",
-    searchQuery: {
-      fr: "planche equilibre bois enfant feutrine montessori",
-      en: "wooden balance board felt bottom kids",
-    },
-  },
-  {
-    slug: "automatic-wifi-pet-feeder-4l",
-    title: {
-      fr: "Distributeur Croquettes Automatique Wi-Fi 4L Inox",
-      en: "4L Wi-Fi Smart Pet Feeder with Stainless Bowl",
-    },
-    tagline: {
-      fr: "Programmez des portions exactes depuis votre téléphone",
-      en: "Schedule exact meal portions from your phone anywhere",
-    },
-    pitch: {
-      fr: "Réservoir hermétique anti-humidité, double alimentation secteur + piles de secours et bol inox hygiénique.",
-      en: "Airtight desiccant hopper, backup battery power, app meal schedules, and hygienic stainless steel bowl.",
-    },
-    whyWePicked: {
-      fr: [
-        "Fini les réveils à 5h30 du matin pour les croquettes",
-        "Secours sur piles en cas de coupure de courant",
-        "Grand cadeau utile pour tout foyer avec chat ou petit chien",
-      ],
-      en: [
-        "Stops 5 AM wake-up meows for breakfast",
-        "Battery backup keeps meals running during outages",
-        "Life-changing gift for cat or small-dog owners",
-      ],
-    },
-    category: "pets",
-    recipients: ["petlover"],
-    budgetTier: 150,
-    prices: { EUR: 109.99, USD: 114.99, GBP: 99.99, CAD: 144.99 },
-    rating: 4.7,
-    reviewsLabel: "4.7 ★ (8,800+)",
-    badgeEmoji: "🥣",
-    imageUrl: "https://api.openverse.org/v1/images/29b10f40-f304-4f0a-a5cd-de17e36577aa/thumb/",
-    searchQuery: {
-      fr: "distributeur croquettes automatique wifi chat inox",
-      en: "wifi automatic cat feeder stainless steel bowl",
-    },
-  },
-  // ================= EXTRA HIGH-CONVERSION BESTSELLERS =================
-  {
-    slug: "silicone-air-fryer-liners-set",
-    title: {
-      fr: "Lot de 2 Moules Silicone Réutilisables Air Fryer",
-      en: "Reusable Silicone Air Fryer Basket Liners (2-Pack)",
-    },
-    tagline: {
-      fr: "Fini de récurer le panier de l'air fryer après chaque repas",
-      en: "Zero scrubbing—keeps your air fryer spotless every night",
-    },
-    pitch: {
-      fr: "Silicone alimentaire épais avec rainures d'écoulement d'huile et poignées anti-brûlure, passe au lave-vaisselle.",
-      en: "Thick food-grade silicone with grease-draining ridges and cool-touch handles—dishwasher safe and reusable.",
-    },
-    whyWePicked: {
-      fr: [
-        "L'accessoire n°1 le plus acheté par tous les propriétaires d'air fryer",
-        "Économise des dizaines de feuilles de papier cuisson",
-        "Cadeau cuisine malin à moins de 15 €",
-      ],
-      en: [
-        "Top impulse add-on for every air fryer owner",
-        "Replaces hundreds of disposable parchment liners",
-        "Easy under-$15 kitchen stocking stuffer",
-      ],
-    },
-    category: "kitchen",
-    recipients: ["her", "him", "coworker"],
+    category: "calmhome",
+    recipients: ["minimalist", "gift"],
     budgetTier: 15,
-    prices: { EUR: 11.99, USD: 12.99, GBP: 10.99, CAD: 16.99 },
-    listPrices: { EUR: 16.99, USD: 17.99, GBP: 14.99, CAD: 21.99 },
-    dealPercent: 29,
+    prices: { EUR: 13.9, USD: 13.99, GBP: 12.5, CAD: 18.99 },
+    rating: 4.7,
+    reviewsLabel: "4.7 ★ (3,800+)",
+    badgeEmoji: "🕯️",
+    imageUrl: "https://api.openverse.org/v1/images/aa66ddcb-a00f-4ae2-821f-7efb4fe4d3ee/thumb/",
+    asins: { FR: "B0HN4WGVBH" },
+    searchQuery: {
+      fr: "bougie cire de soja pot ambre bois de santal",
+      en: "amber jar natural soy candle sandalwood cedar",
+    },
+  },
+  {
+    slug: "led-sunset-ambient-lamp",
+    title: {
+      fr: "Lampe Halo Lumière Dorée Orientable (Golden Hour 2200K)",
+      en: "Warm Golden-Hour Optical Halo Ambient Lamp",
+    },
+    tagline: {
+      fr: "Projette un rayon de soleil couchant chaud sur un mur en chaux",
+      en: "Casts warm golden-hour sunlight across plaster & wood walls",
+    },
+    pitch: {
+      fr: "Lentille optique en verre épais et fût aluminium orientable à variateur continu : recrée la lumière rasante de fin d'après-midi même en plein mois de janvier.",
+      en: "Thick optical glass lens on a minimalist aluminum stem recreates soft late-afternoon sunbeams indoors.",
+    },
+    whyWePicked: {
+      fr: [
+        "Remplace les plafonniers blancs froids par un halo ambré reposant",
+        "Intensité réglable pour coin lecture ou écoute vinyle",
+        "Moins de 20 € en offre actuelle",
+      ],
+      en: [
+        "Replaces harsh overhead lighting with calm golden warmth",
+        "Stepless dimming for vinyl listening or reading corners",
+        "Under $20 mood upgrade",
+      ],
+    },
+    category: "calmhome",
+    recipients: ["minimalist", "creator", "gift"],
+    budgetTier: 25,
+    prices: { EUR: 18.99, USD: 19.99, GBP: 16.99, CAD: 25.99 },
+    listPrices: { EUR: 26.99, USD: 28.99, GBP: 23.99, CAD: 35.99 },
+    dealPercent: 30,
     isDeal: true,
-    rating: 4.7,
-    reviewsLabel: "4.7 ★ (19,200+)",
-    badgeEmoji: "🥘",
-    imageUrl: "https://api.openverse.org/v1/images/cf658136-f73c-444d-b1d4-5bb2315a1ac1/thumb/",
-    asins: { FR: "B0F9K9YNKH" },
-    searchQuery: {
-      fr: "moule silicone air fryer reutilisable lot de 2",
-      en: "reusable silicone air fryer liners 2 pack",
-    },
-    bundleSlugs: ["compact-digital-air-fryer-5l"],
-  },
-  {
-    slug: "electric-wine-opener-rechargeable",
-    title: {
-      fr: "Tire-Bouchon Électrique Inox + Coupe-Capsule",
-      en: "Rechargeable Stainless Electric Wine Opener Set",
-    },
-    tagline: {
-      fr: "Ouvre n'importe quelle bouteille en 6 secondes sans effort",
-      en: "Uncorks any wine bottle effortlessly in 6 seconds",
-    },
-    pitch: {
-      fr: "Corps en acier brossé élégant, base de charge compacte et coupe-capsule intégré : un classique imparable pour recevoir.",
-      en: "Brushed stainless design with countertop charging dock and foil cutter—opens up to 30 bottles per charge.",
-    },
-    whyWePicked: {
-      fr: [
-        "Cadeau d'hôte ou crémaillère qui fait toujours son effet",
-        "Beaucoup plus fiable que les modèles à piles",
-        "Coffret élégant prêt à offrir sous 25 €",
-      ],
-      en: [
-        "Effortless dinner-party host gift under $25",
-        "Sleek stainless finish looks twice the price",
-        "Arrives gift-ready with foil cutter",
-      ],
-    },
-    category: "kitchen",
-    recipients: ["him", "her", "coworker"],
-    budgetTier: 25,
-    prices: { EUR: 22.99, USD: 23.99, GBP: 19.99, CAD: 29.99 },
-    isFavorite: true,
-    rating: 4.7,
-    reviewsLabel: "4.7 ★ (27,400+)",
-    badgeEmoji: "🍷",
-    imageUrl: "https://api.openverse.org/v1/images/791a6bc4-61f4-4511-aa25-d349e843d023/thumb/",
-    asins: { FR: "B0BVQLRBXW" },
-    searchQuery: {
-      fr: "tire bouchon electrique rechargeable inox cadeau",
-      en: "rechargeable electric wine opener stainless steel",
-    },
-  },
-  {
-    slug: "rechargeable-clip-book-reading-light",
-    title: {
-      fr: "Lampe de Lecture Pince Ambrée Anti-Lumière Bleue",
-      en: "Amber Blue-Light-Free Clip-On Book Reading Light",
-    },
-    tagline: {
-      fr: "Lisez au lit sans réveiller votre partenaire",
-      en: "Read late at night without disturbing your partner",
-    },
-    pitch: {
-      fr: "3 températures dont mode ambre apaisant, jusqu'à 80 heures d'autonomie USB-C et pince ultra légère qui n'abîme pas les pages.",
-      en: "3 color modes including sleep-friendly amber glow, 80-hour USB-C battery, and featherweight clip for paperbacks or e-readers.",
-    },
-    whyWePicked: {
-      fr: [
-        "Coup de cœur absolu des lecteurs sur Amazon",
-        "Lumière ambre qui préserve le sommeil avant de dormir",
-        "Petit prix imbattable pour un cadeau utile",
-      ],
-      en: [
-        "Cult favorite among book lovers on Amazon",
-        "True amber LED mode avoids harsh sleep-disrupting blue light",
-        "Easy under-$15 gift for travelers and readers",
-      ],
-    },
-    category: "home",
-    recipients: ["her", "him", "kids"],
-    budgetTier: 15,
-    prices: { EUR: 12.99, USD: 13.99, GBP: 11.99, CAD: 17.99 },
-    isNew: true,
-    isFavorite: true,
-    rating: 4.8,
-    reviewsLabel: "4.8 ★ (44,000+)",
-    badgeEmoji: "📖",
-    imageUrl: "https://api.openverse.org/v1/images/0415e2ee-aab0-4b8d-9707-55f5544f897c/thumb/",
-    asins: { FR: "B0FW4G86L7" },
-    searchQuery: {
-      fr: "lampe de lecture pince livre rechargeable ambre",
-      en: "amber clip on book reading light usb c rechargeable",
-    },
-  },
-  {
-    slug: "tech-cable-travel-organizer-pouch",
-    title: {
-      fr: "Trousse Organisateur Câbles & Chargeurs Voyage",
-      en: "Water-Resistant Tech Cable & Charger Travel Pouch",
-    },
-    tagline: {
-      fr: "Fini les chargeurs emmêlés au fond du sac à dos",
-      en: "Keeps every charger, SSD, and adapter neatly separated",
-    },
-    pitch: {
-      fr: "Ouverture accordéon à 180°, poches filet élastiques, tissu déperlant et format compact pour valise cabine ou sac de bureau.",
-      en: "Wide origami-style opening, elastic mesh pockets, water-repellent shell—fits power bank, GaN charger, earbuds, and cords.",
-    },
-    whyWePicked: {
-      fr: [
-        "Indispensable en train, avion et télétravail nomade",
-        "Tient debout tout seul sur un bureau ou une tablette d'avion",
-        "Cadeau homme/femme ultra pratique sous 25 €",
-      ],
-      en: [
-        "Stands upright on airplane trays and café tables",
-        "Eliminates tangled cords forever",
-        "Universal practical gift for commuters and travelers",
-      ],
-    },
-    category: "tech",
-    recipients: ["him", "her", "coworker"],
-    budgetTier: 25,
-    prices: { EUR: 19.9, USD: 21.99, GBP: 18.99, CAD: 27.99 },
-    isFavorite: true,
-    rating: 4.8,
-    reviewsLabel: "4.8 ★ (15,100+)",
-    badgeEmoji: "🎒",
-    imageUrl: "https://api.openverse.org/v1/images/170d0daf-e149-49d9-b016-2369959b2cda/thumb/",
-    searchQuery: {
-      fr: "trousse organisateur cables voyage chargeur tech",
-      en: "tech organizer pouch travel cable bag",
-    },
-    bundleSlugs: ["gan-65w-3port-fast-charger-kit", "magnetic-cable-organizer-clips"],
-  },
-  {
-    slug: "magsafe-slim-powerbank-10000",
-    title: {
-      fr: "Batterie Externe Magnétique Fine 10 000 mAh",
-      en: "Slim 10,000mAh Magnetic Wireless Power Bank",
-    },
-    tagline: {
-      fr: "Se clipse au dos du smartphone sans aucun câble qui pend",
-      en: "Snaps onto your phone for cable-free all-day power",
-    },
-    pitch: {
-      fr: "Aimants puissants compatibles MagSafe, béquille intégrée pour regarder des vidéos et charge rapide USB-C 20W.",
-      en: "Strong MagSafe-compatible magnets, built-in foldable kickstand, and 20W USB-C fast charging in a pocket-thin shell.",
-    },
-    whyWePicked: {
-      fr: [
-        "La batterie que les gens emportent vraiment partout",
-        "Béquille intégrée géniale dans le train ou l'avion",
-        "Valeur sûre tech sous 50 €",
-      ],
-      en: [
-        "Zero dangling cables in your pocket or purse",
-        "Fold-out kickstand doubles as a travel phone stand",
-        "Top-converting tech gift under $50",
-      ],
-    },
-    category: "tech",
-    recipients: ["him", "her", "kids"],
-    budgetTier: 50,
-    prices: { EUR: 39.99, USD: 42.99, GBP: 35.99, CAD: 54.99 },
-    listPrices: { EUR: 49.99, USD: 54.99, GBP: 44.99, CAD: 69.99 },
-    dealPercent: 20,
-    isDeal: true,
-    isFavorite: true,
-    rating: 4.7,
-    reviewsLabel: "4.7 ★ (13,800+)",
-    badgeEmoji: "🔋",
-    imageUrl: "https://api.openverse.org/v1/images/4f4fd492-2eac-4bf7-b204-c804e42feda5/thumb/",
-    asins: { FR: "B0CFDPQXN4" },
-    searchQuery: {
-      fr: "batterie externe magnetique magsafe 10000mah bequille",
-      en: "magnetic magsafe power bank 10000mah kickstand",
-    },
-  },
-  {
-    slug: "smart-sunrise-wake-up-alarm-clock",
-    title: {
-      fr: "Réveil Simulateur d'Aube Lumière Douce & Sons Nature",
-      en: "Sunrise Simulation Wake-Up Light Alarm Clock",
-    },
-    tagline: {
-      fr: "Se réveiller en douceur l'hiver sans sursauter au téléphone",
-      en: "Wake up gently on dark winter mornings without phone glare",
-    },
-    pitch: {
-      fr: "Augmente progressivement la luminosité sur 30 minutes avant la sonnerie, avec sons apaisants et fonction lampe de chevet.",
-      en: "Gradually brightens over 30 minutes like natural dawn, paired with soft nature sounds and warm bedside reading light.",
-    },
-    whyWePicked: {
-      fr: [
-        "Carton plein de novembre à mars contre la fatigue hivernale",
-        "Permet enfin de laisser son smartphone hors de la chambre",
-        "Superbe cadeau bien-être sous 50 €",
-      ],
-      en: [
-        "Huge winter bestseller for gentler dark-morning wakeups",
-        "Helps keep phones off the nightstand",
-        "Thoughtful wellness gift under $50",
-      ],
-    },
-    category: "home",
-    recipients: ["her", "him", "kids"],
-    budgetTier: 50,
-    prices: { EUR: 38.99, USD: 39.99, GBP: 34.99, CAD: 52.99 },
-    listPrices: { EUR: 49.99, USD: 52.99, GBP: 44.99, CAD: 64.99 },
-    dealPercent: 22,
-    isDeal: true,
-    isNew: true,
-    rating: 4.6,
-    reviewsLabel: "4.6 ★ (11,400+)",
-    badgeEmoji: "🌤️",
-    imageUrl: "https://api.openverse.org/v1/images/fcfebe50-0af4-45ad-970f-87ad14bfdbfb/thumb/",
-    asins: { FR: "B0FJFM5YKN" },
-    searchQuery: {
-      fr: "reveil simulateur d aube lumiere douce",
-      en: "sunrise alarm clock wake up light",
-    },
-  },
-  {
-    slug: "insulated-stainless-tumbler-900ml",
-    title: {
-      fr: "Gourde Mug Isotherme Inox 900 ml avec Paille & Poignée",
-      en: "30oz Insulated Stainless Tumbler with Handle & Straw",
-    },
-    tagline: {
-      fr: "Garde l'eau glacée 24h et rentre dans le porte-gobelet",
-      en: "Keeps drinks ice-cold for 24 hours & fits car cup holders",
-    },
-    pitch: {
-      fr: "Double paroi acier inoxydable sans BPA, couvercle anti-éclaboussures et poignée ergonomique pour le bureau, la salle de sport ou la voiture.",
-      en: "Double-wall vacuum stainless steel with ergonomic handle, spill-resistant lid, and tapered cup-holder base.",
-    },
-    whyWePicked: {
-      fr: [
-        "L'objet tendance le plus recherché sur Pinterest et TikTok",
-        "Aide à boire plus d'eau toute la journée au bureau",
-        "Cadeau femme/ado ultra populaire sous 50 €",
-      ],
-      en: [
-        "Massive Pinterest & TikTok favorite across all ages",
-        "Fits standard car cup holders despite generous capacity",
-        "Easy crowd-pleasing gift under $50",
-      ],
-    },
-    category: "kitchen",
-    recipients: ["her", "kids", "coworker"],
-    budgetTier: 50,
-    prices: { EUR: 29.99, USD: 32.99, GBP: 27.99, CAD: 42.99 },
-    isFavorite: true,
-    rating: 4.8,
-    reviewsLabel: "4.8 ★ (38,000+)",
-    badgeEmoji: "🥤",
-    imageUrl: "https://api.openverse.org/v1/images/26a64abe-00dd-45ef-971b-2abc38eb4180/thumb/",
-    asins: { FR: "B0F7F617T3" },
-    searchQuery: {
-      fr: "gourde mug isotherme inox paille poignee 900ml",
-      en: "insulated stainless tumbler with handle and straw 30oz",
-    },
-  },
-  {
-    slug: "mini-electric-massage-gun-pocket",
-    title: {
-      fr: "Mini Pistolet de Massage Musculaire Silencieux USB-C",
-      en: "Pocket-Sized Quiet Percussion Massage Gun (USB-C)",
-    },
-    tagline: {
-      fr: "Détend nuque, épaules et jambes après le sport ou le bureau",
-      en: "Melts away neck, shoulder & post-workout tightness",
-    },
-    pitch: {
-      fr: "Format ultra compact dans son étui de transport avec 4 embouts interchangeables et moteur brushless silencieux.",
-      en: "Travel-size brushless motor with 4 interchangeable heads and carrying case—quiet enough for the couch or gym bag.",
-    },
-    whyWePicked: {
-      fr: [
-        "Génial autant pour les sportifs que pour les douleurs de télétravail",
-        "Format mini beaucoup plus pratique que les gros modèles lourds",
-        "Cadeau bluffant sous 50 €",
-      ],
-      en: [
-        "Loved by both runners and desk-bound remote workers",
-        "Compact size actually gets used daily instead of sitting in a closet",
-        "High perceived value under $50",
-      ],
-    },
-    category: "home",
-    recipients: ["him", "her"],
-    budgetTier: 50,
-    prices: { EUR: 44.99, USD: 46.99, GBP: 39.99, CAD: 59.99 },
-    listPrices: { EUR: 59.99, USD: 64.99, GBP: 52.99, CAD: 79.99 },
-    dealPercent: 25,
-    isDeal: true,
-    rating: 4.7,
-    reviewsLabel: "4.7 ★ (9,200+)",
-    badgeEmoji: "💆",
-    imageUrl: "https://api.openverse.org/v1/images/a424a480-0ebd-4a8e-9e50-1c4bb1ba0e81/thumb/",
-    searchQuery: {
-      fr: "mini pistolet de massage musculaire silencieux usb c",
-      en: "mini percussion massage gun quiet usb c",
-    },
-  },
-  {
-    slug: "logic-maze-board-game-kids",
-    title: {
-      fr: "Jeu de Logique Solo & Défis Évolutifs (60 défis)",
-      en: "60-Challenge Solo Brainteaser Logic Game",
-    },
-    tagline: {
-      fr: "Captive les enfants de 7 à 12 ans sans aucun écran",
-      en: "Keeps ages 7–12 absorbed through 60 progressive puzzles",
-    },
-    pitch: {
-      fr: "De niveau débutant à expert, ce jeu de logique compact développe la réflexion spatiale et occupe des heures en autonomie.",
-      en: "Compact travel case with 60 progressively harder spatial puzzles—builds problem-solving confidence on flights and rainy days.",
-    },
-    whyWePicked: {
-      fr: [
-        "Les enfants y jouent seuls sans demander d'écran",
-        "Progression maline qui plaît aussi aux adultes",
-        "Cadeau d'anniversaire malin sous 25 €",
-      ],
-      en: [
-        "Genuinely holds kids' focus independently",
-        "Harder levels stump parents too",
-        "Smart birthday gift under $25",
-      ],
-    },
-    category: "kids",
-    recipients: ["kids"],
-    budgetTier: 25,
-    prices: { EUR: 18.9, USD: 19.99, GBP: 16.99, CAD: 25.99 },
-    rating: 4.8,
-    reviewsLabel: "4.8 ★ (11,900+)",
-    badgeEmoji: "🧠",
-    imageUrl: "https://api.openverse.org/v1/images/fe2b37bd-e601-40ab-8a49-386b194970b4/thumb/",
-    searchQuery: {
-      fr: "smartgames jeu de logique enfant 60 defis",
-      en: "smartgames logic puzzle game kids travel",
-    },
-  },
-  {
-    slug: "stainless-cat-water-fountain-quiet",
-    title: {
-      fr: "Fontaine à Eau Chat & Petit Chien Inox Ultra Silencieuse",
-      en: "Ultra-Quiet Stainless Steel Pet Water Fountain",
-    },
-    tagline: {
-      fr: "Encourage votre chat à boire plus d'eau fraîche filtrée",
-      en: "Keeps water fresh, filtered & encourages healthy hydration",
-    },
-    pitch: {
-      fr: "Cuve en acier inoxydable 304 hygiénique (anti-acné féline), pompe silencieuse < 25 dB et double filtration charbon.",
-      en: "Hygienic 304 stainless steel bowl, whisper-quiet sub-25dB pump, and multi-layer carbon filter—easy to clean in the dishwasher.",
-    },
-    whyWePicked: {
-      fr: [
-        "L'inox est bien plus hygiénique que les fontaines en plastique",
-        "Pompe quasiment inaudible même dans un studio",
-        "Meilleure vente animaux sous 50 €",
-      ],
-      en: [
-        "Stainless steel avoids plastic slime and chin acne",
-        "Whisper-quiet pump won't buzz in living rooms",
-        "Bestselling cat parent upgrade under $50",
-      ],
-    },
-    category: "pets",
-    recipients: ["petlover"],
-    budgetTier: 50,
-    prices: { EUR: 31.99, USD: 33.99, GBP: 28.99, CAD: 43.99 },
-    isFavorite: true,
-    rating: 4.7,
-    reviewsLabel: "4.7 ★ (16,300+)",
-    badgeEmoji: "💧",
-    imageUrl: "https://api.openverse.org/v1/images/aeadeb02-42d6-41bd-a07e-a52299a5d3f0/thumb/",
-    asins: { FR: "B0FG2LQQLC" },
-    searchQuery: {
-      fr: "fontaine a eau chat inox silencieuse filtre",
-      en: "stainless steel cat water fountain ultra quiet",
-    },
-  },
-  // ================= TRENDING 2026 NICHES: DIGITAL DETOX, 3D PRINTING, AI DESK =================
-  {
-    slug: "phone-lock-box-digital-detox",
-    title: {
-      fr: "Boîte Verrouillable Minuteur Anti-Smartphone (Digital Detox)",
-      en: "Timed Phone Lock Box for Digital Detox & Deep Focus",
-    },
-    tagline: {
-      fr: "Verrouille ton téléphone 30 min à 12h pour retrouver ton attention",
-      en: "Lock away distractions for 30 min to 12 hours of deep focus",
-    },
-    pitch: {
-      fr: "Permet de répondre aux appels d'urgence par l'ouverture prévue tout en bloquant le scroll infini sur TikTok/Instagram pendant le travail ou les dîners.",
-      en: "Lets emergency calls through while physically blocking mindless scrolling during deep work, study sessions, or family dinners.",
-    },
-    whyWePicked: {
-      fr: [
-        "Tendance déconnexion n°1 pour retrouver 2h de concentration par jour",
-        "Batterie USB-C longue durée (plusieurs semaines par charge)",
-        "Cadeau original et utile pour étudiant, entrepreneur ou couple",
-      ],
-      en: [
-        "Fastest-growing digital detox tool for reclaiming focus",
-        "USB-C rechargeable battery lasts weeks per charge",
-        "Clever gift for students, founders, and families",
-      ],
-    },
-    category: "home",
-    recipients: ["him", "her", "kids"],
-    budgetTier: 50,
-    prices: { EUR: 34.99, USD: 36.99, GBP: 29.99, CAD: 48.99 },
-    isNew: true,
-    isFavorite: true,
-    rating: 4.6,
-    reviewsLabel: "4.6 ★ (4,100+)",
-    badgeEmoji: "📵",
-    imageUrl: "https://api.openverse.org/v1/images/9ed1e59b-2370-42da-bd3b-209bc542079b/thumb/",
-    searchQuery: {
-      fr: "boite verrouillable telephone minuteur digital detox",
-      en: "timed phone lock box digital detox",
-    },
-  },
-  {
-    slug: "visual-pomodoro-desk-timer",
-    title: {
-      fr: "Minuteur Visuel Silencieux Pomodoro Bureau",
-      en: "Silent Visual Pomodoro Desk Focus Timer",
-    },
-    tagline: {
-      fr: "Visualise le temps qui passe sans jamais toucher ton téléphone",
-      en: "See remaining focus time at a glance without touching your phone",
-    },
-    pitch: {
-      fr: "Disque coloré silencieux (zéro tic-tac agaçant) idéal pour les sessions de 25 min, les devoirs ou le travail profond sans écran.",
-      en: "Zero-tick silent countdown dial ideal for 25-minute deep work sprints, ADHD focus, and screen-free study sessions.",
-    },
-    whyWePicked: {
-      fr: [
-        "Remplace le minuteur du smartphone (qui fait replonger dans les notifs)",
-        "Totalement silencieux, parfait en open-space ou bibliothèque",
-        "Petit budget ultra efficace sous 25 €",
-      ],
-      en: [
-        "Replaces phone timers that trigger notification spirals",
-        "Completely silent for offices and study desks",
-        "Simple high-impact focus tool under $25",
-      ],
-    },
-    category: "home",
-    recipients: ["him", "her", "kids", "coworker"],
-    budgetTier: 25,
-    prices: { EUR: 16.99, USD: 17.99, GBP: 15.99, CAD: 22.99 },
-    isNew: true,
-    rating: 4.7,
-    reviewsLabel: "4.7 ★ (12,800+)",
-    badgeEmoji: "⏱️",
-    imageUrl: "https://api.openverse.org/v1/images/1f497711-c2dc-452b-be60-adcd4ada8ab1/thumb/",
-    searchQuery: {
-      fr: "minuteur visuel silencieux pomodoro bureau",
-      en: "silent visual countdown timer pomodoro desk",
-    },
-  },
-  {
-    slug: "pla-matte-filament-pack-3d-print",
-    title: {
-      fr: "Bobines Filament PLA Mat 1,75 mm (Finition Déco & Design)",
-      en: "Matte PLA 1.75mm 3D Printer Filament Spool (Architectural Finish)",
-    },
-    tagline: {
-      fr: "Rendu céramique mat sans lignes visibles pour objets déco 3D",
-      en: "Velvety ceramic-like matte finish that hides layer lines",
-    },
-    pitch: {
-      fr: "Enroulement soigné anti-nœuds, tolérance ±0,02 mm compatible Bambu Lab, Creality et Elegoo—parfait pour imprimer vases, lampes et organiseurs.",
-      en: "Tangle-free precision winding (±0.02mm) compatible with Bambu Lab, Creality & Prusa—turns 3D prints into modern home decor.",
-    },
-    whyWePicked: {
-      fr: [
-        "Le PLA mat donne un look objet de designer (fini le plastique brillant)",
-        "Achat récurrent n°1 de tous les passionnés d'impression 3D",
-        "Cadeau parfait sous 25 € pour quelqu'un qui a une imprimante 3D",
-      ],
-      en: [
-        "Matte finish makes 3D prints look like boutique ceramic decor",
-        "Repeat-purchase essential for every 3D printer owner",
-        "No-brainer gift under $25 for makers",
-      ],
-    },
-    category: "tech",
-    recipients: ["him", "her", "kids"],
-    budgetTier: 25,
-    prices: { EUR: 21.99, USD: 22.99, GBP: 19.99, CAD: 29.99 },
-    isNew: true,
-    isFavorite: true,
-    rating: 4.7,
-    reviewsLabel: "4.7 ★ (14,500+)",
-    badgeEmoji: "🧵",
-    imageUrl: "https://api.openverse.org/v1/images/537bece1-f5fc-4f3c-a68d-669e1178c780/thumb/",
-    searchQuery: {
-      fr: "filament pla mat 1.75mm imprimante 3d",
-      en: "matte pla 1.75mm 3d printer filament",
-    },
-  },
-  {
-    slug: "filament-dryer-box-3d-printing",
-    title: {
-      fr: "Sécheur de Filament 3D Régulé avec Affichage Humidité",
-      en: "Temperature-Controlled 3D Filament Dryer Box",
-    },
-    tagline: {
-      fr: "Élimine les fils d'ange et les impressions ratées dues à l'humidité",
-      en: "Stops stringing and brittle failed prints caused by moisture",
-    },
-    pitch: {
-      fr: "Chauffe homogène 360° réglable (PLA, PETG, TPU) avec capteur d'humidité en temps réel—l'upgrade qui fait passer tes impressions 3D au niveau pro.",
-      en: "360-degree even heating for PLA, PETG & TPU with live humidity readout—the #1 upgrade for crisp, reliable 3D prints.",
-    },
-    whyWePicked: {
-      fr: [
-        "Résout 80 % des problèmes de qualité d'impression 3D",
-        "Permet d'imprimer directement depuis la boîte chauffante",
-        "Gros best-seller maker sous 50 €",
-      ],
-      en: [
-        "Solves the #1 hidden cause of messy 3D prints",
-        "Feed filament straight from the dryer into your printer",
-        "High-value maker gift under $50",
-      ],
-    },
-    category: "tech",
-    recipients: ["him", "her"],
-    budgetTier: 50,
-    prices: { EUR: 44.99, USD: 46.99, GBP: 39.99, CAD: 59.99 },
-    isNew: true,
     rating: 4.6,
     reviewsLabel: "4.6 ★ (5,400+)",
-    badgeEmoji: "🔥",
-    imageUrl: "https://api.openverse.org/v1/images/3adb2651-3ce1-4ff1-8302-208ebc413910/thumb/",
+    badgeEmoji: "☀️",
+    imageUrl: "https://api.openverse.org/v1/images/31fa1e10-0bbc-43ea-97f8-f19f598fcb49/thumb/",
+    asins: { FR: "B09P8HS8CK" },
     searchQuery: {
-      fr: "secheur filament imprimante 3d sunlu",
-      en: "3d printer filament dryer box sunlu",
+      fr: "lampe projecteur coucher de soleil lumiere chaude",
+      en: "warm golden hour projection lamp dimmable",
     },
   },
   {
-    slug: "studio-usb-microphone-ai-voice",
+    slug: "sherpa-weighted-throw-blanket",
     title: {
-      fr: "Micro USB Studio Compact pour Dictée IA, Visio & Podcasts",
-      en: "Compact Studio USB-C Microphone for AI Voice, Calls & Podcasts",
+      fr: "Plaid Texturé Ton Lin / Écru Ultra Doux (150 × 200 cm)",
+      en: "Textured Oat & Linen-Tone Plush Throw Blanket (150 × 200 cm)",
     },
     tagline: {
-      fr: "Parle à l'IA et en visio avec une voix claire de studio",
-      en: "Crystal-clear voice for AI dictation, Zoom & content creation",
+      fr: "Chaleur enveloppante pour le fauteuil de lecture ou le lit",
+      en: "Warm tactile layer for reading chairs and slow winter mornings",
     },
     pitch: {
-      fr: "Plug-and-play USB-C sans carte son, bouton mute tactile instantané et filtre anti-pop intégré pour dicter 3× plus vite qu'au clavier.",
-      en: "Plug-and-play USB-C with instant tap-to-mute and crisp cardioid pickup—perfect for AI voice workflows, Looms, and podcasts.",
+      fr: "Grand format 150 × 200 cm aux tons naturels sable/écru : accompagne les soirées lecture avec Kindle ou livre papier loin du salon télévisé.",
+      en: "Generous 150 × 200 cm throw in natural oat and sand tones—made for quiet reading nooks and winter evenings.",
     },
     whyWePicked: {
       fr: [
-        "Dicter ses prompts IA à la voix fait gagner un temps fou",
-        "Qualité audio pro immédiatement sans aucun réglage technique",
-        "Carton plein créateurs & télétravailleurs sous 100 €",
+        "Teintes naturelles lin/avoine fidèles à l'esprit Kinfolk",
+        "Lavable en machine sans perdre sa douceur",
+        "Cadeau réconfortant sans erreur possible sous 35 €",
       ],
       en: [
-        "Voice-prompting AI tools is 3× faster than typing",
-        "Zero audio setup—plugs straight into Mac or Windows",
-        "Bestseller for remote pros and creators under $100",
+        "Warm oat & sand palette fits calm Scandinavian interiors",
+        "Machine-washable and anti-pilling",
+        "Zero-guesswork housewarming gift under $40",
       ],
     },
-    category: "tech",
-    recipients: ["him", "her", "coworker"],
-    budgetTier: 100,
-    prices: { EUR: 59.99, USD: 64.99, GBP: 54.99, CAD: 84.99 },
-    isNew: true,
-    isFavorite: true,
+    category: "calmhome",
+    recipients: ["minimalist", "gift"],
+    budgetTier: 50,
+    prices: { EUR: 34.9, USD: 36.99, GBP: 29.99, CAD: 46.99 },
     rating: 4.8,
-    reviewsLabel: "4.8 ★ (24,000+)",
-    badgeEmoji: "🎙️",
-    imageUrl: "https://api.openverse.org/v1/images/5710b169-67b9-41da-b9c8-e7eb8b1ec863/thumb/",
+    reviewsLabel: "4.8 ★ (12,400+)",
+    badgeEmoji: "🧶",
+    imageUrl: "https://api.openverse.org/v1/images/60cbcaf0-7fa8-4ffd-8417-ae3cc7d79c22/thumb/",
+    asins: { FR: "B0FK58HJQH" },
     searchQuery: {
-      fr: "micro usb studio podcast fifine hyperx",
-      en: "usb c studio podcast microphone desk",
+      fr: "plaid beige ecru doux canape 150x200",
+      en: "oatmeal beige textured throw blanket 150x200",
     },
-  },
-  {
-    slug: "programmable-macro-pad-ai-shortcuts",
-    title: {
-      fr: "Mini Clavier Macro Programmable + Molette (Raccourcis IA & Montage)",
-      en: "Programmable Macro Pad with Knob for AI Prompts & Shortcuts",
-    },
-    tagline: {
-      fr: "Lance tes prompts IA, captures et automations en 1 touche",
-      en: "Trigger AI prompts, scripts & editing shortcuts in one press",
-    },
-    pitch: {
-      fr: "Touches mécaniques personnalisables + molette rotative métal pour déclencher tes raccourcis ChatGPT/Gemini, Notion, Figma ou montage vidéo.",
-      en: "Customizable mechanical keys + metal rotary dial to fire AI workflows, Notion templates, or video editing cuts effortlessly.",
-    },
-    whyWePicked: {
-      fr: [
-        "L'accessoire productivité IA qui fait sensation sur un bureau",
-        "Switchs mécaniques remplaçables + molette volume/zoom",
-        "Cadeau geek/créateur ultra original sous 50 €",
-      ],
-      en: [
-        "Turns repetitive AI prompts into 1-button physical triggers",
-        "Tactile rotary knob for timeline scrubbing or volume",
-        "Standout tech gift under $50",
-      ],
-    },
-    category: "tech",
-    recipients: ["him", "her"],
-    budgetTier: 50,
-    prices: { EUR: 34.99, USD: 36.99, GBP: 31.99, CAD: 47.99 },
-    isNew: true,
-    rating: 4.6,
-    reviewsLabel: "4.6 ★ (3,200+)",
-    badgeEmoji: "🎛️",
-    imageUrl: "https://api.openverse.org/v1/images/e1246fe4-27aa-435f-a0b5-aa08481c3b38/thumb/",
-    searchQuery: {
-      fr: "mini clavier macro programmable molette usb",
-      en: "programmable macro pad knob mechanical keyboard",
-    },
-  },
-  // ================= SLOW TECH, MAKERS, ANALOG & SLEEP NICHES =================
-  {
-    slug: "nokia-2660-flip-dumbphone",
-    title: { fr: "Nokia 2660 Flip — Téléphone à Clapet 4G (Dumbphone)", en: "Nokia 2660 Flip 4G Flip Phone (Dumbphone)" },
-    tagline: { fr: "Appels, SMS, réveil. Et c'est tout — exprès.", en: "Calls, texts, alarm. That's it — on purpose." },
-    pitch: {
-      fr: "Le dumbphone à clapet le plus simple pour décrocher des réseaux sociaux : grandes touches, batterie de plusieurs jours et 4G pour garder WhatsApp hors de portée.",
-      en: "The easiest flip dumbphone to quit social media: big keys, multi-day battery and 4G calling without the infinite scroll.",
-    },
-    whyWePicked: {
-      fr: ["Symbole n°1 de la tendance dumbphone et « digital minimalism »", "Autonomie de plusieurs jours, zéro notification addictive", "Parfait en second téléphone pour les week-ends déconnectés"],
-      en: ["Poster child of the dumbphone & digital minimalism trend", "Multi-day battery and zero addictive notifications", "Great as a weekend-only second phone"],
-    },
-    category: "tech",
-    recipients: ["him", "her", "kids"],
-    budgetTier: 100,
-    prices: { EUR: 79.99, USD: 79.99, GBP: 69.99, CAD: 109.99 },
-    isNew: true,
-    isFavorite: true,
-    rating: 4.3,
-    reviewsLabel: "4.3 ★",
-    badgeEmoji: "📱",
-    imageUrl: "https://api.openverse.org/v1/images/db215eb9-a1b3-4b7d-a4f4-5c2a41e7aa2b/thumb/",
-    searchQuery: { fr: "nokia 2660 flip", en: "nokia 2660 flip" },
-  },
-  {
-    slug: "nokia-3210-4g-dumbphone",
-    title: { fr: "Nokia 3210 4G (Réédition) — Le Dumbphone Culte", en: "Nokia 3210 4G Reissue — The Cult Dumbphone" },
-    tagline: { fr: "Le retour du téléphone indestructible… avec Snake", en: "The indestructible icon is back… with Snake" },
-    pitch: {
-      fr: "Réédition 4G du mythique 3210 : couleurs pop, USB-C, appareil photo basique et batterie qui tient des jours. Idéal pour une cure de déconnexion stylée.",
-      en: "4G reissue of the legendary 3210: bold colours, USB-C, basic camera and a battery that lasts for days. Stylish detox in your pocket.",
-    },
-    whyWePicked: {
-      fr: ["Effet nostalgie garanti, gros succès auprès des 18-30 ans", "USB-C et 4G : vraiment utilisable au quotidien", "Cadeau original pour quelqu'un qui veut moins d'écran"],
-      en: ["Huge nostalgia appeal with Gen Z and millennials", "USB-C and 4G make it genuinely usable daily", "Original gift for anyone cutting screen time"],
-    },
-    category: "tech",
-    recipients: ["him", "her", "kids"],
-    budgetTier: 100,
-    prices: { EUR: 79.99, USD: 89.99, GBP: 74.99, CAD: 119.99 },
-    isNew: true,
-    rating: 4.2,
-    reviewsLabel: "4.2 ★",
-    badgeEmoji: "📟",
-    imageUrl: "https://api.openverse.org/v1/images/103f08f9-6f0e-44b2-968d-2f2962169df6/thumb/",
-    searchQuery: { fr: "nokia 3210 4g", en: "nokia 3210 4g" },
-  },
-  {
-    slug: "kindle-paperwhite-e-reader",
-    title: { fr: "Kindle Paperwhite — Liseuse Écran E-Ink Anti-Reflet", en: "Kindle Paperwhite — Glare-Free E-Ink E-Reader" },
-    tagline: { fr: "Lire le soir sans lumière bleue ni notifications", en: "Read at night with no blue light and no notifications" },
-    pitch: {
-      fr: "Écran papier électronique sans reflet, éclairage chaud réglable, étanche et des semaines d'autonomie : le meilleur remplaçant du scroll au lit.",
-      en: "Paper-like glare-free display, adjustable warm light, waterproof and weeks of battery: the best replacement for bedtime scrolling.",
-    },
-    whyWePicked: {
-      fr: ["Remplace le téléphone au lit par la lecture", "Éclairage chaud réglable, confortable pour les yeux", "Cadeau premium qui sert tous les jours"],
-      en: ["Swaps bedtime phone time for reading", "Adjustable warm light, easy on the eyes", "Premium gift used every single day"],
-    },
-    category: "tech",
-    recipients: ["her", "him", "kids"],
-    budgetTier: 300,
-    prices: { EUR: 169.99, USD: 159.99, GBP: 159.99, CAD: 209.99 },
-    isFavorite: true,
-    rating: 4.6,
-    reviewsLabel: "4.6 ★",
-    badgeEmoji: "📖",
-    imageUrl: "https://api.openverse.org/v1/images/46695ad2-7387-4e10-b811-dec4140ea2b1/thumb/",
-    searchQuery: { fr: "kindle paperwhite", en: "kindle paperwhite" },
-  },
-  {
-    slug: "bambu-lab-a1-mini-3d-printer",
-    title: { fr: "Bambu Lab A1 Mini — Imprimante 3D Débutant Ultra Simple", en: "Bambu Lab A1 Mini — Beginner-Friendly 3D Printer" },
-    tagline: { fr: "Calibration automatique : tu imprimes dès le premier jour", en: "Fully automatic calibration: print on day one" },
-    pitch: {
-      fr: "L'imprimante 3D la plus recommandée pour débuter : calibrage et nivellement automatiques, impression rapide et silencieuse, appli simple pour lancer des modèles gratuits.",
-      en: "The most recommended starter 3D printer: automatic levelling and calibration, fast quiet printing and a simple app full of free models.",
-    },
-    whyWePicked: {
-      fr: ["Zéro réglage technique compliqué pour un débutant", "Qualité d'impression bluffante pour la taille", "Écosystème de modèles gratuits énorme (MakerWorld)"],
-      en: ["No fiddly setup for beginners", "Stunning print quality for its size", "Huge free model ecosystem (MakerWorld)"],
-    },
-    category: "tech",
-    recipients: ["him", "her", "kids"],
-    budgetTier: 300,
-    prices: { EUR: 199.0, USD: 249.0, GBP: 199.0, CAD: 299.0 },
-    isNew: true,
-    isFavorite: true,
-    rating: 4.7,
-    reviewsLabel: "4.7 ★",
-    badgeEmoji: "🖨️",
-    imageUrl: "https://api.openverse.org/v1/images/b110a181-6d0a-43d0-9df1-61b9691bfa6b/thumb/",
-    searchQuery: { fr: "bambu lab a1 mini", en: "bambu lab a1 mini" },
-    bundleSlugs: ["pla-matte-filament-pack-3d-print", "filament-dryer-box-3d-printing"],
-  },
-  {
-    slug: "creality-ender-3-v3-se-3d-printer",
-    title: { fr: "Creality Ender 3 V3 SE — Imprimante 3D Petit Budget", en: "Creality Ender 3 V3 SE — Budget 3D Printer" },
-    tagline: { fr: "La porte d'entrée la moins chère dans l'impression 3D", en: "The cheapest serious way into 3D printing" },
-    pitch: {
-      fr: "Nivellement automatique, montage en 20 minutes et vitesse d'impression élevée : l'imprimante idéale pour tester l'impression 3D sans se ruiner.",
-      en: "Auto-levelling, 20-minute assembly and fast print speeds: the ideal printer to try 3D printing without breaking the bank.",
-    },
-    whyWePicked: {
-      fr: ["Excellent rapport qualité-prix sous 200 €", "Communauté énorme et tutos partout", "Pièces et upgrades faciles à trouver"],
-      en: ["Great value under $200", "Massive community and tutorials", "Parts and upgrades easy to find"],
-    },
-    category: "tech",
-    recipients: ["him", "kids"],
-    budgetTier: 300,
-    prices: { EUR: 179.0, USD: 199.0, GBP: 169.0, CAD: 259.0 },
-    isNew: true,
-    rating: 4.4,
-    reviewsLabel: "4.4 ★",
-    badgeEmoji: "🛠️",
-    imageUrl: "https://api.openverse.org/v1/images/b4bc61a2-9150-4de3-8356-b588facd9cdf/thumb/",
-    searchQuery: { fr: "creality ender 3 v3 se", en: "creality ender 3 v3 se" },
-    bundleSlugs: ["pla-matte-filament-pack-3d-print", "filament-dryer-box-3d-printing"],
-  },
-  {
-    slug: "instax-mini-12-instant-camera",
-    title: { fr: "Fujifilm Instax Mini 12 — Appareil Photo Instantané", en: "Fujifilm Instax Mini 12 Instant Camera" },
-    tagline: { fr: "Des vraies photos à tenir en main, pas dans le cloud", en: "Real photos to hold, not to lose in the cloud" },
-    pitch: {
-      fr: "Exposition automatique, mode selfie et tirages instantanés au format carte : l'appareil parfait pour les soirées, voyages et albums souvenirs.",
-      en: "Automatic exposure, selfie mode and credit-card-size instant prints: perfect for parties, trips and memory albums.",
-    },
-    whyWePicked: {
-      fr: ["Tendance « analog revival » en pleine explosion", "Utilisable par tout le monde, zéro réglage", "Cadeau qui crée des souvenirs physiques"],
-      en: ["Riding the booming analog revival trend", "Anyone can use it, zero settings", "A gift that creates physical memories"],
-    },
-    category: "tech",
-    recipients: ["her", "kids", "him"],
-    budgetTier: 100,
-    prices: { EUR: 79.99, USD: 79.95, GBP: 69.99, CAD: 99.99 },
-    isFavorite: true,
-    rating: 4.6,
-    reviewsLabel: "4.6 ★",
-    badgeEmoji: "📸",
-    imageUrl: "https://api.openverse.org/v1/images/6a704ae8-d974-4e43-8099-8aacae30af23/thumb/",
-    searchQuery: { fr: "instax mini 12", en: "instax mini 12" },
-  },
-  {
-    slug: "kodak-ektar-h35-half-frame-camera",
-    title: { fr: "Kodak Ektar H35 — Appareil Argentique Demi-Format", en: "Kodak Ektar H35 Half-Frame Film Camera" },
-    tagline: { fr: "72 photos par pellicule pour se lancer dans l'argentique", en: "72 shots per roll to start shooting film" },
-    pitch: {
-      fr: "Appareil argentique réutilisable ultra léger avec flash intégré : le demi-format double le nombre de photos par pellicule et rend l'argentique abordable.",
-      en: "Ultra-light reusable film camera with built-in flash: half-frame doubles shots per roll and makes film affordable.",
-    },
-    whyWePicked: {
-      fr: ["La meilleure porte d'entrée dans la photo argentique", "Deux fois plus de photos par pellicule", "Look rétro très instagrammable"],
-      en: ["Best entry point into film photography", "Twice the shots per roll", "Retro look people love"],
-    },
-    category: "tech",
-    recipients: ["her", "him"],
-    budgetTier: 100,
-    prices: { EUR: 54.99, USD: 54.99, GBP: 49.99, CAD: 69.99 },
-    isNew: true,
-    rating: 4.3,
-    reviewsLabel: "4.3 ★",
-    badgeEmoji: "🎞️",
-    imageUrl: "https://api.openverse.org/v1/images/a9d5bf41-2c5a-4c7f-b895-d27f4cae284a/thumb/",
-    searchQuery: { fr: "kodak ektar h35", en: "kodak ektar h35" },
-    bundleSlugs: ["kodak-gold-200-film-roll"],
-  },
-  {
-    slug: "kodak-gold-200-film-roll",
-    title: { fr: "Pellicule Kodak Gold 200 (35 mm, 36 poses)", en: "Kodak Gold 200 35mm Film (36 exposures)" },
-    tagline: { fr: "Les couleurs chaudes iconiques de l'argentique", en: "The iconic warm colours of film" },
-    pitch: {
-      fr: "La pellicule couleur la plus populaire : tons chauds, grain doux, parfaite en extérieur. L'achat récurrent de tout photographe argentique.",
-      en: "The most popular colour film: warm tones, soft grain, ideal outdoors. A repeat purchase for every film shooter.",
-    },
-    whyWePicked: {
-      fr: ["Indispensable avec un appareil argentique", "Petit cadeau parfait sous 15 €", "Rendu vintage très recherché"],
-      en: ["Essential with any film camera", "Perfect stocking stuffer under $15", "Sought-after vintage look"],
-    },
-    category: "tech",
-    recipients: ["her", "him", "coworker"],
-    budgetTier: 15,
-    prices: { EUR: 13.99, USD: 12.99, GBP: 11.99, CAD: 17.99 },
-    rating: 4.7,
-    reviewsLabel: "4.7 ★",
-    badgeEmoji: "🎞️",
-    imageUrl: "https://api.openverse.org/v1/images/90fd62a2-4c0f-4bdd-b046-ac354eaa5a45/thumb/",
-    searchQuery: { fr: "pellicule kodak gold 200 35mm", en: "kodak gold 200 35mm film" },
-  },
-  {
-    slug: "white-noise-sound-machine",
-    title: { fr: "Machine à Bruit Blanc pour Mieux Dormir", en: "White Noise Sound Machine for Better Sleep" },
-    tagline: { fr: "Couvre les bruits de la rue et du voisinage", en: "Masks street and neighbour noise" },
-    pitch: {
-      fr: "Plusieurs sons apaisants (bruit blanc, pluie, ventilateur), minuterie et veilleuse douce : l'allié simple de la tendance « sleepmaxxing ».",
-      en: "Multiple soothing sounds (white noise, rain, fan), timer and soft night light: the simple ally of the sleepmaxxing trend.",
-    },
-    whyWePicked: {
-      fr: ["Aide à s'endormir sans écouter son téléphone", "Très utile en ville, en voyage ou pour bébé", "Petit prix pour un vrai gain de sommeil"],
-      en: ["Fall asleep without your phone playing sounds", "Great in cities, travel or nurseries", "Small price, real sleep gains"],
-    },
-    category: "home",
-    recipients: ["her", "him", "kids"],
-    budgetTier: 50,
-    prices: { EUR: 29.99, USD: 29.99, GBP: 26.99, CAD: 39.99 },
-    isNew: true,
-    rating: 4.6,
-    reviewsLabel: "4.6 ★",
-    badgeEmoji: "🌙",
-    imageUrl: "https://api.openverse.org/v1/images/1eb7e571-5d6e-4dc8-9228-4db21a953128/thumb/",
-    searchQuery: { fr: "machine bruit blanc sommeil", en: "white noise machine sleep" },
-  },
-  {
-    slug: "contoured-3d-sleep-mask",
-    title: { fr: "Masque de Sommeil 3D 100 % Occultant", en: "Contoured 3D Blackout Sleep Mask" },
-    tagline: { fr: "Noir total sans appuyer sur les yeux", en: "Total darkness with zero eye pressure" },
-    pitch: {
-      fr: "Coques 3D qui ne touchent pas les paupières, mousse douce et sangle réglable : idéal pour les siestes, l'avion et les matins trop lumineux.",
-      en: "3D cups that never touch your eyelids, soft foam and adjustable strap: perfect for naps, flights and bright mornings.",
-    },
-    whyWePicked: {
-      fr: ["Accessoire star de la tendance sleepmaxxing", "Confortable même pour dormir sur le côté", "Petit cadeau utile sous 25 €"],
-      en: ["Star accessory of the sleepmaxxing trend", "Comfortable even for side sleepers", "Useful small gift under $25"],
-    },
-    category: "home",
-    recipients: ["her", "him", "coworker"],
-    budgetTier: 25,
-    prices: { EUR: 19.99, USD: 19.99, GBP: 16.99, CAD: 26.99 },
-    rating: 4.5,
-    reviewsLabel: "4.5 ★",
-    badgeEmoji: "😴",
-    imageUrl: "https://api.openverse.org/v1/images/6e266559-7c2b-4048-99c5-c4d5ac0b63a6/thumb/",
-    searchQuery: { fr: "masque de sommeil 3d occultant", en: "contoured 3d sleep mask blackout" },
-  },
-  // ================= EDC, REPAIR / DIY & RETRO AUDIO NICHES =================
-  {
-    slug: "electric-precision-screwdriver-kit",
-    title: { fr: "Tournevis Électrique de Précision 48 Embouts Alu USB-C", en: "48-in-1 Aluminum Electric Precision Screwdriver Kit (USB-C)" },
-    tagline: { fr: "Répare PC, consoles, lunettes et objets 3D sans effort", en: "Effortlessly repair laptops, consoles, glasses & 3D prints" },
-    pitch: {
-      fr: "Étui en aluminium anodisé à ouverture magnétique pop-up, embouts acier S2 aimantés, éclairage LED circulaire et recharge USB-C.",
-      en: "Magnetic pop-up anodized aluminum case, S2 steel bits, shadow-free LED ring light and USB-C charging.",
-    },
-    whyWePicked: {
-      fr: ["Outil culte des makers, réparateurs et fans d'impression 3D", "Design minimaliste digne d'un objet Apple sur le bureau", "Cadeau utile qui dure 10 ans sous 50 €"],
-      en: ["Cult tool for makers, tinkerers and 3D printer owners", "Sleek aluminum case looks like boutique industrial design", "Practical gift under $50 that lasts years"],
-    },
-    category: "tech",
-    recipients: ["him", "her", "coworker"],
-    budgetTier: 50,
-    prices: { EUR: 39.99, USD: 42.99, GBP: 36.99, CAD: 54.99 },
-    isNew: true,
-    isFavorite: true,
-    rating: 4.8,
-    reviewsLabel: "4.8 ★",
-    badgeEmoji: "🪛",
-    imageUrl: "https://api.openverse.org/v1/images/13c55ed3-c1d9-4474-8b31-27541935e653/thumb/",
-    searchQuery: { fr: "tournevis electrique precision usb c aluminium", en: "electric precision screwdriver kit aluminum usb c" },
-  },
-  {
-    slug: "bluetooth-thermal-label-maker",
-    title: { fr: "Étiqueteuse Thermique Poche Bluetooth Sans Encre", en: "Pocket Inkless Bluetooth Thermal Label Maker" },
-    tagline: { fr: "Range cuisine, câbles, bobines 3D et boîtes en 10 secondes", en: "Organize jars, cables, 3D spools & boxes in 10 seconds" },
-    pitch: {
-      fr: "Imprime des étiquettes étanches et résistantes sans aucune cartouche d'encre depuis ton téléphone—l'arme secrète d'organisation maison et atelier.",
-      en: "Prints waterproof, tear-resistant labels with zero ink cartridges straight from your phone.",
-    },
-    whyWePicked: {
-      fr: ["Zéro encre à racheter, fonctionne par impression thermique", "Ultra populaire pour organiser cuisine, câbles et atelier", "Petit prix malin sous 25 €"],
-      en: ["Zero ink cartridges needed ever", "Huge hit for pantry, cable and workshop organization", "Easy crowd-pleaser under $25"],
-    },
-    category: "home",
-    recipients: ["her", "him", "coworker"],
-    budgetTier: 25,
-    prices: { EUR: 21.99, USD: 22.99, GBP: 19.99, CAD: 29.99 },
-    isNew: true,
-    rating: 4.7,
-    reviewsLabel: "4.7 ★",
-    badgeEmoji: "🏷️",
-    imageUrl: "https://api.openverse.org/v1/images/87e5a866-a9fd-4e68-8925-2908e0aae386/thumb/",
-    searchQuery: { fr: "etiqueteuse thermique bluetooth portable niimbot", en: "niimbot d110 bluetooth thermal label maker" },
-  },
-  {
-    slug: "compact-usbc-soldering-iron",
-    title: { fr: "Fer à Souder Intelligent Format Stylo USB-C 65W", en: "Smart Pocket USB-C PD 65W Soldering Iron" },
-    tagline: { fr: "Chauffe à 350 °C en 8 secondes sur un simple chargeur USB-C", en: "Heats up to 350°C in 8 seconds off any 65W USB-C charger" },
-    pitch: {
-      fr: "Écran OLED précis, mise en veille automatique dès qu'on le pose et format stylo léger : indispensable pour réparer l'électronique et insérer des écrous chauffants en 3D.",
-      en: "Crisp OLED temp control, auto-sleep safety and pen-sized body—loved for electronics repair and 3D print heat-set inserts.",
-    },
-    whyWePicked: {
-      fr: ["Remplace les grosses stations à souder encombrantes", "Fonctionne directement avec un chargeur GaN 65W ou batterie", "Parfait pour l'impression 3D et le DIY électronique"],
-      en: ["Replaces bulky benchtop soldering stations", "Runs off standard 65W GaN chargers", "Essential for 3D printing heat-set inserts"],
-    },
-    category: "tech",
-    recipients: ["him", "her"],
-    budgetTier: 50,
-    prices: { EUR: 38.99, USD: 39.99, GBP: 34.99, CAD: 52.99 },
-    isNew: true,
-    rating: 4.8,
-    reviewsLabel: "4.8 ★",
-    badgeEmoji: "⚡",
-    imageUrl: "https://api.openverse.org/v1/images/4f938e64-80cf-4499-8f2e-1256661f5ae2/thumb/",
-    searchQuery: { fr: "fer a souder usb c 65w ecran oled", en: "smart usb c soldering iron 65w oled" },
-  },
-  {
-    slug: "audio-technica-lp60x-turntable",
-    title: { fr: "Audio-Technica AT-LP60X — Platine Vinyle Automatique", en: "Audio-Technica AT-LP60X Automatic Belt-Drive Turntable" },
-    tagline: { fr: "Redécouvre le plaisir d'écouter un album entier sans écran", en: "Rediscover listening to a full album from start to finish" },
-    pitch: {
-      fr: "Préampli phono intégré (se branche directement sur n'importe quelle enceinte active), lecture automatique 33/45 tours et cellule diamant remplaçable.",
-      en: "Built-in switchable phono preamp connects straight to powered speakers, fully automatic 33/45 RPM operation.",
-    },
-    whyWePicked: {
-      fr: ["La platine débutant la plus recommandée par les audiophiles (n'abîme pas les vinyles)", "Rituel slow-tech ultime loin des algorithmes Spotify", "Grand cadeau marquant sous 200 €"],
-      en: ["The #1 audiophile-approved starter turntable that protects records", "Ultimate slow-tech ritual away from algorithms", "Unforgettable milestone gift"],
-    },
-    category: "home",
-    recipients: ["him", "her"],
-    budgetTier: 300,
-    prices: { EUR: 169.0, USD: 149.0, GBP: 139.0, CAD: 199.0 },
-    isNew: true,
-    isFavorite: true,
-    rating: 4.7,
-    reviewsLabel: "4.7 ★",
-    badgeEmoji: "💿",
-    imageUrl: "https://api.openverse.org/v1/images/2638f7de-377d-4c9c-8b10-c30f45344316/thumb/",
-    searchQuery: { fr: "audio technica at lp60x platine vinyle", en: "audio technica at lp60x turntable" },
-  },
-  {
-    slug: "offline-hifi-mp3-music-player",
-    title: { fr: "Baladeur Audio Hi-Fi Déconnecté (MP3 / FLAC + Bluetooth)", en: "Offline Hi-Fi Digital Music Player (MP3 / FLAC + Bluetooth)" },
-    tagline: { fr: "Toute ta musique dans la poche, zéro notification ni scroll", en: "All your music in your pocket, zero apps or notifications" },
-    pitch: {
-      fr: "Boîtier métal compact, port microSD jusqu'à 128 Go, prise casque filaire + Bluetooth 5.3 et 50 heures d'autonomie pour courir, voyager ou réviser déconnecté.",
-      en: "Compact metal body, microSD slot, wired headphone jack + Bluetooth 5.3 and 50-hour battery for phone-free walks and workouts.",
-    },
-    whyWePicked: {
-      fr: ["Le duo parfait avec un dumbphone pour écouter sa musique sans smartphone", "Vraie prise jack 3,5 mm + Bluetooth moderne", "Très recherché chez les étudiants et coureurs"],
-      en: ["Perfect companion to a dumbphone for offline music & podcasts", "Includes both 3.5mm jack and Bluetooth", "Booming retro-tech favorite under $65"],
-    },
-    category: "tech",
-    recipients: ["him", "her", "kids"],
-    budgetTier: 100,
-    prices: { EUR: 58.99, USD: 59.99, GBP: 52.99, CAD: 79.99 },
-    isNew: true,
-    rating: 4.5,
-    reviewsLabel: "4.5 ★",
-    badgeEmoji: "🎧",
-    imageUrl: "https://api.openverse.org/v1/images/a91af2ba-b6d3-4a3a-8973-79f2ae9b79b3/thumb/",
-    searchQuery: { fr: "baladeur mp3 hifi bluetooth metal flac", en: "hifi mp3 player bluetooth metal lossless" },
-  },
-  {
-    slug: "retro-wood-bluetooth-fm-radio",
-    title: { fr: "Radio FM & Enceinte Bluetooth Rétro Boîtier Bois Noyer", en: "Retro Walnut Wood FM Radio & Bluetooth Speaker" },
-    tagline: { fr: "Vrai bouton rotatif analogique pour la cuisine ou le chevet", en: "Tactile analog tuning dial for kitchen mornings & bedside" },
-    pitch: {
-      fr: "Caisse acoustique en bois véritable avec molette rétroéclairée pour capter la radio FM d'un geste sans sortir son téléphone.",
-      en: "Real walnut wood cabinet with warm backlit analog tuning dial—listen to morning radio without touching a screen.",
-    },
-    whyWePicked: {
-      fr: ["Objet déco chaleureux qui remplace l'enceinte connectée intrusive", "Son rond et surprenant pour son format compact", "Superbe idée cadeau sous 50 €"],
-      en: ["Warm tactile alternative to voice-assistant smart speakers", "Rich acoustic sound in a compact footprint", "Charming gift under $50"],
-    },
-    category: "home",
-    recipients: ["her", "him", "coworker"],
-    budgetTier: 50,
-    prices: { EUR: 39.99, USD: 42.99, GBP: 36.99, CAD: 54.99 },
-    isNew: true,
-    rating: 4.6,
-    reviewsLabel: "4.6 ★",
-    badgeEmoji: "📻",
-    imageUrl: "https://api.openverse.org/v1/images/50489012-1105-481e-963f-8fcf9269405f/thumb/",
-    searchQuery: { fr: "radio fm enceinte bluetooth bois retro", en: "retro walnut wood fm radio bluetooth speaker" },
+    bundleSlugs: ["wax-sealed-soy-candle-amber-jar", "wooden-silent-analog-alarm-clock"],
   },
 ];
 
@@ -2385,6 +2178,8 @@ export interface GuideFaq {
 export interface GiftGuide {
   slug: string;
   emoji: string;
+  coverImage?: string;
+  eyebrow?: Record<Locale, string>;
   title: Record<Locale, string>;
   subtitle: Record<Locale, string>;
   intro: Record<Locale, string>;
@@ -2400,397 +2195,141 @@ export interface GiftGuide {
 
 export const GIFT_GUIDES: GiftGuide[] = [
   {
-    slug: "secret-santa-under-15",
-    emoji: "🎅",
-    title: {
-      fr: "Idées Secret Santa à moins de 15 €",
-      en: "Secret Santa Gifts Under $15",
-    },
-    subtitle: {
-      fr: "Utiles, malins et jamais gênants pour collègues ou amis",
-      en: "Clever, crowd-pleasing picks coworkers & friends actually keep",
-    },
-    intro: {
-      fr: "Oubliez les mugs impersonnels qui finissent au fond du placard. Voici des petites attentions à moins de 15 € qui surprennent et servent tous les jours.",
-      en: "Skip forgettable novelty mugs. Every under-$15 pick below solves a small daily annoyance or brings instant joy.",
-    },
-    accentBg: "from-rose-50 to-amber-50",
-    faqs: {
-      fr: [
-        {
-          question: "Quel cadeau Secret Santa offrir à un collègue qu'on connaît peu ?",
-          answer:
-            "Privilégiez un objet utile au quotidien qui ne dépend ni d'une taille ni d'un goût trop précis : clips range-câbles aimantés, mousseur à lait USB-C, lampe de lecture ambrée ou bougie cire de soja.",
-        },
-        {
-          question: "Peut-on combiner deux petits articles pour un budget de 20–25 € ?",
-          answer:
-            "Oui : cliquez sur « + Coffret » sur chaque produit pour vérifier votre total en direct et composer un duo sur mesure.",
-        },
-      ],
-      en: [
-        {
-          question: "What is the safest Secret Santa gift under $15 for a coworker?",
-          answer:
-            "Stick to universally useful upgrades that require no sizing: magnetic desk cable clips, a USB-C milk frother, an amber reading light, or a gift-boxed soy candle.",
-        },
-      ],
-    },
-    filter: { maxBudget: 15 },
-  },
-  {
-    slug: "wfh-desk-setup-upgrades",
-    emoji: "💻",
-    title: {
-      fr: "Upgrades Bureau & Télétravail (15 € – 150 €)",
-      en: "WFH & Desk Setup Upgrades",
-    },
-    subtitle: {
-      fr: "Éclairage sans reflet, ergonomie et claviers qui donnent envie de bosser",
-      en: "Glare-free lighting, ergonomics, and tactile gear for cleaner workdays",
-    },
-    intro: {
-      fr: "Des accessoires qui transforment un simple coin de table en poste de travail confortable, lumineux et ultra propre.",
-      en: "High-ROI workspace upgrades—from a $10 magnetic cable clip to a 75% gasket mechanical keyboard.",
-    },
-    accentBg: "from-sky-50 to-indigo-50",
-    faqs: {
-      fr: [
-        {
-          question: "Quel est l'accessoire bureau le plus rentable sous 50 € ?",
-          answer:
-            "La barre lumineuse LED d'écran sans reflet combinée à un support PC aluminium pliable : gain immédiat en confort visuel et en posture.",
-        },
-      ],
-      en: [
-        {
-          question: "What is the single best WFH desk upgrade under $50?",
-          answer:
-            "An asymmetric LED monitor light bar paired with a foldable aluminum laptop stand immediately improves eye comfort and posture.",
-        },
-      ],
-    },
-    filter: { category: "tech" },
-  },
-  {
-    slug: "coffee-kitchen-lover-gifts",
-    emoji: "☕",
-    title: {
-      fr: "Cadeaux Café & Cuisine qui font sensation",
-      en: "Coffee & Kitchen Lover Favorites",
-    },
-    subtitle: {
-      fr: "Barista à la maison, tasses design et équipements malins",
-      en: "Home-barista essentials, insulated glassware & smart cooking gear",
-    },
-    intro: {
-      fr: "Que ce soit pour un fan d'espresso ou quelqu'un qui adore équiper sa cuisine, ces valeurs sûres déclenchent toujours un sourire.",
-      en: "From 0.1g precision brew scales to double-wall glasses, these kitchen gifts punch way above their price tag.",
-    },
-    accentBg: "from-amber-50 to-orange-50",
-    filter: { category: "kitchen" },
-  },
-  {
-    slug: "screen-free-kids-gifts",
-    emoji: "🧸",
-    title: {
-      fr: "Cadeaux Enfants Sans Écran (3 à 12 ans)",
-      en: "Screen-Free Kids Gifts (Ages 3–12)",
-    },
-    subtitle: {
-      fr: "Construction, logique, jeu actif et créativité durable",
-      en: "Magnetic tiles, quick card games & heirloom wooden movement",
-    },
-    intro: {
-      fr: "Des jeux validés par les parents qui tiennent plus de deux jours sans piles bruyantes ni écran.",
-      en: "Parent-vetted toys that spark creativity and survive real playrooms without noisy screens.",
-    },
-    accentBg: "from-pink-50 to-violet-50",
-    filter: { category: "kids" },
-  },
-  {
-    slug: "cozy-home-housewarming",
-    emoji: "🕯️",
-    title: {
-      fr: "Maison Cosy & Idées Crémaillère",
-      en: "Cozy Home & Housewarming Picks",
-    },
-    subtitle: {
-      fr: "Lumières douces, plaids moelleux et bougies prêtes à offrir",
-      en: "Warm lighting, plush throws, and artisanal scent diffusers",
-    },
-    intro: {
-      fr: "Pas besoin de connaître les dimensions du salon : ces valeurs sûres réchauffent n'importe quel intérieur.",
-      en: "Zero sizing guesswork—elevated comfort gifts that fit seamlessly into any living space.",
-    },
-    accentBg: "from-violet-50 to-fuchsia-50",
-    filter: { category: "home" },
-  },
-  {
-    slug: "pet-lovers-gift-guide",
-    emoji: "🐾",
-    title: {
-      fr: "Le Meilleur pour Chiens, Chats & Leurs Humains",
-      en: "Best Gifts for Dogs, Cats & Pet Parents",
-    },
-    subtitle: {
-      fr: "Jeux d'intelligence, fontaines inox et caméras rassurantes",
-      en: "Enrichment puzzles, stainless fountains & peace-of-mind cameras",
-    },
-    intro: {
-      fr: "Les propriétaires d'animaux adorent recevoir des cadeaux qui facilitent leur quotidien ou amusent leur compagnon.",
-      en: "Thoughtful, durable picks that fight pet boredom and simplify daily routines for owners.",
-    },
-    accentBg: "from-emerald-50 to-teal-50",
-    filter: { category: "pets" },
-  },
-  // ================= NEW HIGH-INTENT SEO GUIDES =================
-  {
-    slug: "cadeaux-homme-moins-25",
-    emoji: "🎁",
-    title: {
-      fr: "Idées Cadeaux Homme à moins de 25 €",
-      en: "Best Gifts for Him Under $25",
-    },
-    subtitle: {
-      fr: "Utiles, bien pensés et jamais clichés pour un ami, frère ou papa",
-      en: "Practical everyday upgrades he will actually use",
-    },
-    intro: {
-      fr: "Trouver un bon cadeau homme sous 25 € sans tomber dans les coffrets génériques : voici nos trouvailles tech, café et maison les mieux notées sur Amazon.",
-      en: "Skip novelty socks—these under-$25 picks for men cover desk gear, coffee tools, and travel essentials.",
-    },
-    accentBg: "from-slate-50 to-stone-100",
-    faqs: {
-      fr: [
-        {
-          question: "Que offrir à un homme qui a déjà tout pour moins de 25 € ?",
-          answer:
-            "Misez sur un consommable ou un accessoire qui améliore un geste quotidien : trousse range-câbles de voyage, tire-bouchon électrique inox ou lot de verres espresso double paroi.",
-        },
-      ],
-      en: [
-        {
-          question: "What do you buy a guy who has everything under $25?",
-          answer:
-            "Focus on daily friction-removers: a structured travel cable pouch, stainless electric wine opener, or double-wall espresso glassware.",
-        },
-      ],
-    },
-    filter: { maxBudget: 25, recipient: "him" },
-  },
-  {
-    slug: "cadeaux-femme-moins-25",
-    emoji: "✨",
-    title: {
-      fr: "Idées Cadeaux Femme à moins de 25 €",
-      en: "Thoughtful Gifts for Her Under $25",
-    },
-    subtitle: {
-      fr: "Cocooning, lecture, café et belles attentions prêtes à offrir",
-      en: "Cozy home, reading, coffee & aesthetic picks under $25",
-    },
-    intro: {
-      fr: "Des cadeaux élégants et utiles sous 25 € qui font plaisir dès l'ouverture : lumière chaude, pause café barista ou soirée lecture.",
-      en: "Elevated, gift-ready finds under $25 that feel far more personal than a generic gift card.",
-    },
-    accentBg: "from-rose-50 to-orange-50",
-    filter: { maxBudget: 25, recipient: "her" },
-  },
-  {
-    slug: "cadeaux-noel-moins-50",
-    emoji: "🎄",
-    title: {
-      fr: "Meilleurs Cadeaux de Noël à moins de 50 €",
-      en: "Best Holiday & Christmas Gifts Under $50",
-    },
-    subtitle: {
-      fr: "Notre sélection phare pour gâter toute la famille sans dépasser 50 €",
-      en: "Our top crowd-pleasing holiday picks under $50",
-    },
-    intro: {
-      fr: "Le budget 25–50 € est le plus efficace à Noël : assez élevé pour offrir un objet vraiment marquant (simulateur d'aube, batterie magnétique, barre LED, plaid sherpa) tout en maîtrisant son budget.",
-      en: "The $25–$50 sweet spot delivers standout gifts—sunrise alarms, magnetic power banks, plush throws, and STEM toys.",
-    },
-    accentBg: "from-amber-50 to-emerald-50",
-    filter: { maxBudget: 50 },
-  },
-  {
-    slug: "gadgets-tech-moins-25",
-    emoji: "⚡",
-    title: {
-      fr: "Gadgets Tech & Bureau Utiles à moins de 25 €",
-      en: "Smart Tech & Desk Gadgets Under $25",
-    },
-    subtitle: {
-      fr: "Petits accessoires malins qui règlent un vrai problème chaque jour",
-      en: "Clever everyday tech upgrades that cost less than lunch",
-    },
-    intro: {
-      fr: "Pas de gadgets en plastique jetables : uniquement des accessoires tech solides, bien notés et utilisés tous les jours.",
-      en: "Zero novelty junk—only durable, highly rated desk and travel tech under $25.",
-    },
-    accentBg: "from-sky-50 to-cyan-50",
-    filter: { maxBudget: 25, category: "tech" },
-  },
-  {
-    slug: "cadeaux-voyage-pratique",
-    emoji: "✈️",
-    title: {
-      fr: "Cadeaux Voyage & Télétravail Nomade",
-      en: "Smart Travel & Commuter Gifts",
-    },
-    subtitle: {
-      fr: "Batterie magnétique, chargeur GaN 65W, trousse câbles et lampe lecture",
-      en: "Magnetic power, 65W GaN charging, cable pouches & travel games",
-    },
-    intro: {
-      fr: "Les indispensables testés pour voyager léger en train ou en avion sans jamais manquer de batterie ni chercher un câble.",
-      en: "Compact essentials for frequent flyers, commuters, and digital nomads.",
-    },
-    accentBg: "from-indigo-50 to-sky-50",
-    filter: {
-      productSlugs: [
-        "tech-cable-travel-organizer-pouch",
-        "magsafe-slim-powerbank-10000",
-        "gan-65w-3port-fast-charger-kit",
-        "rechargeable-clip-book-reading-light",
-        "foldable-aluminum-laptop-stand",
-        "dobble-classic-card-game",
-      ],
-    },
-  },
-  {
-    slug: "cadeaux-bien-etre-hiver",
-    emoji: "🧣",
-    title: {
-      fr: "Cadeaux Bien-Être & Cocooning d'Hiver",
-      en: "Winter Wellness & Self-Care Gifts",
-    },
-    subtitle: {
-      fr: "Simulateur d'aube, mini pistolet de massage, plaid sherpa et bougie",
-      en: "Sunrise wake-up light, pocket massage gun, plush throw & diffuser",
-    },
-    intro: {
-      fr: "Tout pour affronter les journées courtes avec plus de confort, de lumière douce et de détente à la maison.",
-      en: "Thoughtful winter upgrades for better sleep, muscle recovery, and cozy evenings.",
-    },
-    accentBg: "from-orange-50 to-amber-50",
-    filter: {
-      productSlugs: [
-        "smart-sunrise-wake-up-alarm-clock",
-        "mini-electric-massage-gun-pocket",
-        "sherpa-weighted-throw-blanket",
-        "essential-oil-stone-diffuser",
-        "wax-sealed-soy-candle-amber-jar",
-        "rechargeable-clip-book-reading-light",
-      ],
-    },
-  },
-  // ================= 2026 TREND GUIDES: DIGITAL DETOX, 3D PRINTING, AI DESK =================
-  {
     slug: "deconnexion-sans-ecran",
     emoji: "📵",
+    coverImage: "/editorial/detox.jpg",
+    eyebrow: { fr: "DOSSIER N°01 · SLOW TECH", en: "DOSSIER 01 · SLOW TECH" },
     title: {
       fr: "L'Art de la Déconnexion : 6 Objets pour Lâcher son Écran",
-      en: "Digital Detox: 6 Objects to Break Phone Addiction",
+      en: "The Art of Unplugging: 6 Objects to Leave Screens Behind",
     },
     subtitle: {
-      fr: "Boîte anti-smartphone, simulateur d'aube, minuteur visuel et lecture ambrée",
-      en: "Timed phone lock box, sunrise alarm, visual timer & amber book light",
+      fr: "Réveil en bois massif, lampe de lecture ambrée, boîte détox, matcha & liseuse E-Ink",
+      en: "Solid oak alarm clock, amber clip lamp, phone lock box, matcha & E-Ink reader",
     },
     intro: {
-      fr: "La déconnexion est la grande tendance bien-être de 2026. Voici des objets simples et concrets pour bannir le téléphone de la chambre, retrouver sa concentration et dormir mieux.",
-      en: "Reclaim your focus and evenings: physical tools that replace your smartphone on your nightstand and desk.",
+      fr: "Retrouver ses soirées ne demande pas plus de discipline, mais un meilleur environnement matériel. Voici exactement les objets de chevet et de bureau qui remplacent votre smartphone fonction par fonction.",
+      en: "Reclaiming your evenings doesn't take superhuman willpower—it takes replacing your phone's functions with calm, single-purpose physical objects.",
     },
-    accentBg: "from-emerald-50 to-amber-50",
+    accentBg: "from-[#EDE8DD] to-[#F6F3EC]",
     faqs: {
       fr: [
         {
-          question: "Comment arrêter de scroller au lit le soir ?",
+          question: "Par quel objet commencer pour ne plus prendre son téléphone au lit ?",
           answer:
-            "Remplacez votre téléphone sur la table de chevet par un réveil simulateur d'aube et une lampe de lecture pince à lumière ambrée, et laissez le smartphone charger dans une autre pièce (ou dans une boîte à minuteur).",
+            "Un vrai réveil analogique silencieux en bois posé sur la table de chevet + une lampe pince à lumière ambrée 1800K. Dès que votre téléphone ne sert plus de réveil, il peut charger dans l'entrée toute la nuit.",
+        },
+        {
+          question: "Comment résister au réflexe d'ouvrir ses applis le soir ?",
+          answer:
+            "La boîte verrouillable à minuteur bloque physiquement le téléphone pendant 1 h ou 2 h tout en laissant passer un appel urgent.",
         },
       ],
       en: [
         {
-          question: "How do I keep my phone out of the bedroom?",
+          question: "What is the easiest first step to keep my phone out of the bedroom?",
           answer:
-            "Swap your phone alarm for a sunrise wake-up light and an amber clip-on reading light so you never need a screen on your nightstand.",
+            "Put a silent wooden analog alarm clock and an 1800K amber reading light on your nightstand, and plug your phone charger in another room.",
         },
       ],
     },
     filter: {
       productSlugs: [
-        "phone-lock-box-digital-detox",
-        "visual-pomodoro-desk-timer",
-        "smart-sunrise-wake-up-alarm-clock",
+        "wooden-silent-analog-alarm-clock",
         "rechargeable-clip-book-reading-light",
+        "milk-frother-handheld-usb",
+        "phone-lock-box-digital-detox",
+        "kindle-paperwhite-e-reader",
+        "visual-pomodoro-desk-timer",
         "wax-sealed-soy-candle-amber-jar",
-        "dobble-classic-card-game",
       ],
     },
   },
   {
     slug: "impression-3d-debutant",
-    emoji: "🧵",
+    emoji: "🖨️",
+    coverImage: "/editorial/3dprint.jpg",
+    eyebrow: { fr: "DOSSIER N°02 · ATELIER MAKER", en: "DOSSIER 02 · MAKER STUDIO" },
     title: {
-      fr: "Impression 3D Débutant : Les Indispensables Malins",
-      en: "3D Printing Starter Kit: Essential Upgrades & Filaments",
+      fr: "Impression 3D Débutant : Le Kit Malin pour Bien Démarrer",
+      en: "Beginner 3D Printing: The Smart Starter Kit",
     },
     subtitle: {
-      fr: "Filaments PLA mat design, sécheur anti-humidité et éclairage atelier",
-      en: "Architectural matte PLA filaments, filament dryer box & desk lighting",
+      fr: "Bambu Lab A1 Mini, bobines PLA mat architecturales, pied à coulisse & outils finition",
+      en: "Bambu Lab A1 Mini, architectural matte PLA spools, digital calipers & finishing tools",
     },
     intro: {
-      fr: "L'impression 3D explose pour créer sa propre déco, ses rangements bureau et ses cadeaux. Voici les accessoires essentiels qui garantissent des impressions propres dès le premier jour.",
-      en: "Everything a beginner or maker needs to get crisp, designer-looking 3D prints without failed spools.",
+      fr: "Fini les machines capricieuses réservées aux ingénieurs : les nouvelles imprimantes auto-calibrées et les filaments PLA mats couleur argile ou sauge permettent d'imprimer des pièces dignes d'un studio de design dès le premier week-end.",
+      en: "Modern auto-calibrating printers paired with terracotta and sage matte PLA let complete beginners print studio-quality objects and functional repairs on day one.",
     },
-    accentBg: "from-orange-50 to-stone-100",
+    accentBg: "from-[#EDE8DD] to-[#F6F3EC]",
     faqs: {
       fr: [
         {
-          question: "Quel est le meilleur accessoire à offrir à quelqu'un qui a une imprimante 3D ?",
+          question: "Quelle imprimante 3D choisir quand on n'y connaît rien ?",
           answer:
-            "Un sécheur de filament régulé (qui résout la majorité des impressions ratées) ou une bobine de PLA mat effet céramique pour imprimer des objets déco sans lignes visibles.",
+            "La Bambu Lab A1 Mini réalise automatiquement le nivellement et la calibration des vibrations en 15 minutes. Pour un plateau plus large à petit budget, la Creality Ender 3 V3 SE est l'alternative idéale.",
+        },
+        {
+          question: "Comment obtenir un rendu mat céramique comme sur la photo ?",
+          answer:
+            "Utilisez du filament PLA Mat (terracotta, vert sauge, beige sable) plutôt que du PLA standard brillant, et gardez vos bobines au sec dans un sécheur de filament.",
         },
       ],
       en: [
         {
-          question: "What is the best gift for someone with a 3D printer?",
+          question: "How do I get a ceramic-like finish instead of shiny plastic?",
           answer:
-            "A temperature-controlled filament dryer box or architectural matte PLA filament spools—both get used constantly.",
+            "Choose Matte PLA filament in muted earth tones (terracotta, olive, cream) and keep spools dry in a regulated filament dryer box.",
         },
       ],
     },
     filter: {
       productSlugs: [
         "bambu-lab-a1-mini-3d-printer",
-        "creality-ender-3-v3-se-3d-printer",
         "pla-matte-filament-pack-3d-print",
+        "digital-caliper-stainless-150mm",
+        "deburring-tool-3d-print-finishing-kit",
         "filament-dryer-box-3d-printing",
-        "led-monitor-light-bar",
-        "magnetic-cable-organizer-clips",
-        "gan-65w-3port-fast-charger-kit",
+        "creality-ender-3-v3-se-3d-printer",
+        "electric-precision-screwdriver-kit",
       ],
     },
   },
   {
     slug: "setup-ia-productivite",
-    emoji: "🤖",
+    emoji: "🎛️",
+    coverImage: "/editorial/aidesk.jpg",
+    eyebrow: { fr: "DOSSIER N°03 · BUREAU 2026", en: "DOSSIER 03 · 2026 WORKSPACE" },
     title: {
-      fr: "Setup IA & Productivité 2026 : Travailler 2× Plus Vite",
-      en: "AI Productivity Desk Setup 2026: Best Hardware Tools",
+      fr: "Setup IA & Productivité : Les Meilleurs Outils Bureau 2026",
+      en: "AI & Productivity Setup: Best Desk Hardware for 2026",
     },
     subtitle: {
-      fr: "Micro USB pour dicter à l'IA, clavier macro programmable, clavier 75% & barre LED",
-      en: "Studio USB mic for AI dictation, programmable macro pad, 75% keyboard & glare-free light",
+      fr: "Micro dynamique dictée IA, pavé macro à molette, clavier 75 %, barre LED & support alu",
+      en: "Dynamic voice-prompting mic, macro pad, 75% keyboard, glare-free bar & aluminum stand",
     },
     intro: {
-      fr: "Les outils IA ne se limitent pas aux logiciels : un bon micro pour dicter ses prompts, un mini clavier macro pour lancer ses workflows et un bureau ergonomique multiplient ta vitesse au quotidien.",
-      en: "Pair your AI tools with physical hardware that speeds up voice prompting, shortcuts, and long creative sessions.",
+      fr: "Travailler vite avec l'IA passe par le matériel : un micro studio pour dicter ses instructions à la voix, un pavé mécanique dédié aux raccourcis et un poste sobre baigné d'une lumière chaude sans reflet.",
+      en: "High-leverage AI workflows thrive on tactile hardware: a studio mic for rapid voice prompting, physical macro keys, and warm glare-free lighting.",
     },
-    accentBg: "from-sky-50 to-emerald-50",
+    accentBg: "from-[#EDE8DD] to-[#F6F3EC]",
+    faqs: {
+      fr: [
+        {
+          question: "Pourquoi un micro de bureau fait-il gagner autant de temps avec l'IA ?",
+          answer:
+            "On parle naturellement à 150 mots/minute contre 45 mots/minute au clavier : dicter le contexte complet à un agent IA est 3× plus rapide et beaucoup plus précis.",
+        },
+      ],
+      en: [
+        {
+          question: "Why add a dedicated studio mic to an AI desk setup?",
+          answer:
+            "Speaking context at 150 words per minute beats typing at 45 WPM—making voice dictation the fastest way to brief AI tools.",
+        },
+      ],
+    },
     filter: {
       productSlugs: [
         "studio-usb-microphone-ai-voice",
@@ -2799,43 +2338,41 @@ export const GIFT_GUIDES: GiftGuide[] = [
         "led-monitor-light-bar",
         "foldable-aluminum-laptop-stand",
         "wool-felt-desk-mat",
+        "smart-temperature-control-mug",
       ],
     },
   },
   {
     slug: "dumbphones-slow-tech",
-    emoji: "📵",
+    emoji: "📟",
+    coverImage: "/editorial/detox.jpg",
+    eyebrow: { fr: "DOSSIER N°04 · MINIMALISME", en: "DOSSIER 04 · MINIMALISM" },
     title: {
       fr: "Dumbphones & Slow Tech : Vivre Mieux avec Moins d'Écran",
       en: "Dumbphones & Slow Tech: Live Better with Less Screen",
     },
     subtitle: {
-      fr: "Téléphones simples, liseuse, boîte anti-smartphone et réveil sans écran",
-      en: "Simple phones, e-reader, phone lock box and screen-free alarm",
+      fr: "Nokia 2660 Flip, Nokia 3210 4G, montre Casio rétro, baladeur FLAC & liseuse",
+      en: "Nokia 2660 Flip, Nokia 3210 4G, Casio watch, offline FLAC player & Kindle",
     },
     intro: {
-      fr: "Le dumbphone est la tendance phare de la génération qui veut reprendre le contrôle de son attention. Voici les meilleurs téléphones simples et objets slow tech pour réduire son temps d'écran sans se couper du monde.",
-      en: "Dumbphones are the go-to move for people reclaiming their attention. Here are the best simple phones and slow tech tools to cut screen time without going off the grid.",
+      fr: "Passer au dumbphone le week-end (ou à plein temps) devient simple lorsqu'on sépare les usages : un téléphone 4G pour les appels, une montre légère pour l'heure et un baladeur dédié pour la musique.",
+      en: "Unbundling your smartphone into calm single-purpose tools—a 4G flip phone, a 21g wrist watch, an E-Ink reader, and an offline audio player.",
     },
-    accentBg: "from-stone-100 to-emerald-50",
+    accentBg: "from-[#EDE8DD] to-[#F6F3EC]",
     faqs: {
       fr: [
         {
-          question: "C'est quoi un dumbphone ?",
+          question: "Comment écouter sa musique ou ses podcasts avec un dumbphone ?",
           answer:
-            "Un téléphone simple (appels, SMS, réveil) sans réseaux sociaux ni applis addictives, comme le Nokia 2660 Flip ou le Nokia 3210 4G. Beaucoup l'utilisent en second téléphone le soir et le week-end.",
-        },
-        {
-          question: "Peut-on garder WhatsApp avec un dumbphone ?",
-          answer:
-            "Sur la plupart des dumbphones, non — et c'est souvent le but. Une solution courante : garder son smartphone à la maison dans une boîte à minuteur et sortir avec le dumbphone.",
+            "Associez votre Nokia 4G à un petit baladeur Hi-Fi déconnecté sur carte microSD : vous gardez vos écouteurs Bluetooth ou filaires sans aucune tentation d'applis.",
         },
       ],
       en: [
         {
-          question: "What is a dumbphone?",
+          question: "How do I listen to music or podcasts when using a dumbphone?",
           answer:
-            "A simple phone (calls, texts, alarm) with no social media or addictive apps, like the Nokia 2660 Flip or Nokia 3210 4G. Many people use one as a second phone for evenings and weekends.",
+            "Pair your 4G feature phone with a pocket offline Hi-Fi player—keeping Bluetooth and wired audio with zero social feeds.",
         },
       ],
     },
@@ -2843,123 +2380,427 @@ export const GIFT_GUIDES: GiftGuide[] = [
       productSlugs: [
         "nokia-2660-flip-dumbphone",
         "nokia-3210-4g-dumbphone",
+        "casio-retro-minimalist-watch",
+        "offline-hifi-mp3-music-player",
         "kindle-paperwhite-e-reader",
         "phone-lock-box-digital-detox",
-        "visual-pomodoro-desk-timer",
-        "smart-sunrise-wake-up-alarm-clock",
       ],
     },
   },
   {
     slug: "photo-argentique-instantane",
     emoji: "🎞️",
+    coverImage: "/editorial/analog.svg",
+    eyebrow: { fr: "DOSSIER N°05 · ANALOGIQUE", en: "DOSSIER 05 · ANALOG REVIVAL" },
     title: {
-      fr: "Photo Argentique & Instantanée : le Grand Retour",
-      en: "Film & Instant Photography: The Analog Revival",
+      fr: "Photo Argentique & Instantanée : Le Grand Retour du Grain",
+      en: "35mm Film & Instant Photography: The Tactile Revival",
     },
     subtitle: {
-      fr: "Instax Mini 12, Kodak Ektar H35 demi-format et pellicules Kodak Gold",
-      en: "Instax Mini 12, Kodak Ektar H35 half-frame and Kodak Gold film",
+      fr: "Kodak Ektar H35 demi-format, pellicule Kodak Gold 200, Instax Mini 12 & ZINK",
+      en: "Kodak Ektar H35 half-frame, Kodak Gold 200 film, Instax Mini 12 & ZINK prints",
     },
     intro: {
-      fr: "Les photos qu'on peut tenir en main reviennent en force. Voici le kit le plus simple pour se lancer dans l'instantané ou l'argentique sans être photographe.",
-      en: "Photos you can hold are back. Here is the simplest kit to get into instant or film photography — no expertise needed.",
+      fr: "Photographier sans vérifier un écran après chaque déclenchement change complètement le regard. Voici le matériel simple et abordable pour retrouver de vraies photos papier.",
+      en: "Shooting without checking an LCD screen after every frame keeps you present in the moment. Here is the easiest kit to start shooting film.",
     },
-    accentBg: "from-amber-50 to-rose-50",
+    accentBg: "from-[#EDE8DD] to-[#F6F3EC]",
     filter: {
       productSlugs: [
-        "instax-mini-12-instant-camera",
         "kodak-ektar-h35-half-frame-camera",
         "kodak-gold-200-film-roll",
+        "instax-mini-12-instant-camera",
         "portable-photo-printer-pocket",
-      ],
-    },
-  },
-  {
-    slug: "mieux-dormir-sleepmaxxing",
-    emoji: "🌙",
-    title: {
-      fr: "Mieux Dormir (Sleepmaxxing) : les Objets qui Changent tout",
-      en: "Sleepmaxxing: Objects That Actually Improve Your Sleep",
-    },
-    subtitle: {
-      fr: "Bruit blanc, masque 3D occultant, simulateur d'aube et zéro écran au lit",
-      en: "White noise, 3D blackout mask, sunrise alarm and no screens in bed",
-    },
-    intro: {
-      fr: "Le sommeil est devenu la nouvelle obsession bien-être. Ces objets simples aident à s'endormir plus vite, dormir dans le noir complet et se réveiller en douceur — sans téléphone sur la table de nuit.",
-      en: "Sleep is the new wellness obsession. These simple tools help you fall asleep faster, sleep in total darkness and wake gently — with no phone on the nightstand.",
-    },
-    accentBg: "from-indigo-50 to-slate-100",
-    filter: {
-      productSlugs: [
-        "white-noise-sound-machine",
-        "contoured-3d-sleep-mask",
-        "smart-sunrise-wake-up-alarm-clock",
-        "rechargeable-clip-book-reading-light",
-        "phone-lock-box-digital-detox",
-        "sherpa-weighted-throw-blanket",
       ],
     },
   },
   {
     slug: "edc-reparation-diy",
     emoji: "🪛",
+    coverImage: "/editorial/edc.svg",
+    eyebrow: { fr: "DOSSIER N°06 · ÉTABLI & EDC", en: "DOSSIER 06 · WORKBENCH & EDC" },
     title: {
-      fr: "EDC, Réparation & Atelier Maison : Les Outils Malins",
-      en: "EDC, Repair & Home Workshop: Smart Everyday Tools",
+      fr: "Atelier EDC & Réparation : Les Outils Design Qui Durent",
+      en: "EDC & Home Repair: Industrial-Design Tools Built to Last",
     },
     subtitle: {
-      fr: "Tournevis électrique précision, fer à souder USB-C et étiqueteuse sans encre",
-      en: "Electric precision screwdriver, USB-C soldering iron & inkless label maker",
+      fr: "Tournevis électrique précision S2, fer USB-C 65W OLED, étiqueteuse & chargeur GaN",
+      en: "48-bit electric precision driver, 65W OLED soldering pen, label maker & GaN",
     },
     intro: {
-      fr: "Réparer plutôt que jeter, organiser son atelier et bricoler proprement : ces outils compacts au design soigné font partie des meilleures ventes Amazon chez les makers.",
-      en: "Repair instead of replace: compact, industrial-design tools that turn desk drawers into capable micro-workshops.",
+      fr: "Réparer un appareil, visser un assemblage imprimé en 3D ou étiqueter proprement ses tiroirs : cinq outils compacts en aluminium et acier trempé qui tiennent dans une seule trousse.",
+      en: "Compact anodized tools that turn a single desk drawer into a capable electronics and household repair studio.",
     },
-    accentBg: "from-zinc-100 to-amber-50",
+    accentBg: "from-[#EDE8DD] to-[#F6F3EC]",
     filter: {
       productSlugs: [
         "electric-precision-screwdriver-kit",
         "compact-usbc-soldering-iron",
         "bluetooth-thermal-label-maker",
-        "pla-matte-filament-pack-3d-print",
         "gan-65w-3port-fast-charger-kit",
+        "digital-caliper-stainless-150mm",
+        "tech-cable-travel-organizer-pouch",
       ],
     },
   },
   {
     slug: "audio-retro-vinyle",
     emoji: "💿",
+    coverImage: "/editorial/analog.svg",
+    eyebrow: { fr: "DOSSIER N°07 · ÉCOUTE PURE", en: "DOSSIER 07 · INTENTIONAL AUDIO" },
     title: {
-      fr: "Audio Rétro, Vinyle & Musique Déconnectée",
-      en: "Retro Audio, Vinyl & Offline Music Listening",
+      fr: "Audio Rétro, Vinyle & Musique Sans Algorithme",
+      en: "Vinyl, Walnut Radio & Algorithm-Free Listening",
     },
     subtitle: {
-      fr: "Platine Audio-Technica, baladeur Hi-Fi sans applis et radio FM bois noyer",
-      en: "Audio-Technica turntable, offline Hi-Fi player & walnut FM radio",
+      fr: "Platine Audio-Technica AT-LP60X, radio FM bois de noyer & baladeur Hi-Fi",
+      en: "Audio-Technica AT-LP60X turntable, walnut FM radio & dedicated FLAC player",
     },
     intro: {
-      fr: "Écouter de la musique sans être interrompu par 15 notifications : du vinyle de salon au baladeur Hi-Fi de poche, le retour de l'écoute intentionnelle.",
-      en: "Listen to albums and morning radio without notification interruptions—tactile audio gear built to last.",
+      fr: "Poser un 33 tours ou tourner une vraie molette FM en bois redonne à la musique toute sa présence dans une pièce, loin des playlists automatiques.",
+      en: "Drop the needle on a full LP or tune a walnut analog radio dial—music without notifications or autoplay.",
     },
-    accentBg: "from-stone-100 to-orange-50",
+    accentBg: "from-[#EDE8DD] to-[#F6F3EC]",
     filter: {
       productSlugs: [
         "audio-technica-lp60x-turntable",
-        "offline-hifi-mp3-music-player",
         "retro-wood-bluetooth-fm-radio",
+        "offline-hifi-mp3-music-player",
         "nokia-3210-4g-dumbphone",
+      ],
+    },
+  },
+  {
+    slug: "mieux-dormir-sleepmaxxing",
+    emoji: "🌙",
+    coverImage: "/editorial/calmhome.svg",
+    eyebrow: { fr: "DOSSIER N°08 · SOMMEIL", en: "DOSSIER 08 · SLEEP HYGIENE" },
+    title: {
+      fr: "Rituel du Soir & Sleepmaxxing : Dormir Loin des Écrans",
+      en: "Evening Ritual & Sleepmaxxing: Screen-Free Rest",
+    },
+    subtitle: {
+      fr: "Simulateur d'aube, réveil bois silencieux, bruit blanc, masque 3D & liseuse",
+      en: "Sunrise wake-up light, silent oak clock, brown noise, 3D mask & amber light",
+    },
+    intro: {
+      fr: "Protéger la dernière heure avant le coucher et la première demi-heure du matin : six objets apaisants testés pour un sommeil profond.",
+      en: "Protect the last hour of night and the first 30 minutes of morning with calm, blue-light-free bedside hardware.",
+    },
+    accentBg: "from-[#EDE8DD] to-[#F6F3EC]",
+    filter: {
+      productSlugs: [
+        "smart-sunrise-wake-up-alarm-clock",
+        "wooden-silent-analog-alarm-clock",
+        "white-noise-sound-machine",
+        "contoured-3d-sleep-mask",
+        "rechargeable-clip-book-reading-light",
+        "sherpa-weighted-throw-blanket",
+      ],
+    },
+  },
+  {
+    slug: "coffee-kitchen-lover-gifts",
+    emoji: "☕",
+    coverImage: "/editorial/calmhome.svg",
+    eyebrow: { fr: "DOSSIER N°09 · RITUEL CAFÉ", en: "DOSSIER 09 · MORNING BREW" },
+    title: {
+      fr: "Coin Café de Spécialité & Matcha : Les Essentiels Sobres",
+      en: "Specialty Pour-Over Coffee & Matcha Ritual Essentials",
+    },
+    subtitle: {
+      fr: "Balance 0,1 g noire mate, verres borosilicate double paroi, fouet matcha & mug régulé",
+      en: "Matte 0.1g brew scale, double-wall borosilicate glasses, USB-C whisk & warm mug",
+    },
+    intro: {
+      fr: "Quatre pièces précises et durables qui transforment le premier café ou matcha de la journée en rituel calme avant d'ouvrir l'ordinateur.",
+      en: "Four tactile tools that elevate morning espresso, V60 pour-overs, and ceremonial matcha before opening a screen.",
+    },
+    accentBg: "from-[#EDE8DD] to-[#F6F3EC]",
+    filter: {
+      productSlugs: [
+        "digital-coffee-scale-timer",
+        "double-wall-espresso-glasses",
+        "milk-frother-handheld-usb",
+        "smart-temperature-control-mug",
+        "retro-wood-bluetooth-fm-radio",
+      ],
+    },
+  },
+  // Legacy SEO / Pinterest-compatible slugs kept live & curated with on-brand objects:
+  {
+    slug: "wfh-desk-setup-upgrades",
+    emoji: "💻",
+    coverImage: "/editorial/aidesk.jpg",
+    eyebrow: { fr: "ARCHITECTURE DE BUREAU", en: "WORKSPACE ARCHITECTURE" },
+    title: {
+      fr: "Bureau Minimaliste & Télétravail : Les Essentiels Durables",
+      en: "Minimalist Desk & WFH Hardware Upgrades",
+    },
+    subtitle: {
+      fr: "Éclairage asymétrique, aluminium brossé, feutrine de laine et frappe feutrée",
+      en: "Asymmetric lighting, brushed aluminum, wool felt, and muted acoustics",
+    },
+    intro: {
+      fr: "Une sélection rigoureuse d'accessoires sobres pour travailler confortablement sans encombrer le regard.",
+      en: "Clean, durable workspace upgrades from $10 cable anchors to gasket mechanical keyboards.",
+    },
+    accentBg: "from-[#EDE8DD] to-[#F6F3EC]",
+    filter: { category: "aidesk" },
+  },
+  {
+    slug: "secret-santa-under-15",
+    emoji: "🎁",
+    eyebrow: { fr: "BUDGET ≤ 15 €", en: "UNDER $15" },
+    title: {
+      fr: "Petites Pièces Utiles & Design à Moins de 15 €",
+      en: "Tactile Everyday Essentials Under $15",
+    },
+    subtitle: {
+      fr: "Pellicule Kodak Gold, lampe ambrée, bougie apothicaire, ancres câbles & outils 3D",
+      en: "Kodak Gold film, amber book light, apothecary soy candle, cable anchors & 3D tools",
+    },
+    intro: {
+      fr: "Zéro babiole jetable : uniquement des petits objets bien dessinés qui servent tous les jours à moins de 15 €.",
+      en: "Zero novelty clutter—thoughtful, daily-use objects under $15.",
+    },
+    accentBg: "from-[#EDE8DD] to-[#F6F3EC]",
+    filter: { maxBudget: 15 },
+  },
+  {
+    slug: "cozy-home-housewarming",
+    emoji: "🕯️",
+    coverImage: "/editorial/calmhome.svg",
+    eyebrow: { fr: "INTÉRIEUR CALME", en: "CALM INTERIORS" },
+    title: {
+      fr: "Intérieur Calme, Lumière Chaude & Grès Artisanal",
+      en: "Calm Interiors: Warm Light, Stoneware & Natural Textures",
+    },
+    subtitle: {
+      fr: "Diffuseur en grès mat, bougie ambrée, lumière dorée 2200K et plaid ton lin",
+      en: "Matte stoneware diffuser, apothecary candle, golden-hour lamp & oat throw",
+    },
+    intro: {
+      fr: "Des matières minérales et des lumières chaudes pour apaiser une pièce dès la tombée du jour.",
+      en: "Natural textures and warm 2200K lighting to soften any living space.",
+    },
+    accentBg: "from-[#EDE8DD] to-[#F6F3EC]",
+    filter: { category: "calmhome" },
+  },
+  {
+    slug: "gadgets-tech-moins-25",
+    emoji: "📐",
+    eyebrow: { fr: "BUDGET ≤ 25 €", en: "UNDER $25" },
+    title: {
+      fr: "Outils & Objets Intelligents à Moins de 25 €",
+      en: "Smart Studio & Maker Objects Under $25",
+    },
+    subtitle: {
+      fr: "Montre Casio, réveil bois, pied à coulisse, PLA mat, étiqueteuse & support PC",
+      en: "Casio watch, oak alarm clock, digital caliper, matte PLA, label maker & stand",
+    },
+    intro: {
+      fr: "Nos meilleures trouvailles sous la barre des 25 € à travers l'atelier 3D, le bureau et la déconnexion.",
+      en: "Our highest-utility picks under $25 across 3D making, slow tech, and desk ergonomics.",
+    },
+    accentBg: "from-[#EDE8DD] to-[#F6F3EC]",
+    filter: { maxBudget: 25 },
+  },
+  {
+    slug: "cadeaux-noel-moins-50",
+    emoji: "✨",
+    eyebrow: { fr: "SÉLECTION ≤ 50 €", en: "UNDER $50" },
+    title: {
+      fr: "Les Belles Pièces Utiles à Moins de 50 €",
+      en: "Standout Intentional Gifts Under $50",
+    },
+    subtitle: {
+      fr: "Tournevis alu 48 embouts, barre LED, boîte détox, balance café 0,1 g & radio noyer",
+      en: "Aluminum precision driver, monitor bar, detox box, 0.1g brew scale & walnut radio",
+    },
+    intro: {
+      fr: "La tranche 25–50 € réunit nos pièces au meilleur rapport qualité de fabrication / prix.",
+      en: "The $25–$50 sweet spot where industrial design meets everyday utility.",
+    },
+    accentBg: "from-[#EDE8DD] to-[#F6F3EC]",
+    filter: { maxBudget: 50 },
+  },
+  {
+    slug: "cadeaux-voyage-pratique",
+    emoji: "🎒",
+    coverImage: "/editorial/edc.svg",
+    eyebrow: { fr: "NOMADE & TRAIN", en: "NOMAD & TRANSIT" },
+    title: {
+      fr: "Sac Nomade Minimaliste : Énergie, Lecture & Organisation",
+      en: "Minimalist Transit Kit: Power, E-Ink & Organization",
+    },
+    subtitle: {
+      fr: "Chargeur GaN 65W, batterie magnétique, pochette EDC, montre Casio & lampe pince",
+      en: "65W GaN charger, magnetic power bank, EDC pouch, Casio watch & book light",
+    },
+    intro: {
+      fr: "Voyager léger avec des outils compacts et fiables, sans nœuds de câbles au fond du sac.",
+      en: "Compact, dependable carry essentials for train rides and studio travel.",
+    },
+    accentBg: "from-[#EDE8DD] to-[#F6F3EC]",
+    filter: {
+      productSlugs: [
+        "tech-cable-travel-organizer-pouch",
+        "gan-65w-3port-fast-charger-kit",
+        "magsafe-slim-powerbank-10000",
+        "rechargeable-clip-book-reading-light",
+        "contoured-3d-sleep-mask",
+        "casio-retro-minimalist-watch",
+      ],
+    },
+  },
+  {
+    slug: "cadeaux-homme-moins-25",
+    emoji: "⌚",
+    eyebrow: { fr: "IDÉES SOBRES ≤ 25 €", en: "ESSENTIALS ≤ $25" },
+    title: {
+      fr: "Idées Cadeaux Atelier, Café & EDC à Moins de 25 €",
+      en: "Workshop, Coffee & EDC Picks Under $25",
+    },
+    subtitle: {
+      fr: "Montre Casio F-91W, pied à coulisse inox, verres espresso & pochette EDC",
+      en: "Casio watch, stainless caliper, double-wall espresso glasses & EDC pouch",
+    },
+    intro: {
+      fr: "Des classiques sobres et durables sous 25 € pour amateurs de beaux outils et de bon café.",
+      en: "Timeless under-$25 tools for makers, coffee drinkers, and minimalists.",
+    },
+    accentBg: "from-[#EDE8DD] to-[#F6F3EC]",
+    filter: {
+      productSlugs: [
+        "casio-retro-minimalist-watch",
+        "digital-caliper-stainless-150mm",
+        "double-wall-espresso-glasses",
+        "tech-cable-travel-organizer-pouch",
+        "foldable-aluminum-laptop-stand",
+        "pla-matte-filament-pack-3d-print",
+      ],
+    },
+  },
+  {
+    slug: "cadeaux-femme-moins-25",
+    emoji: "🍵",
+    eyebrow: { fr: "RITUELS ≤ 25 €", en: "RITUALS ≤ $25" },
+    title: {
+      fr: "Lecture, Matcha & Lumière Douce à Moins de 25 €",
+      en: "Reading, Matcha & Warm Light Picks Under $25",
+    },
+    subtitle: {
+      fr: "Réveil bois silencieux, fouet matcha USB-C, lampe ambrée & bougie apothicaire",
+      en: "Silent oak clock, USB-C matcha whisk, amber book light & apothecary candle",
+    },
+    intro: {
+      fr: "De belles attentions tactiles et apaisantes à moins de 25 €.",
+      en: "Warm, gift-ready objects under $25 for evening rituals and slow mornings.",
+    },
+    accentBg: "from-[#EDE8DD] to-[#F6F3EC]",
+    filter: {
+      productSlugs: [
+        "wooden-silent-analog-alarm-clock",
+        "milk-frother-handheld-usb",
+        "rechargeable-clip-book-reading-light",
+        "wax-sealed-soy-candle-amber-jar",
+        "led-sunset-ambient-lamp",
+        "kodak-gold-200-film-roll",
+      ],
+    },
+  },
+  {
+    slug: "cadeaux-bien-etre-hiver",
+    emoji: "🌅",
+    eyebrow: { fr: "SAISON FROIDE", en: "WINTER RITUALS" },
+    title: {
+      fr: "Lumière d'Aube & Rituels Calmes pour l'Hiver",
+      en: "Dawn Light & Calm Winter Home Rituals",
+    },
+    subtitle: {
+      fr: "Simulateur d'aube, diffuseur grès, plaid ton lin, bougie soja & lecture chaude",
+      en: "Sunrise wake-up light, stoneware diffuser, oat throw & soy candle",
+    },
+    intro: {
+      fr: "Apprivoiser les matinées sombres et les longues soirées d'hiver sans surconsommer d'écrans.",
+      en: "Bring natural dawn light and tactile warmth to short winter days.",
+    },
+    accentBg: "from-[#EDE8DD] to-[#F6F3EC]",
+    filter: {
+      productSlugs: [
+        "smart-sunrise-wake-up-alarm-clock",
+        "essential-oil-stone-diffuser",
+        "sherpa-weighted-throw-blanket",
+        "wax-sealed-soy-candle-amber-jar",
+        "led-sunset-ambient-lamp",
+        "rechargeable-clip-book-reading-light",
+      ],
+    },
+  },
+  {
+    slug: "screen-free-kids-gifts",
+    emoji: "🚀",
+    eyebrow: { fr: "CRÉATION SANS ÉCRAN", en: "SCREEN-FREE MAKING" },
+    title: {
+      fr: "Construction, Photo Instantanée & Découverte 3D Sans Écran",
+      en: "Hands-On Building, Instant Film & Starter 3D Making",
+    },
+    subtitle: {
+      fr: "Maquette LEGO Espace, Instax Mini 12, minuteur visuel & Bambu Lab A1 Mini",
+      en: "LEGO Space Astronaut, Instax Mini 12, visual timer & Bambu Lab A1 Mini",
+    },
+    intro: {
+      fr: "Encourager la fabrication concrète, la patience et la curiosité technique chez les jeunes comme les grands.",
+      en: "Spark real-world building, photography, and 3D design curiosity.",
+    },
+    accentBg: "from-[#EDE8DD] to-[#F6F3EC]",
+    filter: {
+      productSlugs: [
+        "lego-creator-3in1-space-astronaut",
+        "instax-mini-12-instant-camera",
+        "visual-pomodoro-desk-timer",
+        "bambu-lab-a1-mini-3d-printer",
+        "pla-matte-filament-pack-3d-print",
+      ],
+    },
+  },
+  {
+    slug: "pet-lovers-gift-guide",
+    emoji: "🏡",
+    eyebrow: { fr: "MAISON APAISÉE", en: "CALM HOME" },
+    title: {
+      fr: "Maison Sereine : Silence, Organisation & Rituels Simples",
+      en: "Calm Home: Quiet Routines & Intentional Organization",
+    },
+    subtitle: {
+      fr: "Bruit blanc acoustique, étiqueteuse sans encre, bougie apothicaire & radio bois",
+      en: "Acoustic sound machine, inkless label maker, soy candle & walnut radio",
+    },
+    intro: {
+      fr: "Des objets discrets et durables pour une maison mieux rangée, plus calme et plus chaleureuse.",
+      en: "Quiet, practical home pieces for an organized and peaceful living space.",
+    },
+    accentBg: "from-[#EDE8DD] to-[#F6F3EC]",
+    filter: {
+      productSlugs: [
+        "white-noise-sound-machine",
+        "bluetooth-thermal-label-maker",
+        "retro-wood-bluetooth-fm-radio",
+        "wax-sealed-soy-candle-amber-jar",
+        "sherpa-weighted-throw-blanket",
       ],
     },
   },
 ];
 
 export function getGuideProducts(guide: GiftGuide): Product[] {
+  if (guide.filter.productSlugs) {
+    return guide.filter.productSlugs
+      .map((slug) => PRODUCTS.find((p) => p.slug === slug))
+      .filter((p): p is Product => Boolean(p));
+  }
   return PRODUCTS.filter((p) => {
-    if (guide.filter.productSlugs && !guide.filter.productSlugs.includes(p.slug)) {
-      return false;
-    }
     if (guide.filter.maxBudget && p.budgetTier > guide.filter.maxBudget) {
       return false;
     }
