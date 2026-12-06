@@ -1745,6 +1745,244 @@ export const PRODUCTS: Product[] = [
       en: "stainless steel cat water fountain ultra quiet",
     },
   },
+  // ================= TRENDING 2026 NICHES: DIGITAL DETOX, 3D PRINTING, AI DESK =================
+  {
+    slug: "phone-lock-box-digital-detox",
+    title: {
+      fr: "Boîte Verrouillable Minuteur Anti-Smartphone (Digital Detox)",
+      en: "Timed Phone Lock Box for Digital Detox & Deep Focus",
+    },
+    tagline: {
+      fr: "Verrouille ton téléphone 30 min à 12h pour retrouver ton attention",
+      en: "Lock away distractions for 30 min to 12 hours of deep focus",
+    },
+    pitch: {
+      fr: "Permet de répondre aux appels d'urgence par l'ouverture prévue tout en bloquant le scroll infini sur TikTok/Instagram pendant le travail ou les dîners.",
+      en: "Lets emergency calls through while physically blocking mindless scrolling during deep work, study sessions, or family dinners.",
+    },
+    whyWePicked: {
+      fr: [
+        "Tendance déconnexion n°1 pour retrouver 2h de concentration par jour",
+        "Batterie USB-C longue durée (plusieurs semaines par charge)",
+        "Cadeau original et utile pour étudiant, entrepreneur ou couple",
+      ],
+      en: [
+        "Fastest-growing digital detox tool for reclaiming focus",
+        "USB-C rechargeable battery lasts weeks per charge",
+        "Clever gift for students, founders, and families",
+      ],
+    },
+    category: "home",
+    recipients: ["him", "her", "kids"],
+    budgetTier: 50,
+    prices: { EUR: 34.99, USD: 36.99, GBP: 29.99, CAD: 48.99 },
+    isNew: true,
+    isFavorite: true,
+    rating: 4.6,
+    reviewsLabel: "4.6 ★ (4,100+)",
+    badgeEmoji: "📵",
+    searchQuery: {
+      fr: "boite verrouillable telephone minuteur digital detox",
+      en: "timed phone lock box digital detox",
+    },
+  },
+  {
+    slug: "visual-pomodoro-desk-timer",
+    title: {
+      fr: "Minuteur Visuel Silencieux Pomodoro Bureau",
+      en: "Silent Visual Pomodoro Desk Focus Timer",
+    },
+    tagline: {
+      fr: "Visualise le temps qui passe sans jamais toucher ton téléphone",
+      en: "See remaining focus time at a glance without touching your phone",
+    },
+    pitch: {
+      fr: "Disque coloré silencieux (zéro tic-tac agaçant) idéal pour les sessions de 25 min, les devoirs ou le travail profond sans écran.",
+      en: "Zero-tick silent countdown dial ideal for 25-minute deep work sprints, ADHD focus, and screen-free study sessions.",
+    },
+    whyWePicked: {
+      fr: [
+        "Remplace le minuteur du smartphone (qui fait replonger dans les notifs)",
+        "Totalement silencieux, parfait en open-space ou bibliothèque",
+        "Petit budget ultra efficace sous 25 €",
+      ],
+      en: [
+        "Replaces phone timers that trigger notification spirals",
+        "Completely silent for offices and study desks",
+        "Simple high-impact focus tool under $25",
+      ],
+    },
+    category: "home",
+    recipients: ["him", "her", "kids", "coworker"],
+    budgetTier: 25,
+    prices: { EUR: 16.99, USD: 17.99, GBP: 15.99, CAD: 22.99 },
+    isNew: true,
+    rating: 4.7,
+    reviewsLabel: "4.7 ★ (12,800+)",
+    badgeEmoji: "⏱️",
+    searchQuery: {
+      fr: "minuteur visuel silencieux pomodoro bureau",
+      en: "silent visual countdown timer pomodoro desk",
+    },
+  },
+  {
+    slug: "pla-matte-filament-pack-3d-print",
+    title: {
+      fr: "Bobines Filament PLA Mat 1,75 mm (Finition Déco & Design)",
+      en: "Matte PLA 1.75mm 3D Printer Filament Spool (Architectural Finish)",
+    },
+    tagline: {
+      fr: "Rendu céramique mat sans lignes visibles pour objets déco 3D",
+      en: "Velvety ceramic-like matte finish that hides layer lines",
+    },
+    pitch: {
+      fr: "Enroulement soigné anti-nœuds, tolérance ±0,02 mm compatible Bambu Lab, Creality et Elegoo—parfait pour imprimer vases, lampes et organiseurs.",
+      en: "Tangle-free precision winding (±0.02mm) compatible with Bambu Lab, Creality & Prusa—turns 3D prints into modern home decor.",
+    },
+    whyWePicked: {
+      fr: [
+        "Le PLA mat donne un look objet de designer (fini le plastique brillant)",
+        "Achat récurrent n°1 de tous les passionnés d'impression 3D",
+        "Cadeau parfait sous 25 € pour quelqu'un qui a une imprimante 3D",
+      ],
+      en: [
+        "Matte finish makes 3D prints look like boutique ceramic decor",
+        "Repeat-purchase essential for every 3D printer owner",
+        "No-brainer gift under $25 for makers",
+      ],
+    },
+    category: "tech",
+    recipients: ["him", "her", "kids"],
+    budgetTier: 25,
+    prices: { EUR: 21.99, USD: 22.99, GBP: 19.99, CAD: 29.99 },
+    isNew: true,
+    isFavorite: true,
+    rating: 4.7,
+    reviewsLabel: "4.7 ★ (14,500+)",
+    badgeEmoji: "🧵",
+    searchQuery: {
+      fr: "filament pla mat 1.75mm imprimante 3d",
+      en: "matte pla 1.75mm 3d printer filament",
+    },
+  },
+  {
+    slug: "filament-dryer-box-3d-printing",
+    title: {
+      fr: "Sécheur de Filament 3D Régulé avec Affichage Humidité",
+      en: "Temperature-Controlled 3D Filament Dryer Box",
+    },
+    tagline: {
+      fr: "Élimine les fils d'ange et les impressions ratées dues à l'humidité",
+      en: "Stops stringing and brittle failed prints caused by moisture",
+    },
+    pitch: {
+      fr: "Chauffe homogène 360° réglable (PLA, PETG, TPU) avec capteur d'humidité en temps réel—l'upgrade qui fait passer tes impressions 3D au niveau pro.",
+      en: "360-degree even heating for PLA, PETG & TPU with live humidity readout—the #1 upgrade for crisp, reliable 3D prints.",
+    },
+    whyWePicked: {
+      fr: [
+        "Résout 80 % des problèmes de qualité d'impression 3D",
+        "Permet d'imprimer directement depuis la boîte chauffante",
+        "Gros best-seller maker sous 50 €",
+      ],
+      en: [
+        "Solves the #1 hidden cause of messy 3D prints",
+        "Feed filament straight from the dryer into your printer",
+        "High-value maker gift under $50",
+      ],
+    },
+    category: "tech",
+    recipients: ["him", "her"],
+    budgetTier: 50,
+    prices: { EUR: 44.99, USD: 46.99, GBP: 39.99, CAD: 59.99 },
+    isNew: true,
+    rating: 4.6,
+    reviewsLabel: "4.6 ★ (5,400+)",
+    badgeEmoji: "🔥",
+    searchQuery: {
+      fr: "secheur filament imprimante 3d sunlu",
+      en: "3d printer filament dryer box sunlu",
+    },
+  },
+  {
+    slug: "studio-usb-microphone-ai-voice",
+    title: {
+      fr: "Micro USB Studio Compact pour Dictée IA, Visio & Podcasts",
+      en: "Compact Studio USB-C Microphone for AI Voice, Calls & Podcasts",
+    },
+    tagline: {
+      fr: "Parle à l'IA et en visio avec une voix claire de studio",
+      en: "Crystal-clear voice for AI dictation, Zoom & content creation",
+    },
+    pitch: {
+      fr: "Plug-and-play USB-C sans carte son, bouton mute tactile instantané et filtre anti-pop intégré pour dicter 3× plus vite qu'au clavier.",
+      en: "Plug-and-play USB-C with instant tap-to-mute and crisp cardioid pickup—perfect for AI voice workflows, Looms, and podcasts.",
+    },
+    whyWePicked: {
+      fr: [
+        "Dicter ses prompts IA à la voix fait gagner un temps fou",
+        "Qualité audio pro immédiatement sans aucun réglage technique",
+        "Carton plein créateurs & télétravailleurs sous 100 €",
+      ],
+      en: [
+        "Voice-prompting AI tools is 3× faster than typing",
+        "Zero audio setup—plugs straight into Mac or Windows",
+        "Bestseller for remote pros and creators under $100",
+      ],
+    },
+    category: "tech",
+    recipients: ["him", "her", "coworker"],
+    budgetTier: 100,
+    prices: { EUR: 59.99, USD: 64.99, GBP: 54.99, CAD: 84.99 },
+    isNew: true,
+    isFavorite: true,
+    rating: 4.8,
+    reviewsLabel: "4.8 ★ (24,000+)",
+    badgeEmoji: "🎙️",
+    searchQuery: {
+      fr: "micro usb studio podcast fifine hyperx",
+      en: "usb c studio podcast microphone desk",
+    },
+  },
+  {
+    slug: "programmable-macro-pad-ai-shortcuts",
+    title: {
+      fr: "Mini Clavier Macro Programmable + Molette (Raccourcis IA & Montage)",
+      en: "Programmable Macro Pad with Knob for AI Prompts & Shortcuts",
+    },
+    tagline: {
+      fr: "Lance tes prompts IA, captures et automations en 1 touche",
+      en: "Trigger AI prompts, scripts & editing shortcuts in one press",
+    },
+    pitch: {
+      fr: "Touches mécaniques personnalisables + molette rotative métal pour déclencher tes raccourcis ChatGPT/Gemini, Notion, Figma ou montage vidéo.",
+      en: "Customizable mechanical keys + metal rotary dial to fire AI workflows, Notion templates, or video editing cuts effortlessly.",
+    },
+    whyWePicked: {
+      fr: [
+        "L'accessoire productivité IA qui fait sensation sur un bureau",
+        "Switchs mécaniques remplaçables + molette volume/zoom",
+        "Cadeau geek/créateur ultra original sous 50 €",
+      ],
+      en: [
+        "Turns repetitive AI prompts into 1-button physical triggers",
+        "Tactile rotary knob for timeline scrubbing or volume",
+        "Standout tech gift under $50",
+      ],
+    },
+    category: "tech",
+    recipients: ["him", "her"],
+    budgetTier: 50,
+    prices: { EUR: 34.99, USD: 36.99, GBP: 31.99, CAD: 47.99 },
+    isNew: true,
+    rating: 4.6,
+    reviewsLabel: "4.6 ★ (3,200+)",
+    badgeEmoji: "🎛️",
+    searchQuery: {
+      fr: "mini clavier macro programmable molette usb",
+      en: "programmable macro pad knob mechanical keyboard",
+    },
+  },
 ];
 
 export interface GuideFaq {
@@ -2054,6 +2292,119 @@ export const GIFT_GUIDES: GiftGuide[] = [
         "essential-oil-stone-diffuser",
         "wax-sealed-soy-candle-amber-jar",
         "rechargeable-clip-book-reading-light",
+      ],
+    },
+  },
+  // ================= 2026 TREND GUIDES: DIGITAL DETOX, 3D PRINTING, AI DESK =================
+  {
+    slug: "deconnexion-sans-ecran",
+    emoji: "📵",
+    title: {
+      fr: "L'Art de la Déconnexion : 6 Objets pour Lâcher son Écran",
+      en: "Digital Detox: 6 Objects to Break Phone Addiction",
+    },
+    subtitle: {
+      fr: "Boîte anti-smartphone, simulateur d'aube, minuteur visuel et lecture ambrée",
+      en: "Timed phone lock box, sunrise alarm, visual timer & amber book light",
+    },
+    intro: {
+      fr: "La déconnexion est la grande tendance bien-être de 2026. Voici des objets simples et concrets pour bannir le téléphone de la chambre, retrouver sa concentration et dormir mieux.",
+      en: "Reclaim your focus and evenings: physical tools that replace your smartphone on your nightstand and desk.",
+    },
+    accentBg: "from-emerald-50 to-amber-50",
+    faqs: {
+      fr: [
+        {
+          question: "Comment arrêter de scroller au lit le soir ?",
+          answer:
+            "Remplacez votre téléphone sur la table de chevet par un réveil simulateur d'aube et une lampe de lecture pince à lumière ambrée, et laissez le smartphone charger dans une autre pièce (ou dans une boîte à minuteur).",
+        },
+      ],
+      en: [
+        {
+          question: "How do I keep my phone out of the bedroom?",
+          answer:
+            "Swap your phone alarm for a sunrise wake-up light and an amber clip-on reading light so you never need a screen on your nightstand.",
+        },
+      ],
+    },
+    filter: {
+      productSlugs: [
+        "phone-lock-box-digital-detox",
+        "visual-pomodoro-desk-timer",
+        "smart-sunrise-wake-up-alarm-clock",
+        "rechargeable-clip-book-reading-light",
+        "wax-sealed-soy-candle-amber-jar",
+        "dobble-classic-card-game",
+      ],
+    },
+  },
+  {
+    slug: "impression-3d-debutant",
+    emoji: "🧵",
+    title: {
+      fr: "Impression 3D Débutant : Les Indispensables Malins",
+      en: "3D Printing Starter Kit: Essential Upgrades & Filaments",
+    },
+    subtitle: {
+      fr: "Filaments PLA mat design, sécheur anti-humidité et éclairage atelier",
+      en: "Architectural matte PLA filaments, filament dryer box & desk lighting",
+    },
+    intro: {
+      fr: "L'impression 3D explose pour créer sa propre déco, ses rangements bureau et ses cadeaux. Voici les accessoires essentiels qui garantissent des impressions propres dès le premier jour.",
+      en: "Everything a beginner or maker needs to get crisp, designer-looking 3D prints without failed spools.",
+    },
+    accentBg: "from-orange-50 to-stone-100",
+    faqs: {
+      fr: [
+        {
+          question: "Quel est le meilleur accessoire à offrir à quelqu'un qui a une imprimante 3D ?",
+          answer:
+            "Un sécheur de filament régulé (qui résout la majorité des impressions ratées) ou une bobine de PLA mat effet céramique pour imprimer des objets déco sans lignes visibles.",
+        },
+      ],
+      en: [
+        {
+          question: "What is the best gift for someone with a 3D printer?",
+          answer:
+            "A temperature-controlled filament dryer box or architectural matte PLA filament spools—both get used constantly.",
+        },
+      ],
+    },
+    filter: {
+      productSlugs: [
+        "pla-matte-filament-pack-3d-print",
+        "filament-dryer-box-3d-printing",
+        "led-monitor-light-bar",
+        "magnetic-cable-organizer-clips",
+        "gan-65w-3port-fast-charger-kit",
+      ],
+    },
+  },
+  {
+    slug: "setup-ia-productivite",
+    emoji: "🤖",
+    title: {
+      fr: "Setup IA & Productivité 2026 : Travailler 2× Plus Vite",
+      en: "AI Productivity Desk Setup 2026: Best Hardware Tools",
+    },
+    subtitle: {
+      fr: "Micro USB pour dicter à l'IA, clavier macro programmable, clavier 75% & barre LED",
+      en: "Studio USB mic for AI dictation, programmable macro pad, 75% keyboard & glare-free light",
+    },
+    intro: {
+      fr: "Les outils IA ne se limitent pas aux logiciels : un bon micro pour dicter ses prompts, un mini clavier macro pour lancer ses workflows et un bureau ergonomique multiplient ta vitesse au quotidien.",
+      en: "Pair your AI tools with physical hardware that speeds up voice prompting, shortcuts, and long creative sessions.",
+    },
+    accentBg: "from-sky-50 to-emerald-50",
+    filter: {
+      productSlugs: [
+        "studio-usb-microphone-ai-voice",
+        "programmable-macro-pad-ai-shortcuts",
+        "mechanical-keyboard-wireless-75",
+        "led-monitor-light-bar",
+        "foldable-aluminum-laptop-stand",
+        "wool-felt-desk-mat",
       ],
     },
   },
