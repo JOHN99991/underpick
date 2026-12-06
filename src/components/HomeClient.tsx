@@ -251,7 +251,7 @@ export function HomeClient({ locale }: { locale: Locale }) {
               <input
                 type="range"
                 min={15}
-                max={150}
+                max={300}
                 step={5}
                 value={maxBudget}
                 onChange={(e) => setMaxBudget(Number(e.target.value))}
@@ -331,7 +331,7 @@ export function HomeClient({ locale }: { locale: Locale }) {
             <button
               type="button"
               onClick={() => {
-                setMaxBudget(150);
+                setMaxBudget(300);
                 setSelectedCategory("all");
                 setSelectedRecipient("all");
                 setSearchQuery("");
@@ -478,28 +478,42 @@ export function HomeClient({ locale }: { locale: Locale }) {
             </div>
 
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {GIFT_GUIDES.slice(0, 6).map((g) => (
-                <Link
-                  key={g.slug}
-                  href={`/${locale}/guides/${g.slug}`}
-                  className="group flex flex-col justify-between rounded-[29px] bg-[#FFFFFF] p-7 border border-[#204E4A]/10 hover:-translate-y-1 transition-transform"
-                >
-                  <div>
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#F4F1EB] text-2xl">
-                      {g.emoji}
+              {[
+                ...GIFT_GUIDES.filter((g) =>
+                  [
+                    "dumbphones-slow-tech",
+                    "impression-3d-debutant",
+                    "setup-ia-productivite",
+                    "photo-argentique-instantane",
+                    "mieux-dormir-sleepmaxxing",
+                    "edc-reparation-diy",
+                  ].includes(g.slug)
+                ),
+                ...GIFT_GUIDES.slice(0, 3),
+              ]
+                .slice(0, 9)
+                .map((g) => (
+                  <Link
+                    key={g.slug}
+                    href={`/${locale}/guides/${g.slug}`}
+                    className="group flex flex-col justify-between rounded-[29px] bg-[#FFFFFF] p-7 border border-[#204E4A]/10 hover:-translate-y-1 transition-transform"
+                  >
+                    <div>
+                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#F4F1EB] text-2xl">
+                        {g.emoji}
+                      </span>
+                      <h3 className="mt-4 text-[20px] leading-[26px] font-semibold text-[#204E4A] group-hover:text-[#C1452E] transition-colors">
+                        {g.title[locale]}
+                      </h3>
+                      <p className="mt-2 text-[15px] leading-relaxed text-[#666666]">
+                        {g.subtitle[locale]}
+                      </p>
+                    </div>
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#204E4A]">
+                      <span>{dict.guidesPage.readGuide}</span>
                     </span>
-                    <h3 className="mt-4 text-[20px] leading-[26px] font-semibold text-[#204E4A] group-hover:text-[#C1452E] transition-colors">
-                      {g.title[locale]}
-                    </h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-[#666666]">
-                      {g.subtitle[locale]}
-                    </p>
-                  </div>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#204E4A]">
-                    <span>{dict.guidesPage.readGuide}</span>
-                  </span>
-                </Link>
-              ))}
+                  </Link>
+                ))}
             </div>
           </div>
         </div>

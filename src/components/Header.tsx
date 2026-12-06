@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Menu, X } from "lucide-react";
+import { BrandLogoMark } from "./BrandLogo";
 import {
   DEFAULT_STOREFRONT_BY_LOCALE,
   STOREFRONTS,
@@ -62,13 +63,13 @@ export function Header({ locale }: { locale: Locale }) {
           </Link>
         </nav>
 
-        {/* Centered Wordmark */}
+        {/* Centered Wordmark + Geometric Monogram */}
         <Link
           href={`/${locale}`}
-          className="text-[26px] font-bold tracking-tight text-[#204E4A] flex items-center gap-1.5"
+          className="text-[24px] font-bold tracking-tight text-[#204E4A] flex items-center gap-2.5"
         >
+          <BrandLogoMark className="h-9 w-9 shrink-0" />
           <span>UnderPick</span>
-          <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#E1E53F]" />
         </Link>
 
         {/* Right Controls: FR/EN + Storefront + Lime Zest Pill CTA */}
