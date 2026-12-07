@@ -2345,7 +2345,7 @@ export const GIFT_GUIDES: GiftGuide[] = [
   {
     slug: "dumbphones-slow-tech",
     emoji: "📟",
-    coverImage: "/editorial/detox.jpg",
+    coverImage: "/editorial/dumbphones.jpg",
     eyebrow: { fr: "DOSSIER N°04 · MINIMALISME", en: "DOSSIER 04 · MINIMALISM" },
     title: {
       fr: "Dumbphones & Slow Tech : Vivre Mieux avec Moins d'Écran",
@@ -2417,7 +2417,7 @@ export const GIFT_GUIDES: GiftGuide[] = [
   {
     slug: "edc-reparation-diy",
     emoji: "🪛",
-    coverImage: "/editorial/edc.svg",
+    coverImage: "/editorial/edc.jpg",
     eyebrow: { fr: "DOSSIER N°06 · ÉTABLI & EDC", en: "DOSSIER 06 · WORKBENCH & EDC" },
     title: {
       fr: "Atelier EDC & Réparation : Les Outils Design Qui Durent",
