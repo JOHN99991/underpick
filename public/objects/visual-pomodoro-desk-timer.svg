@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" fill="#F4EFE6"/>
+  <rect y="340" width="600" height="110" fill="#E4D7C4"/>
+  <line x1="0" y1="340" x2="600" y2="340" stroke="#D4C6B1" stroke-width="1.5"/>
+  
+    <ellipse cx="300" cy="360" rx="115" ry="13" fill="#1C1B19" fill-opacity="0.12"/>
+    <rect x="190" y="106" width="220" height="248" rx="28" fill="#F8F5EE" stroke="#CFC7B6" stroke-width="3"/>
+    <circle cx="300" cy="230" r="82" fill="#FFFFFF" stroke="#1C1B19" stroke-width="2.5"/>
+    <path d="M300 230L300 156A74 74 0 0 1 368 258Z" fill="#C65D3B"/>
+    <circle cx="300" cy="230" r="14" fill="#1C1B19"/>
+    <text x="300" y="134" text-anchor="middle" font-family="monospace" font-size="11" letter-spacing="2" fill="#6E6A63">FOCUS · 25 MIN</text>
+  
+</svg>

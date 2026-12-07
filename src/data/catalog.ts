@@ -257,7 +257,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.5,
     reviewsLabel: "4.5 ★ (3,800+)",
     badgeEmoji: "📱",
-    imageUrl: "https://api.openverse.org/v1/images/db215eb9-a1b3-4b7d-a4f4-5c2a41e7aa2b/thumb/",
+    imageUrl: "/objects/nokia-2660-flip-dumbphone.svg",
     searchQuery: { fr: "nokia 2660 flip 4g telephone clapet", en: "nokia 2660 flip 4g unlocked" },
     bundleSlugs: ["wooden-silent-analog-alarm-clock", "offline-hifi-mp3-music-player"],
   },
@@ -295,7 +295,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.4,
     reviewsLabel: "4.4 ★ (1,900+)",
     badgeEmoji: "📟",
-    imageUrl: "https://api.openverse.org/v1/images/103f08f9-6f0e-44b2-968d-2f2962169df6/thumb/",
+    imageUrl: "/objects/nokia-3210-4g-dumbphone.svg",
     searchQuery: { fr: "nokia 3210 4g usb c", en: "nokia 3210 4g phone" },
     bundleSlugs: ["casio-retro-minimalist-watch", "offline-hifi-mp3-music-player"],
   },
@@ -333,7 +333,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewsLabel: "4.7 ★ (42,000+)",
     badgeEmoji: "📖",
-    imageUrl: "https://api.openverse.org/v1/images/46695ad2-7387-4e10-b811-dec4140ea2b1/thumb/",
+    imageUrl: "/objects/kindle-paperwhite-e-reader.svg",
     searchQuery: { fr: "kindle paperwhite liseuse", en: "kindle paperwhite e-reader" },
     bundleSlugs: ["wooden-silent-analog-alarm-clock", "wax-sealed-soy-candle-amber-jar"],
   },
@@ -372,7 +372,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.6,
     reviewsLabel: "4.6 ★ (5,200+)",
     badgeEmoji: "🕰️",
-    imageUrl: "/editorial/clock-oak.svg",
+    imageUrl: "/objects/wooden-silent-analog-alarm-clock.jpg",
     searchQuery: {
       fr: "reveil analogique bois massif silencieux sans tic tac",
       en: "solid wood analog alarm clock silent non ticking",
@@ -413,7 +413,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsLabel: "4.8 ★ (44,000+)",
     badgeEmoji: "🕯️",
-    imageUrl: "https://api.openverse.org/v1/images/0415e2ee-aab0-4b8d-9707-55f5544f897c/thumb/",
+    imageUrl: "/objects/rechargeable-clip-book-reading-light.jpg",
     asins: { FR: "B0FW4G86L7" },
     searchQuery: {
       fr: "lampe de lecture pince livre rechargeable ambre",
@@ -456,7 +456,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.6,
     reviewsLabel: "4.6 ★ (4,100+)",
     badgeEmoji: "📵",
-    imageUrl: "https://api.openverse.org/v1/images/9ed1e59b-2370-42da-bd3b-209bc542079b/thumb/",
+    imageUrl: "/objects/phone-lock-box-digital-detox.svg",
     searchQuery: {
       fr: "boite verrouillable telephone minuteur digital detox",
       en: "timed phone lock box digital detox",
@@ -496,7 +496,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewsLabel: "4.7 ★ (12,800+)",
     badgeEmoji: "⏱️",
-    imageUrl: "https://api.openverse.org/v1/images/1f497711-c2dc-452b-be60-adcd4ada8ab1/thumb/",
+    imageUrl: "/objects/visual-pomodoro-desk-timer.svg",
     searchQuery: {
       fr: "minuteur visuel silencieux pomodoro bureau",
       en: "silent visual countdown timer pomodoro desk",
@@ -582,7 +582,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsLabel: "4.8 ★ (3,100+)",
     badgeEmoji: "🖨️",
-    imageUrl: "https://api.openverse.org/v1/images/b110a181-6d0a-43d0-9df1-61b9691bfa6b/thumb/",
+    imageUrl: "/objects/bambu-lab-a1-mini-3d-printer.jpg",
     searchQuery: { fr: "bambu lab a1 mini imprimante 3d", en: "bambu lab a1 mini 3d printer" },
     bundleSlugs: [
       "pla-matte-filament-pack-3d-print",
@@ -626,7 +626,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.5,
     reviewsLabel: "4.5 ★ (4,600+)",
     badgeEmoji: "🛠️",
-    imageUrl: "https://api.openverse.org/v1/images/b4bc61a2-9150-4de3-8356-b588facd9cdf/thumb/",
+    imageUrl: "/objects/creality-ender-3-v3-se-3d-printer.svg",
     searchQuery: { fr: "creality ender 3 v3 se imprimante 3d", en: "creality ender 3 v3 se" },
     bundleSlugs: ["pla-matte-filament-pack-3d-print", "filament-dryer-box-3d-printing"],
   },
@@ -665,7 +665,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewsLabel: "4.7 ★ (14,500+)",
     badgeEmoji: "🧵",
-    imageUrl: "https://api.openverse.org/v1/images/537bece1-f5fc-4f3c-a68d-669e1178c780/thumb/",
+    imageUrl: "/objects/pla-matte-filament-pack-3d-print.jpg",
     searchQuery: {
       fr: "filament pla mat terracotta beige sauge 1.75mm",
       en: "matte pla filament 1.75mm terracotta muted earth tones",
@@ -708,7 +708,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.6,
     reviewsLabel: "4.6 ★ (5,400+)",
     badgeEmoji: "🔥",
-    imageUrl: "https://api.openverse.org/v1/images/3adb2651-3ce1-4ff1-8302-208ebc413910/thumb/",
+    imageUrl: "/objects/filament-dryer-box-3d-printing.svg",
     searchQuery: {
       fr: "secheur filament imprimante 3d sunlu s2",
       en: "3d printer filament dryer box sunlu",
@@ -750,7 +750,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewsLabel: "4.7 ★ (16,200+)",
     badgeEmoji: "📐",
-    imageUrl: "/editorial/caliper-3d.svg",
+    imageUrl: "/objects/digital-caliper-stainless-150mm.jpg",
     searchQuery: {
       fr: "pied a coulisse numerique acier inoxydable 150mm",
       en: "stainless steel digital caliper 150mm 6 inch",
@@ -834,7 +834,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewsLabel: "4.9 ★ (5,800+)",
     badgeEmoji: "🚀",
-    imageUrl: "https://api.openverse.org/v1/images/1463548f-09ae-4648-b68f-70ce06969c65/thumb/",
+    imageUrl: "/objects/lego-creator-3in1-space-astronaut.svg",
     asins: { FR: "B0CFW2SH2H" },
     searchQuery: {
       fr: "lego creator 3 en 1 astronaute espace 31152",
@@ -878,7 +878,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsLabel: "4.8 ★ (24,000+)",
     badgeEmoji: "🎙️",
-    imageUrl: "https://api.openverse.org/v1/images/5710b169-67b9-41da-b9c8-e7eb8b1ec863/thumb/",
+    imageUrl: "/objects/studio-usb-microphone-ai-voice.jpg",
     searchQuery: {
       fr: "micro dynamique usb c noir mat podcast fifine",
       en: "matte black dynamic usb c studio microphone fifine",
@@ -920,7 +920,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.6,
     reviewsLabel: "4.6 ★ (3,200+)",
     badgeEmoji: "🎛️",
-    imageUrl: "https://api.openverse.org/v1/images/e1246fe4-27aa-435f-a0b5-aa08481c3b38/thumb/",
+    imageUrl: "/objects/programmable-macro-pad-ai-shortcuts.jpg",
     searchQuery: {
       fr: "mini clavier macro programmable molette mecanique usb c",
       en: "programmable mechanical macro pad knob usb c",
@@ -964,7 +964,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsLabel: "4.8 ★ (3,400+)",
     badgeEmoji: "⌨️",
-    imageUrl: "https://api.openverse.org/v1/images/544eccf4-565a-4937-9a6c-dd3bb48ef027/thumb/",
+    imageUrl: "/objects/mechanical-keyboard-wireless-75.jpg",
     searchQuery: {
       fr: "clavier mecanique 75 sans fil keychron k2 pro noir orange",
       en: "75 percent wireless mechanical keyboard charcoal orange pbt",
@@ -1008,7 +1008,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsLabel: "4.8 ★ (7,600+)",
     badgeEmoji: "💡",
-    imageUrl: "https://api.openverse.org/v1/images/0aaeb9b2-ef19-49dd-8fc2-17ac73e37538/thumb/",
+    imageUrl: "/objects/led-monitor-light-bar.jpg",
     asins: { FR: "B0D99ZNDMK" },
     searchQuery: {
       fr: "barre lumineuse ecran led sans reflet",
@@ -1053,7 +1053,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsLabel: "4.8 ★ (18,900+)",
     badgeEmoji: "💻",
-    imageUrl: "https://api.openverse.org/v1/images/40c5cb30-7108-42c8-8e52-26ff08e5ad6b/thumb/",
+    imageUrl: "/objects/foldable-aluminum-laptop-stand.jpg",
     asins: { FR: "B0D69T4MGW" },
     searchQuery: {
       fr: "support pc portable aluminium ergonomique bureau",
@@ -1094,7 +1094,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewsLabel: "4.7 ★ (4,900+)",
     badgeEmoji: "🖥️",
-    imageUrl: "https://api.openverse.org/v1/images/d390c832-728e-4c8b-afe7-24ad9797829b/thumb/",
+    imageUrl: "/objects/wool-felt-desk-mat.jpg",
     asins: { FR: "B09V2PL6G5" },
     searchQuery: {
       fr: "sous main bureau feutrine laine cuir xxl",
@@ -1139,7 +1139,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewsLabel: "4.7 ★ (8,400+)",
     badgeEmoji: "🧲",
-    imageUrl: "https://api.openverse.org/v1/images/a515db48-6241-41ac-afd4-8099b584f538/thumb/",
+    imageUrl: "/objects/magnetic-cable-organizer-clips.svg",
     asins: { FR: "B0DXDVLV4W" },
     searchQuery: {
       fr: "clips magnetiques range cables bureau",
@@ -1180,7 +1180,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.6,
     reviewsLabel: "4.6 ★ (6,200+)",
     badgeEmoji: "✨",
-    imageUrl: "https://api.openverse.org/v1/images/9d13907d-185d-46e6-88da-ce53f13fdf2c/thumb/",
+    imageUrl: "/objects/screen-cleaning-mist-brush.svg",
     searchQuery: {
       fr: "kit nettoyant ecran spray microfibre 2 en 1",
       en: "all in one screen cleaner spray microfiber cube",
@@ -1223,7 +1223,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.4,
     reviewsLabel: "4.4 ★ (4,900+)",
     badgeEmoji: "🎞️",
-    imageUrl: "https://api.openverse.org/v1/images/a9d5bf41-2c5a-4c7f-b895-d27f4cae284a/thumb/",
+    imageUrl: "/objects/kodak-ektar-h35-half-frame-camera.svg",
     searchQuery: { fr: "kodak ektar h35 appareil photo argentique", en: "kodak ektar h35 film camera" },
     bundleSlugs: ["kodak-gold-200-film-roll"],
   },
@@ -1260,7 +1260,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsLabel: "4.8 ★ (9,200+)",
     badgeEmoji: "🎞️",
-    imageUrl: "https://api.openverse.org/v1/images/90fd62a2-4c0f-4bdd-b046-ac354eaa5a45/thumb/",
+    imageUrl: "/objects/kodak-gold-200-film-roll.svg",
     searchQuery: { fr: "pellicule kodak gold 200 35mm 36 poses", en: "kodak gold 200 35mm 36 exp" },
     bundleSlugs: ["kodak-ektar-h35-half-frame-camera"],
   },
@@ -1298,7 +1298,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewsLabel: "4.7 ★ (19,500+)",
     badgeEmoji: "📸",
-    imageUrl: "https://api.openverse.org/v1/images/6a704ae8-d974-4e43-8099-8aacae30af23/thumb/",
+    imageUrl: "/objects/instax-mini-12-instant-camera.svg",
     searchQuery: { fr: "fujifilm instax mini 12 blanc craie", en: "fujifilm instax mini 12 clay white" },
   },
   {
@@ -1334,7 +1334,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.6,
     reviewsLabel: "4.6 ★ (7,900+)",
     badgeEmoji: "🖼️",
-    imageUrl: "https://api.openverse.org/v1/images/132b5369-8c0f-4333-9f1b-8e3b5f5844df/thumb/",
+    imageUrl: "/objects/portable-photo-printer-pocket.svg",
     searchQuery: {
       fr: "mini imprimante photo poche bluetooth zink canon zoemini",
       en: "pocket bluetooth photo printer zink",
@@ -1374,7 +1374,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewsLabel: "4.7 ★ (18,400+)",
     badgeEmoji: "💿",
-    imageUrl: "https://api.openverse.org/v1/images/2638f7de-377d-4c9c-8b10-c30f45344316/thumb/",
+    imageUrl: "/objects/audio-technica-lp60x-turntable.svg",
     searchQuery: { fr: "audio technica at lp60x platine vinyle", en: "audio technica at lp60x turntable" },
     bundleSlugs: ["retro-wood-bluetooth-fm-radio"],
   },
@@ -1412,7 +1412,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.5,
     reviewsLabel: "4.5 ★ (2,900+)",
     badgeEmoji: "🎧",
-    imageUrl: "https://api.openverse.org/v1/images/a91af2ba-b6d3-4a3a-8973-79f2ae9b79b3/thumb/",
+    imageUrl: "/objects/offline-hifi-mp3-music-player.svg",
     searchQuery: { fr: "baladeur mp3 hifi flac bluetooth metal", en: "hifi lossless mp3 player bluetooth metal" },
     bundleSlugs: ["nokia-2660-flip-dumbphone"],
   },
@@ -1449,7 +1449,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.6,
     reviewsLabel: "4.6 ★ (3,400+)",
     badgeEmoji: "📻",
-    imageUrl: "https://api.openverse.org/v1/images/50489012-1105-481e-963f-8fcf9269405f/thumb/",
+    imageUrl: "/objects/retro-wood-bluetooth-fm-radio.svg",
     searchQuery: {
       fr: "radio fm enceinte bluetooth bois noyer retro",
       en: "retro walnut wood fm radio bluetooth speaker",
@@ -1492,7 +1492,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsLabel: "4.8 ★ (6,700+)",
     badgeEmoji: "🪛",
-    imageUrl: "https://api.openverse.org/v1/images/13c55ed3-c1d9-4474-8b31-27541935e653/thumb/",
+    imageUrl: "/objects/electric-precision-screwdriver-kit.svg",
     searchQuery: {
       fr: "tournevis electrique precision 48 embouts aluminium usb c hoto",
       en: "electric precision screwdriver kit aluminum usb c",
@@ -1533,7 +1533,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsLabel: "4.8 ★ (4,100+)",
     badgeEmoji: "⚡",
-    imageUrl: "https://api.openverse.org/v1/images/4f938e64-80cf-4499-8f2e-1256661f5ae2/thumb/",
+    imageUrl: "/objects/compact-usbc-soldering-iron.svg",
     searchQuery: {
       fr: "fer a souder usb c 65w pinecil ts101 ecran oled",
       en: "smart usb c pd 65w soldering iron oled",
@@ -1573,7 +1573,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewsLabel: "4.7 ★ (19,300+)",
     badgeEmoji: "🏷️",
-    imageUrl: "https://api.openverse.org/v1/images/87e5a866-a9fd-4e68-8925-2908e0aae386/thumb/",
+    imageUrl: "/objects/bluetooth-thermal-label-maker.svg",
     searchQuery: {
       fr: "etiqueteuse thermique bluetooth niimbot d110 blanc",
       en: "niimbot d110 white bluetooth thermal label maker",
@@ -1616,7 +1616,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsLabel: "4.8 ★ (11,300+)",
     badgeEmoji: "🔌",
-    imageUrl: "https://api.openverse.org/v1/images/5c1aa326-c277-4958-8f08-1891f548f4fd/thumb/",
+    imageUrl: "/objects/gan-65w-3port-fast-charger-kit.svg",
     asins: { FR: "B091BRJSRN" },
     searchQuery: {
       fr: "chargeur gan 65w 3 ports usb c ugreen",
@@ -1661,7 +1661,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewsLabel: "4.7 ★ (13,800+)",
     badgeEmoji: "🔋",
-    imageUrl: "https://api.openverse.org/v1/images/4f4fd492-2eac-4bf7-b204-c804e42feda5/thumb/",
+    imageUrl: "/objects/magsafe-slim-powerbank-10000.svg",
     asins: { FR: "B0CFDPQXN4" },
     searchQuery: {
       fr: "batterie externe magnetique magsafe 10000mah bequille anker",
@@ -1701,7 +1701,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsLabel: "4.8 ★ (15,100+)",
     badgeEmoji: "🎒",
-    imageUrl: "https://api.openverse.org/v1/images/170d0daf-e149-49d9-b016-2369959b2cda/thumb/",
+    imageUrl: "/objects/tech-cable-travel-organizer-pouch.svg",
     searchQuery: {
       fr: "trousse organisateur cables edc voyage sobre",
       en: "minimalist tech organizer pouch edc travel",
@@ -1747,7 +1747,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.6,
     reviewsLabel: "4.6 ★ (11,400+)",
     badgeEmoji: "🌅",
-    imageUrl: "https://api.openverse.org/v1/images/fcfebe50-0af4-45ad-970f-87ad14bfdbfb/thumb/",
+    imageUrl: "/objects/smart-sunrise-wake-up-alarm-clock.svg",
     asins: { FR: "B0FJFM5YKN" },
     searchQuery: {
       fr: "reveil simulateur d aube lumiere naturelle",
@@ -1788,7 +1788,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.6,
     reviewsLabel: "4.6 ★ (8,100+)",
     badgeEmoji: "🌙",
-    imageUrl: "https://api.openverse.org/v1/images/1eb7e571-5d6e-4dc8-9228-4db21a953128/thumb/",
+    imageUrl: "/objects/white-noise-sound-machine.svg",
     searchQuery: { fr: "machine bruit blanc sommeil adulte", en: "minimalist white noise machine sleep" },
     bundleSlugs: ["contoured-3d-sleep-mask", "smart-sunrise-wake-up-alarm-clock"],
   },
@@ -1825,7 +1825,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.6,
     reviewsLabel: "4.6 ★ (21,000+)",
     badgeEmoji: "😴",
-    imageUrl: "https://api.openverse.org/v1/images/6e266559-7c2b-4048-99c5-c4d5ac0b63a6/thumb/",
+    imageUrl: "/objects/contoured-3d-sleep-mask.svg",
     searchQuery: { fr: "masque de sommeil 3d occultant memoire de forme", en: "contoured 3d blackout sleep mask" },
   },
   {
@@ -1865,7 +1865,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsLabel: "4.8 ★ (6,100+)",
     badgeEmoji: "⚖️",
-    imageUrl: "https://api.openverse.org/v1/images/6b019b32-e1e5-40d0-9fe9-e6c22ca964a4/thumb/",
+    imageUrl: "/objects/digital-coffee-scale-timer.svg",
     asins: { FR: "B0BNL5JCVR" },
     searchQuery: {
       fr: "balance cafe precision 0.1g minuteur noir mat usb c",
@@ -1910,7 +1910,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsLabel: "4.8 ★ (9,700+)",
     badgeEmoji: "☕",
-    imageUrl: "https://api.openverse.org/v1/images/0da08fdf-2ef3-4530-a8c3-9f893904311b/thumb/",
+    imageUrl: "/objects/double-wall-espresso-glasses.svg",
     asins: { FR: "B004MALMT2" },
     searchQuery: {
       fr: "verres espresso double paroi borosilicate lot de 4",
@@ -1954,7 +1954,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewsLabel: "4.7 ★ (5,100+)",
     badgeEmoji: "🍵",
-    imageUrl: "https://api.openverse.org/v1/images/e9ef3a9e-a0b5-4d82-a1ef-cbc8f90db90f/thumb/",
+    imageUrl: "/objects/milk-frother-handheld-usb.jpg",
     asins: { FR: "B0F328Y3ZG" },
     searchQuery: {
       fr: "mousseur a lait matcha electrique usb c",
@@ -1998,7 +1998,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.6,
     reviewsLabel: "4.6 ★ (4,200+)",
     badgeEmoji: "♨️",
-    imageUrl: "https://api.openverse.org/v1/images/982b40d2-906a-4cfa-8591-6a5e5bd303d5/thumb/",
+    imageUrl: "/objects/smart-temperature-control-mug.jpg",
     searchQuery: {
       fr: "mug chauffant intelligent ceramique noir mat",
       en: "matte black smart temperature control coffee mug",
@@ -2037,7 +2037,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewsLabel: "4.7 ★ (3,100+)",
     badgeEmoji: "🌿",
-    imageUrl: "https://api.openverse.org/v1/images/02f2c4c5-a936-4673-8dd2-c0497f60a34b/thumb/",
+    imageUrl: "/objects/essential-oil-stone-diffuser.svg",
     searchQuery: {
       fr: "diffuseur huiles essentielles ceramique mate gres",
       en: "matte ceramic stoneware essential oil diffuser",
@@ -2077,7 +2077,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewsLabel: "4.7 ★ (3,800+)",
     badgeEmoji: "🕯️",
-    imageUrl: "https://api.openverse.org/v1/images/aa66ddcb-a00f-4ae2-821f-7efb4fe4d3ee/thumb/",
+    imageUrl: "/objects/wax-sealed-soy-candle-amber-jar.svg",
     asins: { FR: "B0HN4WGVBH" },
     searchQuery: {
       fr: "bougie cire de soja pot ambre bois de santal",
@@ -2120,7 +2120,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.6,
     reviewsLabel: "4.6 ★ (5,400+)",
     badgeEmoji: "☀️",
-    imageUrl: "https://api.openverse.org/v1/images/31fa1e10-0bbc-43ea-97f8-f19f598fcb49/thumb/",
+    imageUrl: "/objects/led-sunset-ambient-lamp.svg",
     asins: { FR: "B09P8HS8CK" },
     searchQuery: {
       fr: "lampe projecteur coucher de soleil lumiere chaude",
@@ -2160,7 +2160,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsLabel: "4.8 ★ (12,400+)",
     badgeEmoji: "🧶",
-    imageUrl: "https://api.openverse.org/v1/images/60cbcaf0-7fa8-4ffd-8417-ae3cc7d79c22/thumb/",
+    imageUrl: "/objects/sherpa-weighted-throw-blanket.svg",
     asins: { FR: "B0FK58HJQH" },
     searchQuery: {
       fr: "plaid beige ecru doux canape 150x200",

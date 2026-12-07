@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" fill="#F4EFE6"/>
+  <rect y="340" width="600" height="110" fill="#E4D7C4"/>
+  <line x1="0" y1="340" x2="600" y2="340" stroke="#D4C6B1" stroke-width="1.5"/>
+  
+    <ellipse cx="300" cy="360" rx="130" ry="13" fill="#1C1B19" fill-opacity="0.12"/>
+    <rect x="366" y="218" width="124" height="38" rx="4" fill="#FFFFFF" stroke="#CFC7B6" stroke-width="2"/>
+    <text x="428" y="242" text-anchor="middle" font-family="monospace" font-size="12" font-weight="bold" fill="#1C1B19">PLA MAT</text>
+    <rect x="164" y="138" width="224" height="214" rx="34" fill="#F8F5EE" stroke="#CFC7B6" stroke-width="3"/>
+    <circle cx="276" cy="245" r="32" fill="#EDE8DD" stroke="#CFC7B6" stroke-width="2"/>
+    <circle cx="276" cy="245" r="10" fill="#C65D3B"/>
+  
+</svg>

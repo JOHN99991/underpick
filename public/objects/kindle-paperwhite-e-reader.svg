@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" fill="#F4EFE6"/>
+  <rect y="340" width="600" height="110" fill="#E4D7C4"/>
+  <line x1="0" y1="340" x2="600" y2="340" stroke="#D4C6B1" stroke-width="1.5"/>
+  
+    <ellipse cx="300" cy="364" rx="125" ry="13" fill="#1C1B19" fill-opacity="0.12"/>
+    <rect x="184" y="68" width="232" height="292" rx="18" fill="#1C1B19"/>
+    <rect x="204" y="88" width="192" height="240" rx="6" fill="#F7F4EC"/>
+    <text x="224" y="124" font-family="Georgia, serif" font-size="18" font-weight="bold" fill="#1C1B19">Chapitre IV</text>
+    <g stroke="#6E6A63" stroke-width="2.5" stroke-linecap="round">
+      <line x1="224" y1="148" x2="372" y2="148"/><line x1="224" y1="166" x2="364" y2="166"/>
+      <line x1="224" y1="184" x2="376" y2="184"/><line x1="224" y1="202" x2="342" y2="202"/>
+      <line x1="224" y1="230" x2="370" y2="230"/><line x1="224" y1="248" x2="360" y2="248"/>
+      <line x1="224" y1="266" x2="374" y2="266"/><line x1="224" y1="284" x2="318" y2="284"/>
+    </g>
+    <text x="300" y="346" text-anchor="middle" font-family="monospace" font-size="10" letter-spacing="3" fill="#6E6A63">E-INK · 300 PPI</text>
+  
+</svg>

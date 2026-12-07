@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" fill="#F4EFE6"/>
+  <rect y="340" width="600" height="110" fill="#E4D7C4"/>
+  <line x1="0" y1="340" x2="600" y2="340" stroke="#D4C6B1" stroke-width="1.5"/>
+  
+    <ellipse cx="300" cy="360" rx="110" ry="13" fill="#1C1B19" fill-opacity="0.12"/>
+    <rect x="210" y="132" width="180" height="222" rx="24" fill="#232220" stroke="#3F3D39" stroke-width="3"/>
+    <rect x="266" y="176" width="68" height="14" rx="7" fill="#C65D3B"/>
+    <rect x="266" y="206" width="68" height="14" rx="7" fill="#6E6A63"/>
+    <rect x="266" y="236" width="68" height="14" rx="7" fill="#6E6A63"/>
+    <text x="300" y="312" text-anchor="middle" font-family="monospace" font-size="20" font-weight="bold" fill="#F6F3EC">65W GaN</text>
+  
+</svg>
