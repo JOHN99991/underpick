@@ -24,6 +24,7 @@ import { useStorefront } from "./StorefrontProvider";
 import { useGiftBox } from "./GiftBoxProvider";
 import { CatalogProductCard, DealProductCard } from "./ProductCard";
 import { QuickMatchRoulette } from "./QuickMatchRoulette";
+import { AnalogResetBanner } from "./AnalogResetBanner";
 
 const FEATURED_TRIPTYCH = [
   {
@@ -258,6 +259,9 @@ export function HomeClient({ locale }: { locale: Locale }) {
           })}
         </div>
       </section>
+
+      {/* 1B. STUDIO EDITION WORKBOOK BANNER */}
+      <AnalogResetBanner locale={locale} />
 
       {/* 2. INTERACTIVE STUDIO CATALOG & BUDGET FILTER */}
       <section

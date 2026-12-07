@@ -13,6 +13,7 @@ import {
 } from "@/data/catalog";
 import { DICTIONARIES } from "@/lib/i18n";
 import { CatalogProductCard } from "./ProductCard";
+import { AnalogResetBanner } from "./AnalogResetBanner";
 
 export function GuideDetailClient({
   locale,
@@ -117,6 +118,15 @@ export function GuideDetailClient({
           </div>
         )}
       </header>
+
+      {/* Featured Workbook on Digital Detox / Dumbphone Dossiers */}
+      {(guide.slug === "deconnexion-sans-ecran" ||
+        guide.slug === "dumbphones-slow-tech" ||
+        guide.slug === "mieux-dormir-sleepmaxxing") && (
+        <div className="-mx-5 sm:-mx-8">
+          <AnalogResetBanner locale={locale} />
+        </div>
+      )}
 
       {/* Profile Filter */}
       <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[#E5DFD3] bg-[#FFFFFF] p-4">
