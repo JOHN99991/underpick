@@ -28,7 +28,7 @@ import { QuickMatchRoulette } from "./QuickMatchRoulette";
 const FEATURED_TRIPTYCH = [
   {
     guideSlug: "deconnexion-sans-ecran",
-    image: "/editorial/detox.jpg",
+    image: { fr: "/editorial/detox.jpg", en: "/editorial/en/detox.jpg" },
     index: "N° 01",
     tag: { fr: "SLOW TECH & CHEVET", en: "SLOW TECH & BEDSIDE" },
     caption: {
@@ -44,7 +44,7 @@ const FEATURED_TRIPTYCH = [
   },
   {
     guideSlug: "impression-3d-debutant",
-    image: "/editorial/3dprint.jpg",
+    image: { fr: "/editorial/3dprint.jpg", en: "/editorial/en/3dprint.jpg" },
     index: "N° 02",
     tag: { fr: "ATELIER MAKER", en: "MAKER STUDIO" },
     caption: {
@@ -60,7 +60,7 @@ const FEATURED_TRIPTYCH = [
   },
   {
     guideSlug: "setup-ia-productivite",
-    image: "/editorial/aidesk.jpg",
+    image: { fr: "/editorial/aidesk.jpg", en: "/editorial/en/aidesk.jpg" },
     index: "N° 03",
     tag: { fr: "BUREAU IA 2026", en: "2026 AI WORKSPACE" },
     caption: {
@@ -191,7 +191,7 @@ export function HomeClient({ locale }: { locale: Locale }) {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={resolvePublicAsset(panel.image)}
+                    src={resolvePublicAsset(panel.image[locale])}
                     alt={panel.caption[locale]}
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   />
@@ -454,15 +454,15 @@ export function HomeClient({ locale }: { locale: Locale }) {
       {/* 3. EDITORIAL RIBBON */}
       <section className="border-y border-[#E5DFD3] bg-[#EDE8DD] py-4">
         <div className="mx-auto max-w-7xl px-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1C1B19]">
-          <span>SLOW TECH & DUMBPHONES</span>
+          <span>{locale === "fr" ? "SLOW TECH & DUMBPHONES" : "SLOW TECH & DUMBPHONES"}</span>
           <span className="text-[#C65D3B]">·</span>
-          <span>IMPRESSION 3D DÉBUTANT</span>
+          <span>{locale === "fr" ? "IMPRESSION 3D DÉBUTANT" : "BEGINNER 3D PRINTING"}</span>
           <span className="text-[#C65D3B]">·</span>
-          <span>OUTILS IA & BUREAU</span>
+          <span>{locale === "fr" ? "OUTILS IA & BUREAU" : "AI DESK HARDWARE"}</span>
           <span className="text-[#C65D3B]">·</span>
-          <span>ARGENTIQUE & VINYLE</span>
+          <span>{locale === "fr" ? "ARGENTIQUE & VINYLE" : "35MM FILM & VINYL"}</span>
           <span className="text-[#C65D3B]">·</span>
-          <span>ACHAT DIRECT AMAZON</span>
+          <span>{locale === "fr" ? "ACHAT DIRECT AMAZON" : "DIRECT AMAZON LINKS"}</span>
         </div>
       </section>
 

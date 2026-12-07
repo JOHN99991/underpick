@@ -63,16 +63,16 @@ export function Header({ locale }: { locale: Locale }) {
           className="hidden lg:flex items-center gap-6 text-[13px] font-medium text-[#1C1B19]/80"
         >
           <Link href={`/${locale}/guides/dumbphones-slow-tech`} className="hover:text-[#C65D3B] transition-colors">
-            Dumbphones & Détox
+            {locale === "fr" ? "Dumbphones & Détox" : "Dumbphones & Detox"}
           </Link>
           <Link href={`/${locale}/guides/impression-3d-debutant`} className="hover:text-[#C65D3B] transition-colors">
-            Impression 3D
+            {locale === "fr" ? "Impression 3D" : "3D Printing"}
           </Link>
           <Link href={`/${locale}/guides/setup-ia-productivite`} className="hover:text-[#C65D3B] transition-colors">
-            Setup IA
+            {locale === "fr" ? "Setup IA" : "AI Desk"}
           </Link>
           <Link href={`/${locale}/guides/photo-argentique-instantane`} className="hover:text-[#C65D3B] transition-colors">
-            Argentique
+            {locale === "fr" ? "Argentique" : "Analog & Film"}
           </Link>
           <Link href={`/${locale}/guides`} className="hover:text-[#C65D3B] transition-colors">
             {locale === "fr" ? "Tous les dossiers" : "All Dossiers"}
@@ -161,35 +161,35 @@ export function Header({ locale }: { locale: Locale }) {
               onClick={() => setMobileMenuOpen(false)}
               className="rounded-full bg-[#1C1B19] px-3.5 py-1.5 text-white"
             >
-              📵 Dumbphones & Détox
+              {locale === "fr" ? "📵 Dumbphones & Détox" : "📵 Dumbphones & Detox"}
             </Link>
             <Link
               href={`/${locale}/guides/impression-3d-debutant`}
               onClick={() => setMobileMenuOpen(false)}
               className="rounded-full bg-white border border-[#E5DFD3] px-3.5 py-1.5 text-[#1C1B19]"
             >
-              🖨️ Impression 3D
+              {locale === "fr" ? "🖨️ Impression 3D" : "🖨️ 3D Printing"}
             </Link>
             <Link
               href={`/${locale}/guides/setup-ia-productivite`}
               onClick={() => setMobileMenuOpen(false)}
               className="rounded-full bg-white border border-[#E5DFD3] px-3.5 py-1.5 text-[#1C1B19]"
             >
-              🤖 Setup IA
+              {locale === "fr" ? "🤖 Setup IA" : "🤖 AI Desk"}
             </Link>
             <Link
               href={`/${locale}/guides/photo-argentique-instantane`}
               onClick={() => setMobileMenuOpen(false)}
               className="rounded-full bg-white border border-[#E5DFD3] px-3.5 py-1.5 text-[#1C1B19]"
             >
-              🎞️ Argentique
+              {locale === "fr" ? "🎞️ Argentique" : "🎞️ Analog & Film"}
             </Link>
             <Link
               href={`/${locale}/guides`}
               onClick={() => setMobileMenuOpen(false)}
               className="rounded-full bg-white border border-[#E5DFD3] px-3.5 py-1.5 text-[#1C1B19]"
             >
-              Tous les dossiers
+              {locale === "fr" ? "Tous les dossiers" : "All Dossiers"}
             </Link>
           </div>
           <div className="flex flex-wrap gap-1.5 border-t border-[#E5DFD3] pt-3">
